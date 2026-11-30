@@ -38,6 +38,10 @@ function getRoleLinks(role) {
     }
 }
 
+/**
+ * Navbar — Barre de navigation publique flottante (Lot 13)
+ * Logo officiel cliquable vers l'accueil, menu responsive, liens hash fluides.
+ */
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
@@ -127,7 +131,7 @@ export default function Navbar() {
                     position: "relative",
                 }}
             >
-                {/* ── 1. GAUCHE (LEFT) : Brand Logo Pill ───────────────────── */}
+                {/* ── 1. GAUCHE : Brand Logo Pill ─────────────────────────── */}
                 <div
                     style={{
                         ...pillGlassStyle,
@@ -138,35 +142,28 @@ export default function Navbar() {
                         flexShrink: 0,
                     }}
                 >
-                    <Link
-                        to="/"
-                        onClick={closeMenus}
-                        className="text-decoration-none d-flex align-items-center gap-2"
-                        style={{ color: "#15372F" }}
+                    <Logo height={34} alt="AgriFlow Logo" to="/" />
+                    <span
+                        className="d-none d-sm-inline fw-bold"
+                        style={{
+                            fontSize: "1.05rem",
+                            letterSpacing: "-0.02em",
+                            color: "#15372F",
+                        }}
                     >
-                        <Logo height={30} alt="AgriFlow Logo" />
-                        <span
-                            style={{
-                                fontWeight: 800,
-                                fontSize: "1.25rem",
-                                letterSpacing: "-0.03em",
-                                color: "#15372F",
-                            }}
-                        >
-                            Agri<span style={{ color: "#398565" }}>Flow</span>
-                        </span>
-                    </Link>
+                        Agri<span style={{ color: "#398565" }}>Flow</span>
+                    </span>
                 </div>
 
-                {/* ── 2. CENTRE (CENTER) : Desktop Navigation Pill ─────────── */}
+                {/* ── 2. CENTRE : Navigation Links Pill (Desktop) ─────────── */}
                 <nav
-                    className="d-none d-lg-flex align-items-center gap-1"
-                    aria-label="Navigation principale"
+                    className="d-none d-lg-flex align-items-center"
                     style={{
                         ...pillGlassStyle,
-                        padding: "6px 10px",
-                        margin: "0 auto",
+                        padding: "6px 12px",
+                        gap: "4px",
                     }}
+                    aria-label="Navigation principale"
                 >
                     {MAIN_NAV_LINKS.map((link) => {
                         if (link.isHash) {
@@ -175,20 +172,15 @@ export default function Navbar() {
                                     key={link.to}
                                     href={link.to}
                                     onClick={(e) => handleHashClick(e, link.to.replace("/", ""))}
-                                    className="text-decoration-none px-3 py-1 rounded-pill"
+                                    className="nav-pill-link"
                                     style={{
+                                        padding: "8px 16px",
+                                        borderRadius: "999px",
                                         fontSize: "0.88rem",
-                                        fontWeight: 500,
-                                        color: "#34413A",
-                                        transition: "background 150ms ease, color 150ms ease",
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.backgroundColor = "rgba(45, 115, 86, 0.08)";
-                                        e.currentTarget.style.color = "#15372F";
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.backgroundColor = "transparent";
-                                        e.currentTarget.style.color = "#34413A";
+                                        fontWeight: 600,
+                                        color: "#2C3E35",
+                                        textDecoration: "none",
+                                        transition: "all 150ms ease",
                                     }}
                                 >
                                     {link.label}
@@ -201,13 +193,18 @@ export default function Navbar() {
                                 key={link.to}
                                 to={link.to}
                                 end={link.end}
-                                className="text-decoration-none px-3 py-1 rounded-pill"
+                                className={({ isActive }) =>
+                                    `nav-pill-link ${isActive ? "active" : ""}`
+                                }
                                 style={({ isActive }) => ({
+                                    padding: "8px 16px",
+                                    borderRadius: "999px",
                                     fontSize: "0.88rem",
-                                    fontWeight: isActive ? 600 : 500,
-                                    color: isActive ? "#15372F" : "#34413A",
-                                    backgroundColor: isActive ? "#E8F2EC" : "transparent",
-                                    transition: "background 150ms ease, color 150ms ease",
+                                    fontWeight: isActive ? 700 : 600,
+                                    color: isActive ? "#FFFFFF" : "#2C3E35",
+                                    backgroundColor: isActive ? "#15372F" : "transparent",
+                                    textDecoration: "none",
+                                    transition: "all 150ms ease",
                                 })}
                             >
                                 {link.label}
@@ -215,30 +212,33 @@ export default function Navbar() {
                         );
                     })}
 
+                    {/* Liens spécifiques au rôle si connecté */}
                     {roleLinks.map((link) => (
                         <NavLink
                             key={link.to}
                             to={link.to}
-                            className="text-decoration-none px-3 py-1 rounded-pill position-relative"
+                            className={({ isActive }) =>
+                                `nav-pill-link ${isActive ? "active" : ""}`
+                            }
                             style={({ isActive }) => ({
+                                padding: "8px 16px",
+                                borderRadius: "999px",
                                 fontSize: "0.88rem",
-                                fontWeight: isActive ? 600 : 500,
-                                color: isActive ? "#15372F" : "#34413A",
-                                backgroundColor: isActive ? "#E8F2EC" : "transparent",
-                                transition: "background 150ms ease, color 150ms ease",
+                                fontWeight: isActive ? 700 : 600,
+                                color: isActive ? "#FFFFFF" : "#194638",
+                                backgroundColor: isActive ? "#194638" : "rgba(25, 70, 56, 0.08)",
+                                textDecoration: "none",
+                                transition: "all 150ms ease",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "6px",
                             })}
                         >
-                            {link.label}
+                            <span>{link.label}</span>
                             {link.hasCartBadge && cartCount > 0 && (
                                 <span
-                                    className="badge rounded-pill ms-1"
-                                    style={{
-                                        backgroundColor: "#194638",
-                                        color: "#ffffff",
-                                        fontSize: "0.68rem",
-                                        verticalAlign: "middle",
-                                        padding: "0.25em 0.55em",
-                                    }}
+                                    className="badge rounded-pill bg-success text-white"
+                                    style={{ fontSize: "0.7rem", padding: "2px 6px" }}
                                 >
                                     {cartCount}
                                 </span>
@@ -247,233 +247,182 @@ export default function Navbar() {
                     ))}
                 </nav>
 
-                {/* ── 3. DROITE (RIGHT) : Actions Pill / Mobile Toggle ─────── */}
+                {/* ── 3. DROITE : Actions & Profil Pill ─────────────────────── */}
                 <div
                     style={{
                         ...pillGlassStyle,
-                        padding: "6px 8px 6px 14px",
+                        padding: "6px 10px",
                         display: "flex",
                         alignItems: "center",
                         gap: "8px",
-                        flexShrink: 0,
                     }}
                 >
                     {isAuthenticated ? (
-                        <div className="position-relative">
+                        <div style={{ position: "relative" }}>
                             <button
                                 type="button"
                                 onClick={() => setAccountOpen(!accountOpen)}
-                                className="btn d-flex align-items-center gap-2 rounded-pill px-3 py-1 border-0"
+                                className="d-flex align-items-center gap-2 border-0 bg-transparent rounded-pill px-3 py-1"
                                 style={{
-                                    backgroundColor: "#E8F2EC",
+                                    cursor: "pointer",
                                     color: "#15372F",
-                                    fontSize: "0.88rem",
                                     fontWeight: 600,
+                                    fontSize: "0.88rem",
                                 }}
                             >
-                                <span>{user?.name || user?.email || "Mon compte"}</span>
-                                <span style={{ fontSize: "0.72rem", opacity: 0.7 }}>▼</span>
+                                <div
+                                    className="rounded-circle d-flex align-items-center justify-content-center text-white"
+                                    style={{
+                                        width: "28px",
+                                        height: "28px",
+                                        backgroundColor: "#398565",
+                                        fontSize: "0.78rem",
+                                        fontWeight: 700,
+                                    }}
+                                >
+                                    {(user?.name || "U").charAt(0).toUpperCase()}
+                                </div>
+                                <span className="d-none d-md-inline" style={{ maxWidth: "120px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                    {user?.name || "Mon Compte"}
+                                </span>
+                                <span style={{ fontSize: "0.7rem" }}>▼</span>
                             </button>
 
                             {accountOpen && (
                                 <div
                                     style={{
                                         position: "absolute",
-                                        top: "calc(100% + 10px)",
+                                        top: "calc(100% + 12px)",
                                         right: 0,
                                         width: "220px",
-                                        backgroundColor: "#ffffff",
-                                        border: "1px solid #E2E9E3",
-                                        borderRadius: "18px",
-                                        boxShadow: "0 14px 34px rgba(21, 55, 47, 0.14)",
+                                        backgroundColor: "#FFFFFF",
+                                        borderRadius: "16px",
+                                        boxShadow: "0 12px 36px rgba(21, 55, 47, 0.15)",
+                                        border: "1px solid #E2EDE6",
                                         padding: "8px",
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        gap: "4px",
                                         zIndex: 1060,
                                     }}
                                 >
-                                    <div className="px-3 py-2 border-bottom mb-1" style={{ fontSize: "0.8rem", color: "#68756E" }}>
-                                        Rôle : <strong style={{ color: "#15372F" }}>{user?.role || "Membre"}</strong>
+                                    <div className="px-3 py-2 border-bottom mb-1">
+                                        <div className="small text-muted">Connecté en tant que</div>
+                                        <div className="fw-bold text-dark text-truncate" style={{ fontSize: "0.9rem" }}>
+                                            {user?.name || user?.email}
+                                        </div>
+                                        <span className="badge bg-light text-dark border mt-1" style={{ fontSize: "0.7rem" }}>
+                                            {user?.role || "Utilisateur"}
+                                        </span>
                                     </div>
-                                    <Link
-                                        to={roleLinks[roleLinks.length - 1]?.to || "/"}
-                                        className="d-block px-3 py-2 text-decoration-none rounded"
-                                        style={{ color: "#1D2924", fontSize: "0.88rem" }}
-                                        onClick={closeMenus}
-                                    >
-                                        Tableau de bord
-                                    </Link>
-                                    {user?.role === "Farmer" && (
-                                        <>
-                                            <Link
-                                                to="/farmer/profile"
-                                                className="d-block px-3 py-2 text-decoration-none rounded"
-                                                style={{ color: "#1D2924", fontSize: "0.88rem" }}
-                                                onClick={closeMenus}
-                                            >
-                                                Mon profil exploitant
-                                            </Link>
-                                            <Link
-                                                to="/farmer/verification"
-                                                className="d-block px-3 py-2 text-decoration-none rounded"
-                                                style={{ color: "#1D2924", fontSize: "0.88rem" }}
-                                                onClick={closeMenus}
-                                            >
-                                                Vérification du compte
-                                            </Link>
-                                        </>
-                                    )}
+
                                     {user?.role === "Client" && (
-                                        <>
-                                            <Link
-                                                to="/client/profile"
-                                                className="d-block px-3 py-2 text-decoration-none rounded"
-                                                style={{ color: "#1D2924", fontSize: "0.88rem" }}
-                                                onClick={closeMenus}
-                                            >
-                                                Mon profil acheteur
-                                            </Link>
-                                            <Link
-                                                to="/client/verification"
-                                                className="d-block px-3 py-2 text-decoration-none rounded"
-                                                style={{ color: "#1D2924", fontSize: "0.88rem" }}
-                                                onClick={closeMenus}
-                                            >
-                                                Vérification professionnelle
-                                            </Link>
-                                        </>
-                                    )}
-                                    {user?.role === "Admin" && (
                                         <Link
-                                            to="/admin/verifications"
-                                            className="d-block px-3 py-2 text-decoration-none rounded"
-                                            style={{ color: "#1D2924", fontSize: "0.88rem" }}
+                                            to="/client/dashboard"
                                             onClick={closeMenus}
+                                            className="dropdown-item px-3 py-2 rounded text-dark text-decoration-none small"
                                         >
-                                            Modération des comptes
+                                            Tableau de bord
                                         </Link>
                                     )}
+
+                                    {user?.role === "Farmer" && (
+                                        <Link
+                                            to="/farmer/products"
+                                            onClick={closeMenus}
+                                            className="dropdown-item px-3 py-2 rounded text-dark text-decoration-none small"
+                                        >
+                                            Gestion des récoltes
+                                        </Link>
+                                    )}
+
+                                    {user?.role === "Admin" && (
+                                        <Link
+                                            to="/admin"
+                                            onClick={closeMenus}
+                                            className="dropdown-item px-3 py-2 rounded text-dark text-decoration-none small"
+                                        >
+                                            Espace Administration
+                                        </Link>
+                                    )}
+
                                     <button
                                         type="button"
                                         onClick={handleLogout}
-                                        className="w-100 text-start px-3 py-2 btn btn-link text-danger text-decoration-none rounded"
-                                        style={{ fontSize: "0.88rem" }}
+                                        className="btn btn-sm btn-outline-danger w-100 rounded-pill mt-1"
+                                        style={{ fontSize: "0.82rem" }}
                                     >
-                                        Déconnexion
+                                        Se déconnecter
                                     </button>
                                 </div>
                             )}
                         </div>
                     ) : (
-                        <div className="d-none d-sm-flex align-items-center gap-2">
+                        <div className="d-flex align-items-center gap-2">
                             <Link
                                 to="/login"
-                                className="text-decoration-none px-3 py-1 rounded-pill"
+                                className="text-decoration-none px-3 py-2 rounded-pill fw-semibold"
                                 style={{
-                                    color: "#34413A",
-                                    fontSize: "0.88rem",
-                                    fontWeight: 600,
-                                    transition: "color 150ms ease",
+                                    fontSize: "0.85rem",
+                                    color: "#15372F",
+                                    transition: "background 150ms ease",
                                 }}
                             >
                                 Connexion
                             </Link>
+
                             <Link
                                 to="/register/client"
-                                className="text-decoration-none d-inline-flex align-items-center gap-1 rounded-pill px-3 py-1"
+                                className="text-decoration-none px-4 py-2 rounded-pill fw-bold"
                                 style={{
-                                    backgroundColor: "#194638",
-                                    color: "#ffffff",
-                                    fontSize: "0.88rem",
-                                    fontWeight: 600,
-                                    paddingTop: "6px",
-                                    paddingBottom: "6px",
-                                    boxShadow: "0 2px 8px rgba(25, 70, 56, 0.2)",
-                                    transition: "background 150ms ease, transform 150ms ease",
-                                }}
-                                onMouseEnter={(e) => {
-                                    e.currentTarget.style.backgroundColor = "#15372F";
-                                    e.currentTarget.style.transform = "translateY(-1px)";
-                                }}
-                                onMouseLeave={(e) => {
-                                    e.currentTarget.style.backgroundColor = "#194638";
-                                    e.currentTarget.style.transform = "translateY(0)";
+                                    fontSize: "0.85rem",
+                                    backgroundColor: "#15372F",
+                                    color: "#FFFFFF",
+                                    boxShadow: "0 4px 14px rgba(21, 55, 47, 0.2)",
+                                    transition: "all 150ms ease",
                                 }}
                             >
-                                <span>S&apos;inscrire</span>
-                                <span style={{ fontSize: "0.95rem" }}>→</span>
+                                S'inscrire →
                             </Link>
                         </div>
                     )}
 
-                    {/* Mobile Hamburger Button */}
+                    {/* Burger Button (Mobile / Tablette) */}
                     <button
                         type="button"
-                        className="btn d-lg-none p-1 border-0 rounded-circle"
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        aria-label="Ouvrir le menu de navigation"
-                        aria-expanded={mobileOpen}
+                        className="d-lg-none btn btn-sm rounded-circle d-flex align-items-center justify-content-center p-0 border-0"
                         style={{
-                            width: "36px",
-                            height: "36px",
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            gap: "4px",
-                            backgroundColor: mobileOpen ? "#E8F2EC" : "transparent",
+                            width: "38px",
+                            height: "38px",
+                            backgroundColor: mobileOpen ? "#15372F" : "rgba(21, 55, 47, 0.08)",
+                            color: mobileOpen ? "#FFFFFF" : "#15372F",
                         }}
+                        aria-label="Basculer le menu mobile"
                     >
-                        <span
-                            style={{
-                                display: "block",
-                                width: "18px",
-                                height: "2px",
-                                backgroundColor: "#15372F",
-                                transition: "all 200ms ease",
-                                transform: mobileOpen ? "translateY(6px) rotate(45deg)" : "none",
-                            }}
-                        />
-                        <span
-                            style={{
-                                display: "block",
-                                width: "18px",
-                                height: "2px",
-                                backgroundColor: "#15372F",
-                                transition: "all 200ms ease",
-                                opacity: mobileOpen ? 0 : 1,
-                            }}
-                        />
-                        <span
-                            style={{
-                                display: "block",
-                                width: "18px",
-                                height: "2px",
-                                backgroundColor: "#15372F",
-                                transition: "all 200ms ease",
-                                transform: mobileOpen ? "translateY(-6px) rotate(-45deg)" : "none",
-                            }}
-                        />
+                        {mobileOpen ? "✕" : "☰"}
                     </button>
                 </div>
 
-                {/* ── Menu Mobile Déroulant ───────────────────────────────── */}
+                {/* ── 4. Mobile Menu Drawer ─────────────────────────────────── */}
                 {mobileOpen && (
                     <div
                         style={{
                             position: "absolute",
-                            top: "calc(100% + 12px)",
+                            top: "calc(100% + 10px)",
                             left: 0,
                             right: 0,
                             backgroundColor: "rgba(255, 255, 255, 0.98)",
-                            backdropFilter: "blur(22px)",
-                            WebkitBackdropFilter: "blur(22px)",
-                            border: "1px solid rgba(226, 233, 227, 0.9)",
+                            backdropFilter: "blur(20px)",
+                            WebkitBackdropFilter: "blur(20px)",
                             borderRadius: "24px",
-                            boxShadow: "0 18px 40px rgba(21, 55, 47, 0.16)",
-                            padding: "20px 24px",
+                            border: "1px solid rgba(226, 233, 227, 0.9)",
+                            boxShadow: "0 16px 40px rgba(21, 55, 47, 0.16)",
+                            padding: "20px",
                             display: "flex",
                             flexDirection: "column",
                             gap: "12px",
-                            zIndex: 1060,
+                            zIndex: 1040,
                         }}
                     >
                         <div className="d-flex flex-column gap-1 border-bottom pb-3">
@@ -484,12 +433,8 @@ export default function Navbar() {
                                             key={link.to}
                                             href={link.to}
                                             onClick={(e) => handleHashClick(e, link.to.replace("/", ""))}
-                                            className="text-decoration-none py-2 px-3 rounded"
-                                            style={{
-                                                fontSize: "0.95rem",
-                                                fontWeight: 500,
-                                                color: "#1D2924",
-                                            }}
+                                            className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark"
+                                            style={{ fontSize: "0.95rem" }}
                                         >
                                             {link.label}
                                         </a>
@@ -501,7 +446,7 @@ export default function Navbar() {
                                         to={link.to}
                                         end={link.end}
                                         onClick={closeMenus}
-                                        className="text-decoration-none py-2 px-3 rounded"
+                                        className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark"
                                         style={({ isActive }) => ({
                                             fontSize: "0.95rem",
                                             fontWeight: isActive ? 700 : 500,
@@ -519,17 +464,16 @@ export default function Navbar() {
                                     key={link.to}
                                     to={link.to}
                                     onClick={closeMenus}
-                                    className="text-decoration-none py-2 px-3 rounded"
+                                    className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark d-flex align-items-center justify-content-between"
                                     style={({ isActive }) => ({
                                         fontSize: "0.95rem",
-                                        fontWeight: isActive ? 700 : 500,
                                         color: isActive ? "#15372F" : "#1D2924",
                                         backgroundColor: isActive ? "#E8F2EC" : "transparent",
                                     })}
                                 >
-                                    {link.label}
+                                    <span>{link.label}</span>
                                     {link.hasCartBadge && cartCount > 0 && (
-                                        <span className="badge bg-success ms-2">{cartCount}</span>
+                                        <span className="badge bg-success">{cartCount}</span>
                                     )}
                                 </NavLink>
                             ))}
@@ -540,28 +484,17 @@ export default function Navbar() {
                                 <Link
                                     to="/login"
                                     onClick={closeMenus}
-                                    className="btn btn-outline-dark rounded-pill py-2 text-center"
-                                    style={{
-                                        borderColor: "#CBD7CE",
-                                        color: "#1D2924",
-                                        fontSize: "0.92rem",
-                                        fontWeight: 600,
-                                    }}
+                                    className="btn btn-outline-dark rounded-pill py-2 text-center fw-semibold"
                                 >
                                     Connexion
                                 </Link>
                                 <Link
                                     to="/register/client"
                                     onClick={closeMenus}
-                                    className="btn rounded-pill py-2 text-center"
-                                    style={{
-                                        backgroundColor: "#194638",
-                                        color: "#ffffff",
-                                        fontSize: "0.92rem",
-                                        fontWeight: 600,
-                                    }}
+                                    className="btn rounded-pill py-2 text-center text-white fw-bold"
+                                    style={{ backgroundColor: "#15372F" }}
                                 >
-                                    S&apos;inscrire sur AgriFlow →
+                                    S'inscrire sur AgriFlow →
                                 </Link>
                             </div>
                         )}

@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { Button, Card, Badge } from "../common";
 
 /**
- * HomeBuyerSection — Espace dédié aux acheteurs professionnels
- * Stylisé selon le Design System AgriFlow (cartes unifiées, badges, boutons accessibles).
+ * HomeBuyerSection — Espace dédié aux acheteurs professionnels (Lot 13)
+ * Design épuré Samsung One UI : contrastes nets, typographie soignée, orientation B2B.
  */
 export default function HomeBuyerSection() {
     return (
@@ -19,7 +19,7 @@ export default function HomeBuyerSection() {
         >
             <Container>
                 <Row className="align-items-center g-5">
-                    {/* Left Column: Visual summary cards for buyers */}
+                    {/* Colonne gauche : Profils d'acheteurs professionnels */}
                     <Col lg={5} className="order-2 order-lg-1">
                         <Card
                             className="p-4 p-md-5"
@@ -30,7 +30,7 @@ export default function HomeBuyerSection() {
                         >
                             <div className="mb-4">
                                 <Badge variant="green">
-                                    COMMERCES & RESTAURATION
+                                    COMMERCES &amp; RESTAURATION
                                 </Badge>
                             </div>
 
@@ -49,7 +49,7 @@ export default function HomeBuyerSection() {
                                 <Card className="p-3" style={{ backgroundColor: "var(--af-surface, #FFFFFF)" }}>
                                     <div className="d-flex justify-content-between align-items-center mb-1">
                                         <div className="fw-bold" style={{ color: "var(--af-green-950, #15372F)", fontSize: "0.95rem" }}>
-                                            Épiceries fines & Primeurs
+                                            Épiceries fines &amp; Primeurs
                                         </div>
                                         <span className="small text-muted">Lots calibrés</span>
                                     </div>
@@ -61,7 +61,7 @@ export default function HomeBuyerSection() {
                                 <Card className="p-3" style={{ backgroundColor: "var(--af-surface, #FFFFFF)" }}>
                                     <div className="d-flex justify-content-between align-items-center mb-1">
                                         <div className="fw-bold" style={{ color: "var(--af-green-950, #15372F)", fontSize: "0.95rem" }}>
-                                            Restaurateurs & Traiteurs
+                                            Restaurateurs &amp; Traiteurs
                                         </div>
                                         <span className="small text-muted">Direct exploitation</span>
                                     </div>
@@ -73,7 +73,7 @@ export default function HomeBuyerSection() {
                                 <Card className="p-3" style={{ backgroundColor: "var(--af-surface, #FFFFFF)" }}>
                                     <div className="d-flex justify-content-between align-items-center mb-1">
                                         <div className="fw-bold" style={{ color: "var(--af-green-950, #15372F)", fontSize: "0.95rem" }}>
-                                            Marchés & Demi-Grossistes
+                                            Marchés &amp; Demi-Grossistes
                                         </div>
                                         <span className="small text-muted">Gros volumes</span>
                                     </div>
@@ -83,24 +83,27 @@ export default function HomeBuyerSection() {
                                 </Card>
                             </div>
 
-                            <Button
-                                as={Link}
-                                to="/products"
-                                variant="outline"
-                                pill
-                                className="w-100 py-2 text-center"
-                            >
-                                Explorer le catalogue de récoltes →
-                            </Button>
+                            <div className="d-flex align-items-center gap-2 pt-2 border-top" style={{ borderColor: "var(--af-border, #E2E9E3)" }}>
+                                <span className="small text-muted">
+                                    🔒 Profils vérifiés · Facturation &amp; bons de livraison conformes.
+                                </span>
+                            </div>
                         </Card>
                     </Col>
 
-                    {/* Right Column: Narrative & 3 core features */}
+                    {/* Colonne droite : Proposition de valeur & Avantages B2B */}
                     <Col lg={7} className="order-1 order-lg-2">
-                        <div className="mb-3">
-                            <Badge variant="green">
-                                ESPACE ACHETEURS PROFESSIONNELS
-                            </Badge>
+                        <div
+                            className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
+                            style={{
+                                backgroundColor: "var(--af-green-100, #E8F2EC)",
+                                color: "var(--af-green-950, #15372F)",
+                                fontSize: "0.78rem",
+                                fontWeight: 700,
+                                letterSpacing: "0.06em",
+                            }}
+                        >
+                            SOURCING PROFESSIONNEL DIRECT
                         </div>
 
                         <h2
@@ -112,7 +115,7 @@ export default function HomeBuyerSection() {
                                 letterSpacing: "-0.03em",
                             }}
                         >
-                            Sécurisez vos approvisionnements sans surprise.
+                            Simplifiez vos achats agricoles sans intermédiaires.
                         </h2>
 
                         <p
@@ -121,15 +124,14 @@ export default function HomeBuyerSection() {
                                 color: "var(--af-ink-600, #68756E)",
                                 fontSize: "1.05rem",
                                 lineHeight: 1.7,
-                                maxWidth: "620px",
                             }}
                         >
-                            Fini les intermédiaires multiples qui augmentent vos coûts et réduisent la fraîcheur de vos
-                            produits. Commandez directement auprès des exploitants agricoles avec une visibilité
-                            totale sur les lots et les plannings d&apos;expédition.
+                            AgriFlow digitalise les relations entre acheteurs professionnels et producteurs agricoles.
+                            Consultez les disponibilités réelles des terroirs marocains et passez vos commandes directes
+                            en toute transparence.
                         </p>
 
-                        <div className="d-flex flex-column gap-3 mb-4">
+                        <div className="d-flex flex-column gap-3 mb-5">
                             <Card className="p-3">
                                 <div className="d-flex align-items-start gap-3">
                                     <span

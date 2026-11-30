@@ -2,6 +2,10 @@ import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import heroImg from "../../assets/hero.png";
 
+/**
+ * HomeHero — Hero Section plein écran pour la Marketplace B2B AgriFlow (Lot 13)
+ * Design éditorial moderne, contrastes étudiés, typographie Samsung One UI.
+ */
 export default function HomeHero() {
     return (
         <section
@@ -14,7 +18,7 @@ export default function HomeHero() {
             }}
         >
             <Container>
-                {/* Widescreen Hero Container strictly constrained within 100vh */}
+                {/* Conteneur Hero Widescreen contraint dans le viewport */}
                 <div
                     style={{
                         position: "relative",
@@ -29,7 +33,7 @@ export default function HomeHero() {
                         backgroundColor: "#15372F",
                     }}
                 >
-                    {/* Background Agricultural Photograph */}
+                    {/* Photographie agricole de fond */}
                     <img
                         src={heroImg}
                         alt="Exploitation agricole marocaine et récoltes en direct"
@@ -45,7 +49,7 @@ export default function HomeHero() {
                         }}
                     />
 
-                    {/* Gradient Overlay for high text contrast and editorial polish */}
+                    {/* Gradient Overlay pour lisibilité et contraste élevé */}
                     <div
                         style={{
                             position: "absolute",
@@ -58,7 +62,7 @@ export default function HomeHero() {
                             padding: "clamp(24px, 4vw, 48px)",
                         }}
                     >
-                        {/* Top Tag */}
+                        {/* Tags supérieurs */}
                         <div className="d-flex justify-content-between align-items-center">
                             <span
                                 className="px-3 py-1 rounded-pill fw-bold"
@@ -90,7 +94,7 @@ export default function HomeHero() {
                             </span>
                         </div>
 
-                        {/* Bottom Content : Title, Subtitle, CTA Actions */}
+                        {/* Contenu inférieur : Titre, sous-titre, actions directes */}
                         <Row className="align-items-end g-4">
                             <Col lg={8} xl={7}>
                                 <h1
@@ -115,9 +119,9 @@ export default function HomeHero() {
                                         textShadow: "0 1px 4px rgba(0,0,0,0.25)",
                                     }}
                                 >
-                                    AgriFlow relie les exploitants agricoles du Maroc aux commerçants,
-                                    restaurateurs et acheteurs professionnels. Récoltes fraîches au juste prix,
-                                    sans intermédiaire.
+                                    AgriFlow relie directement les exploitants agricoles du Maroc aux commerçants,
+                                    restaurateurs et acheteurs professionnels. Récoltes fraîches en gros, au juste prix
+                                    et sans intermédiaire.
                                 </p>
 
                                 <div className="d-flex flex-wrap gap-3">

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Container, Row, Col, Alert } from "react-bootstrap";
 import { fetchProducts, setSearchQuery } from "../../features/products/productSlice";
 import {
     selectAllProducts,
@@ -8,439 +9,384 @@ import {
     selectProductsPagination,
     selectSearchQuery,
 } from "../../features/products/productSelectors";
-
-/* ─── helpers ──────────────────────────────────────────────────────────────── */
 import ProductCard from "../../components/products/ProductCard";
+import ProductFilterBar from "../../components/products/ProductFilterBar";
+import { EmptyState, LoadingState, Button } from "../../components/common";
 
+/**
+ * SkeletonCard — Placeholder d'attente sobre inspiré One UI
+ */
 function SkeletonCard() {
     return (
-        <div className="agri-card agri-skeleton">
-            <div className="agri-skeleton-img" />
-            <div className="agri-card-body">
-                <div className="agri-skeleton-line w-70" />
-                <div className="agri-skeleton-line w-90" />
-                <div className="agri-skeleton-line w-40" />
+        <div
+            className="rounded-4 p-3 h-100 d-flex flex-column"
+            style={{
+                backgroundColor: "var(--af-surface, #FFFFFF)",
+                border: "1px solid var(--af-border, #E2E9E3)",
+                minHeight: "360px",
+            }}
+        >
+            <div
+                className="rounded-3 mb-3"
+                style={{
+                    backgroundColor: "var(--af-canvas, #F6F8F5)",
+                    height: "190px",
+                    width: "100%",
+                    animation: "pulse 1.5s infinite ease-in-out",
+                }}
+            />
+            <div
+                className="rounded-pill mb-2"
+                style={{
+                    backgroundColor: "var(--af-canvas, #F6F8F5)",
+                    height: "14px",
+                    width: "40%",
+                }}
+            />
+            <div
+                className="rounded-pill mb-3"
+                style={{
+                    backgroundColor: "var(--af-canvas, #F6F8F5)",
+                    height: "20px",
+                    width: "75%",
+                }}
+            />
+            <div
+                className="mt-auto pt-2 border-top d-flex justify-content-between align-items-center"
+                style={{ borderColor: "var(--af-border, #E2E9E3)" }}
+            >
+                <div
+                    className="rounded-pill"
+                    style={{
+                        backgroundColor: "var(--af-canvas, #F6F8F5)",
+                        height: "22px",
+                        width: "45%",
+                    }}
+                />
+                <div
+                    className="rounded-circle"
+                    style={{
+                        backgroundColor: "var(--af-canvas, #F6F8F5)",
+                        height: "32px",
+                        width: "32px",
+                    }}
+                />
             </div>
         </div>
     );
 }
 
-/* ─── Page ──────────────────────────────────────────────────────────────────── */
+/**
+ * Helper d'extraction du prix unitaire d'un produit
+ */
+function getProductEffectivePrice(product) {
+    if (!product) return 0;
+    const quantities = product.quantities || [];
+    if (quantities.length > 0 && quantities[0].price != null) {
+        return parseFloat(quantities[0].price) || 0;
+    }
+    if (product.price != null) {
+        return parseFloat(product.price) || 0;
+    }
+    if (product.base_price != null) {
+        return parseFloat(product.base_price) || 0;
+    }
+    return 0;
+}
+
+/**
+ * ProductsPage — Catalogue professionnel des récoltes B2B (Lot 13)
+ * Navigation intuitive, filtres complets, design aéré Samsung One UI.
+ */
 export default function ProductsPage() {
     const dispatch = useDispatch();
-    const products = useSelector(selectAllProducts);
+    const rawProducts = useSelector(selectAllProducts);
+    const products = useMemo(() => rawProducts || [], [rawProducts]);
     const loading = useSelector(selectProductsLoading);
     const error = useSelector(selectProductsError);
     const pagination = useSelector(selectProductsPagination);
     const searchQuery = useSelector(selectSearchQuery);
 
+    // États locaux des filtres
     const [localSearch, setLocalSearch] = useState(searchQuery || "");
+    const [selectedZone, setSelectedZone] = useState("all");
+    const [selectedPriceTier, setSelectedPriceTier] = useState("all");
+    const [sortBy, setSortBy] = useState("latest");
     const [page, setPage] = useState(1);
 
+    // Chargement initial et synchronisation de page
     useEffect(() => {
-        dispatch(fetchProducts({ page, search: localSearch }));
+        dispatch(fetchProducts({ page, search: localSearch.trim() || undefined }));
     }, [dispatch, page]);
 
-    function handleSearch(e) {
-        e.preventDefault();
+    // Extraction des bassins de production (zones) uniques
+    const zoneOptions = useMemo(() => {
+        const set = new Set();
+        products.forEach((p) => {
+            const z = p.farmer?.zone;
+            if (z && typeof z === "string" && z.trim().length > 0) {
+                set.add(z.trim());
+            }
+        });
+        return Array.from(set).sort();
+    }, [products]);
+
+    // Soumission de recherche textuelle au backend
+    function handleSearchSubmit(e) {
+        if (e && e.preventDefault) e.preventDefault();
         dispatch(setSearchQuery(localSearch));
         setPage(1);
-        dispatch(fetchProducts({ page: 1, search: localSearch }));
+        dispatch(fetchProducts({ page: 1, search: localSearch.trim() || undefined }));
     }
 
+    // Réinitialisation de l'ensemble des filtres
+    function handleResetFilters() {
+        setLocalSearch("");
+        setSelectedZone("all");
+        setSelectedPriceTier("all");
+        setSortBy("latest");
+        setPage(1);
+        dispatch(setSearchQuery(""));
+        dispatch(fetchProducts({ page: 1, search: undefined }));
+    }
+
+    // Filtrage et tri côté client sur les données reçues
+    const filteredAndSortedProducts = useMemo(() => {
+        let result = [...products];
+
+        // 1. Filtre par bassin / région
+        if (selectedZone && selectedZone !== "all") {
+            result = result.filter(
+                (p) => p.farmer?.zone && p.farmer.zone.toLowerCase() === selectedZone.toLowerCase()
+            );
+        }
+
+        // 2. Filtre par gamme de prix (MAD)
+        if (selectedPriceTier && selectedPriceTier !== "all") {
+            result = result.filter((p) => {
+                const price = getProductEffectivePrice(p);
+                if (selectedPriceTier === "under_10") return price < 10;
+                if (selectedPriceTier === "10_to_25") return price >= 10 && price <= 25;
+                if (selectedPriceTier === "above_25") return price > 25;
+                return true;
+            });
+        }
+
+        // 3. Tri
+        if (sortBy === "price_asc") {
+            result.sort((a, b) => getProductEffectivePrice(a) - getProductEffectivePrice(b));
+        } else if (sortBy === "price_desc") {
+            result.sort((a, b) => getProductEffectivePrice(b) - getProductEffectivePrice(a));
+        } else if (sortBy === "name_asc") {
+            result.sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr"));
+        }
+
+        return result;
+    }, [products, selectedZone, selectedPriceTier, sortBy]);
+
+    const hasActiveFilters =
+        Boolean(localSearch.trim()) ||
+        selectedZone !== "all" ||
+        selectedPriceTier !== "all" ||
+        sortBy !== "latest";
+
     return (
-        <>
-            {/* ── Inline styles (self-contained, no external CSS file needed) ── */}
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-                .agri-page {
-                    min-height: 100vh;
-                    background-color: #f5f8f6;
-                    font-family: 'Inter', sans-serif;
-                    color: #334155;
-                }
-
-                /* ── Hero banner ── */
-                .agri-hero {
-                    position: relative;
-                    padding: 4rem 2rem 3rem;
-                    text-align: center;
-                    overflow: hidden;
-                    background-color: #ffffff;
-                    border-bottom: 1px solid #e2ede6;
-                }
-                .agri-hero::before {
-                    content: '';
-                    position: absolute;
-                    inset: 0;
-                    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(22,163,74,0.06) 0%, transparent 70%);
-                    pointer-events: none;
-                }
-                .agri-hero-tag {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: .45rem;
-                    background: #e6f7ed;
-                    border: 1px solid rgba(22,163,74,0.3);
-                    border-radius: 999px;
-                    padding: .35rem 1rem;
-                    font-size: .78rem;
-                    font-weight: 700;
-                    color: #15803d;
-                    letter-spacing: .08em;
-                    text-transform: uppercase;
-                    margin-bottom: 1.2rem;
-                }
-                .agri-hero h1 {
-                    font-size: clamp(2rem, 5vw, 3.2rem);
-                    font-weight: 850;
-                    color: #0f2942;
-                    margin: 0 0 .8rem;
-                    line-height: 1.15;
-                }
-                .agri-hero p {
-                    color: #475569;
-                    font-size: 1.05rem;
-                    max-width: 520px;
-                    margin: 0 auto 2.2rem;
-                }
-
-                /* ── Search bar ── */
-                .agri-search-form {
-                    display: flex;
-                    max-width: 540px;
-                    margin: 0 auto;
-                    gap: .6rem;
-                }
-                .agri-search-input {
-                    flex: 1;
-                    padding: .85rem 1.2rem;
-                    border-radius: 12px;
-                    border: 1.5px solid #cbd5e1;
-                    background: #ffffff;
-                    color: #0f2942;
-                    font-size: .95rem;
-                    font-family: inherit;
-                    outline: none;
-                    transition: border-color .15s, box-shadow .15s;
-                }
-                .agri-search-input::placeholder { color: #94a3b8; }
-                .agri-search-input:focus {
-                    border-color: #16a34a;
-                    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
-                }
-                .agri-search-btn {
-                    padding: .85rem 1.6rem;
-                    border-radius: 12px;
-                    border: none;
-                    background: #0f2942;
-                    color: #ffffff;
-                    font-weight: 700;
-                    font-size: .95rem;
-                    cursor: pointer;
-                    transition: transform .15s, background-color .15s, box-shadow .15s;
-                    font-family: inherit;
-                }
-                .agri-search-btn:hover {
-                    background-color: #0a1c2d;
-                    transform: translateY(-1.5px);
-                    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.25);
-                }
-
-                /* ── Main content wrapper ── */
-                .agri-content {
-                    max-width: 1280px;
-                    margin: 0 auto;
-                    padding: 2rem 1.5rem 4rem;
-                }
-
-                /* ── Stats bar ── */
-                .agri-stats {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    padding: .8rem 0 1.6rem;
-                    border-bottom: 1px solid #e2ede6;
-                    margin-bottom: 2rem;
-                    flex-wrap: wrap;
-                    gap: .6rem;
-                }
-                .agri-stats-count { font-size: .92rem; color: #475569; }
-                .agri-stats-count span { color: #16a34a; font-weight: 750; }
-
-                /* ── Grid ── */
-                .agri-grid {
-                    display: grid;
-                    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-                    gap: 1.6rem;
-                }
-
-                /* ── Product card ── */
-                .agri-card {
-                    background: #ffffff;
-                    border: 1px solid #e2ede6;
-                    border-radius: 18px;
-                    overflow: hidden;
-                    display: flex;
-                    flex-direction: column;
-                    transition: transform .2s, border-color .2s, box-shadow .2s;
-                    cursor: pointer;
-                    box-shadow: 0 4px 16px rgba(15, 41, 66, 0.05);
-                }
-                .agri-card:hover {
-                    transform: translateY(-5px);
-                    border-color: rgba(22, 163, 74, 0.35);
-                    box-shadow: 0 10px 24px rgba(15, 41, 66, 0.12);
-                }
-                .agri-card-img-wrap {
-                    position: relative;
-                    height: 200px;
-                    overflow: hidden;
-                }
-                .agri-card-img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    transition: transform .4s;
-                }
-                .agri-card:hover .agri-card-img { transform: scale(1.06); }
-                .agri-badge {
-                    position: absolute;
-                    top: 10px;
-                    right: 10px;
-                    font-size: .7rem;
-                    font-weight: 700;
-                    padding: .28rem .72rem;
-                    border-radius: 999px;
-                    letter-spacing: .05em;
-                }
-                .agri-badge-in {
-                    background: #d1fae5;
-                    border: 1px solid #10b981;
-                    color: #065f46;
-                }
-                .agri-badge-out {
-                    background: #fee2e2;
-                    border: 1px solid #ef4444;
-                    color: #991b1b;
-                }
-                .agri-card-body {
-                    padding: 1.1rem 1.2rem 1.2rem;
-                    display: flex;
-                    flex-direction: column;
-                    gap: .4rem;
-                    flex: 1;
-                }
-                .agri-card-title {
-                    font-size: 1.05rem;
-                    font-weight: 800;
-                    color: #0f2942;
-                    margin: 0;
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                }
-                .agri-card-desc {
-                    font-size: .85rem;
-                    color: #475569;
-                    margin: 0;
-                    display: -webkit-box;
-                    -webkit-line-clamp: 2;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-                    line-height: 1.5;
-                }
-                .agri-card-footer {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    margin-top: .6rem;
-                    padding-top: .7rem;
-                    border-top: 1px solid #f1f5f9;
-                }
-                .agri-price {
-                    font-size: 1.1rem;
-                    font-weight: 850;
-                    color: #16a34a;
-                }
-                .agri-card-farmer {
-                    font-size: .78rem;
-                    color: #475569;
-                    font-weight: 600;
-                }
-
-                /* ── Skeleton loader ── */
-                .agri-skeleton { cursor: default; pointer-events: none; }
-                .agri-skeleton-img {
-                    height: 200px;
-                    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-                    background-size: 200% 100%;
-                    animation: shimmer 1.5s infinite;
-                }
-                .agri-skeleton-line {
-                    height: 14px;
-                    border-radius: 8px;
-                    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-                    background-size: 200% 100%;
-                    animation: shimmer 1.5s infinite;
-                    margin-bottom: .6rem;
-                }
-                .w-70 { width: 70%; }
-                .w-90 { width: 90%; }
-                .w-40 { width: 40%; }
-                @keyframes shimmer {
-                    0% { background-position: 200% 0; }
-                    100% { background-position: -200% 0; }
-                }
-
-                /* ── Empty / Error states ── */
-                .agri-state-box {
-                    grid-column: 1 / -1;
-                    text-align: center;
-                    padding: 5rem 2rem;
-                }
-                .agri-state-icon { font-size: 3.5rem; margin-bottom: 1rem; }
-                .agri-state-box h2 { font-size: 1.3rem; color: #0f2942; margin: 0 0 .5rem; }
-                .agri-state-box p { color: #64748b; font-size: .9rem; }
-
-                /* ── Pagination ── */
-                .agri-pagination {
-                    display: flex;
-                    justify-content: center;
-                    gap: .5rem;
-                    margin-top: 3rem;
-                    flex-wrap: wrap;
-                }
-                .agri-page-btn {
-                    min-width: 40px;
-                    height: 40px;
-                    border-radius: 10px;
-                    border: 1.5px solid #cbd5e1;
-                    background: #ffffff;
-                    color: #475569;
-                    font-weight: 600;
-                    font-size: .88rem;
-                    cursor: pointer;
-                    transition: all .15s;
-                    font-family: inherit;
-                    padding: 0 .8rem;
-                }
-                .agri-page-btn:hover:not(:disabled) {
-                    border-color: #16a34a;
-                    color: #16a34a;
-                    background: #f0fdf4;
-                }
-                .agri-page-btn.active {
-                    background: #0f2942;
-                    border-color: transparent;
-                    color: #ffffff;
-                }
-                .agri-page-btn:disabled { opacity: .35; cursor: not-allowed; }
-            `}</style>
-
-            <div className="agri-page">
-                {/* ── Hero ── */}
-                <header className="agri-hero">
-                    <div className="agri-hero-tag">
-                        <span>🌿</span> Fresh from the Farm
+        <div
+            className="af-catalog-page py-4 py-md-5"
+            style={{
+                backgroundColor: "var(--af-canvas, #F6F8F5)",
+                minHeight: "calc(100vh - 88px)",
+            }}
+        >
+            <Container>
+                {/* ── 1. En-tête sobre style Samsung One UI ─────────────────── */}
+                <header className="mb-4 text-center text-md-start">
+                    <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2"
+                        style={{
+                            backgroundColor: "var(--af-green-100, #E8F2EC)",
+                            color: "var(--af-green-950, #15372F)",
+                            fontSize: "0.75rem",
+                            fontWeight: 700,
+                            letterSpacing: "0.06em",
+                            textTransform: "uppercase",
+                        }}
+                    >
+                        <span>🇲🇦</span> Marketplace B2B · Circuit Court
                     </div>
-                    <h1>AgriFlow Marketplace</h1>
-                    <p>Discover premium agricultural products, harvested fresh and delivered directly to you.</p>
 
-                    {/* Search */}
-                    <form className="agri-search-form" onSubmit={handleSearch} id="product-search-form">
-                        <input
-                            id="product-search-input"
-                            type="text"
-                            className="agri-search-input"
-                            placeholder="Search products, categories…"
-                            value={localSearch}
-                            onChange={(e) => setLocalSearch(e.target.value)}
-                        />
-                        <button type="submit" className="agri-search-btn" id="product-search-btn">
-                            Search
-                        </button>
-                    </form>
+                    <h1
+                        className="fw-bold mb-2"
+                        style={{
+                            color: "var(--af-green-950, #15372F)",
+                            fontSize: "clamp(1.9rem, 3.2vw, 2.7rem)",
+                            lineHeight: 1.15,
+                            letterSpacing: "-0.025em",
+                        }}
+                    >
+                        Catalogue des Récoltes Agricoles
+                    </h1>
+
+                    <p
+                        className="mb-0 text-muted"
+                        style={{
+                            fontSize: "1.02rem",
+                            maxWidth: "720px",
+                            lineHeight: 1.6,
+                        }}
+                    >
+                        Approvisionnez votre établissement en direct des exploitations et coopératives partenaires.
+                        Lots maraîchers, agrumes, huiles et produits du terroir disponibles en gros.
+                    </p>
                 </header>
 
-                {/* ── Content ── */}
-                <main className="agri-content">
-                    {/* Stats bar */}
-                    <div className="agri-stats">
-                        <p className="agri-stats-count">
-                            {loading ? "Loading…" : (
-                                <>Showing <span>{products.length}</span>
-                                    {pagination.totalItems > 0 && <> of <span>{pagination.totalItems}</span></>} products
-                                </>
-                            )}
-                        </p>
-                    </div>
+                {/* ── 2. Barre d'outils, Recherche et Filtres ───────────────── */}
+                <ProductFilterBar
+                    searchQuery={localSearch}
+                    onSearchChange={setLocalSearch}
+                    onSearchSubmit={handleSearchSubmit}
+                    selectedZone={selectedZone}
+                    onZoneChange={setSelectedZone}
+                    zoneOptions={zoneOptions}
+                    sortBy={sortBy}
+                    onSortChange={setSortBy}
+                    selectedPriceTier={selectedPriceTier}
+                    onPriceTierChange={setSelectedPriceTier}
+                    onResetFilters={handleResetFilters}
+                    totalCount={products.length}
+                    filteredCount={filteredAndSortedProducts.length}
+                    hasActiveFilters={hasActiveFilters}
+                />
 
-                    {/* Error */}
-                    {error && !loading && (
-                        <div className="agri-grid">
-                            <div className="agri-state-box">
-                                <div className="agri-state-icon">⚠️</div>
-                                <h2>Something went wrong</h2>
-                                <p>{typeof error === "string" ? error : "Failed to load products. Please try again."}</p>
-                            </div>
+                {/* ── 3. Alerte d'erreur éventuelle ─────────────────────────── */}
+                {error && !loading && (
+                    <Alert
+                        variant="danger"
+                        className="rounded-4 mb-4 shadow-sm d-flex align-items-center justify-content-between"
+                        style={{ borderColor: "#FED7AA" }}
+                    >
+                        <div>
+                            <strong>Erreur de synchronisation :</strong>{" "}
+                            {typeof error === "string" ? error : error?.message || "Impossible de charger les récoltes pour le moment."}
                         </div>
-                    )}
+                        <Button
+                            variant="secondary"
+                            size="sm"
+                            pill
+                            onClick={() => dispatch(fetchProducts({ page: 1, search: localSearch.trim() || undefined }))}
+                        >
+                            Réessayer
+                        </Button>
+                    </Alert>
+                )}
 
-                    {/* Grid */}
-                    {!error && (
-                        <div className="agri-grid">
-                            {loading
-                                ? Array.from({ length: 8 }).map((_, i) => <SkeletonCard key={i} />)
-                                : products.length === 0
-                                    ? (
-                                        <div className="agri-state-box">
-                                            <div className="agri-state-icon">🌱</div>
-                                            <h2>No products found</h2>
-                                            <p>Try a different search term or check back later.</p>
-                                        </div>
-                                    )
-                                    : products.map((p) => <ProductCard key={p.id} product={p} />)
+                {/* ── 4. Grille des Produits / États ────────────────────────── */}
+                {loading && products.length === 0 ? (
+                    <Row className="g-4">
+                        {Array.from({ length: 8 }).map((_, i) => (
+                            <Col key={i} xs={12} sm={6} md={4} lg={3}>
+                                <SkeletonCard />
+                            </Col>
+                        ))}
+                    </Row>
+                ) : filteredAndSortedProducts.length === 0 ? (
+                    <div className="py-5">
+                        <EmptyState
+                            icon="🌾"
+                            title="Aucune récolte ne correspond à vos critères"
+                            description={
+                                hasActiveFilters
+                                    ? "Essayez d'élargir votre recherche en retirant certains filtres de prix ou de région."
+                                    : "Les producteurs partenaires mettent à jour leurs disponibilités au rythme des récoltes."
                             }
-                        </div>
-                    )}
-
-                    {/* Pagination */}
-                    {!loading && pagination.totalPages > 1 && (
-                        <nav className="agri-pagination" aria-label="Product pages">
-                            <button
-                                className="agri-page-btn"
-                                id="pagination-prev"
-                                disabled={page <= 1}
-                                onClick={() => setPage((p) => p - 1)}
-                            >
-                                ← Prev
-                            </button>
-
-                            {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((n) => (
-                                <button
-                                    key={n}
-                                    id={`pagination-page-${n}`}
-                                    className={`agri-page-btn${page === n ? " active" : ""}`}
-                                    onClick={() => setPage(n)}
-                                >
-                                    {n}
-                                </button>
+                            action={
+                                hasActiveFilters ? (
+                                    <Button
+                                        variant="secondary"
+                                        pill
+                                        onClick={handleResetFilters}
+                                    >
+                                        Réinitialiser tous les filtres
+                                    </Button>
+                                ) : (
+                                    <Button
+                                        variant="primary"
+                                        pill
+                                        onClick={() => dispatch(fetchProducts({ page: 1 }))}
+                                    >
+                                        Actualiser le catalogue
+                                    </Button>
+                                )
+                            }
+                        />
+                    </div>
+                ) : (
+                    <>
+                        <Row className="g-4">
+                            {filteredAndSortedProducts.map((product) => (
+                                <Col key={product.id} xs={12} sm={6} md={4} lg={3}>
+                                    <ProductCard product={product} />
+                                </Col>
                             ))}
+                        </Row>
 
-                            <button
-                                className="agri-page-btn"
-                                id="pagination-next"
-                                disabled={page >= pagination.totalPages}
-                                onClick={() => setPage((p) => p + 1)}
+                        {/* ── 5. Pagination Redux ───────────────────────────── */}
+                        {!loading && pagination && pagination.totalPages > 1 && (
+                            <nav
+                                className="mt-5 d-flex justify-content-center align-items-center gap-2 flex-wrap"
+                                aria-label="Pagination du catalogue"
                             >
-                                Next →
-                            </button>
-                        </nav>
-                    )}
-                </main>
-            </div>
-        </>
+                                <Button
+                                    variant="outline"
+                                    pill
+                                    size="sm"
+                                    disabled={page <= 1}
+                                    onClick={() => {
+                                        setPage((p) => Math.max(1, p - 1));
+                                        window.scrollTo({ top: 0, behavior: "smooth" });
+                                    }}
+                                >
+                                    ← Page précédente
+                                </Button>
+
+                                <div className="d-flex align-items-center gap-1 mx-2">
+                                    {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((n) => (
+                                        <button
+                                            key={n}
+                                            type="button"
+                                            className="btn btn-sm rounded-pill px-3 fw-bold"
+                                            style={{
+                                                backgroundColor: page === n ? "var(--af-green-950, #15372F)" : "transparent",
+                                                color: page === n ? "#FFFFFF" : "var(--af-ink-600, #68756E)",
+                                                border: page === n ? "none" : "1px solid var(--af-border, #E2E9E3)",
+                                                minWidth: "38px",
+                                            }}
+                                            onClick={() => {
+                                                setPage(n);
+                                                window.scrollTo({ top: 0, behavior: "smooth" });
+                                            }}
+                                        >
+                                            {n}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <Button
+                                    variant="outline"
+                                    pill
+                                    size="sm"
+                                    disabled={page >= pagination.totalPages}
+                                    onClick={() => {
+                                        setPage((p) => Math.min(pagination.totalPages, p + 1));
+                                        window.scrollTo({ top: 0, behavior: "smooth" });
+                                    }}
+                                >
+                                    Page suivante →
+                                </Button>
+                            </nav>
+                        )}
+                    </>
+                )}
+            </Container>
+        </div>
     );
 }

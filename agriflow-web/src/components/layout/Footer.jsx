@@ -2,6 +2,10 @@ import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
 
+/**
+ * Footer — Pied de page officiel AgriFlow (Lot 13)
+ * Logo cliquable, navigation complète, engagements B2B et coordonnées directes.
+ */
 export default function Footer() {
     return (
         <footer
@@ -15,7 +19,7 @@ export default function Footer() {
                 <Row className="g-4">
                     <Col md={5} lg={4}>
                         <div className="d-flex align-items-center gap-2 mb-3">
-                            <Logo height={30} alt="AgriFlow Logo" />
+                            <Logo height={32} alt="AgriFlow Logo" to="/" />
                             <span
                                 style={{
                                     fontSize: "1.25rem",
@@ -47,7 +51,7 @@ export default function Footer() {
                                 border: "1px solid rgba(255, 255, 255, 0.1)",
                             }}
                         >
-                            <span>Déployé au Maroc · Agadir, Souss-Massa & Régions</span>
+                            <span>Déployé au Maroc · Agadir, Souss-Massa &amp; Régions</span>
                         </div>
                     </Col>
 
@@ -102,7 +106,7 @@ export default function Footer() {
                                 color: "#FFFFFF",
                             }}
                         >
-                            Engagements & Confiance
+                            Engagements &amp; Confiance
                         </h6>
                         <ul className="list-unstyled d-flex flex-column gap-2 mb-0" style={{ fontSize: "0.88rem", color: "#B8CFC3" }}>
                             <li className="d-flex align-items-start gap-2">
@@ -130,7 +134,7 @@ export default function Footer() {
                                 color: "#FFFFFF",
                             }}
                         >
-                            Support
+                            Support B2B
                         </h6>
                         <div style={{ fontSize: "0.88rem", color: "#B8CFC3", lineHeight: 1.7 }}>
                             <div>contact@agriflow.ma</div>

@@ -17,6 +17,10 @@ import {
     ErrorState,
 } from "../common";
 
+/**
+ * HomeFeaturedProducts — Sélection de récoltes agricoles disponibles en direct (Lot 13)
+ * Présentation Samsung One UI : en-tête sobre, grille de cartes B2B, état vide & chargement.
+ */
 export default function HomeFeaturedProducts() {
     const dispatch = useDispatch();
     const products = useSelector(selectAllProducts);

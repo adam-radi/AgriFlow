@@ -31,8 +31,8 @@ import {
 } from "../../components/common";
 
 /**
- * ProductDetailsPage — Landing page épurée et professionnelle pour chaque récolte
- * Présentation aérée, concise et visuelle, sans blocs de texte surchargés.
+ * ProductDetailsPage — Fiche descriptive professionnelle d'un lot agricole (Lot 13)
+ * Présentation aérée, concise et visuelle, adaptée aux acheteurs B2B.
  */
 export default function ProductDetailsPage() {
     const { id } = useParams();
@@ -66,7 +66,7 @@ export default function ProductDetailsPage() {
         }
     }, [dispatch, allProducts]);
 
-    // Détermination de la récolte active et du conditionnement sélectionné
+    // Détermination du conditionnement sélectionné
     const quantities = product?.quantities || [];
     const selectedQty =
         quantities.find((q) => q.id === selectedQtyId) ||
@@ -108,7 +108,7 @@ export default function ProductDetailsPage() {
         return others.slice(0, 4);
     }, [product, allProducts]);
 
-    // Gestion de l'ajout au panier / commande
+    // Gestion de l'ajout au panier
     const handleAddToCart = () => {
         if (!selectedQty || !firstHarvest) return;
         if (!isAuthenticated) {
@@ -137,173 +137,179 @@ export default function ProductDetailsPage() {
         return (
             <div
                 className="py-5"
-                style={{
-                    backgroundColor: "var(--af-canvas, #F6F8F5)",
-                    minHeight: "calc(100vh - 88px)",
-                }}
+                style={{ backgroundColor: "var(--af-canvas, #F6F8F5)", minHeight: "calc(100vh - 88px)" }}
             >
-                <Container className="py-4">
-                    <LoadingState variant="table" count={4} />
+                <Container className="py-5">
+                    <LoadingState message="Chargement des caractéristiques du lot..." />
                 </Container>
             </div>
         );
     }
 
-    if (error || !product) {
+    if (error && !product) {
         return (
             <div
                 className="py-5"
-                style={{
-                    backgroundColor: "var(--af-canvas, #F6F8F5)",
-                    minHeight: "calc(100vh - 88px)",
-                }}
+                style={{ backgroundColor: "var(--af-canvas, #F6F8F5)", minHeight: "calc(100vh - 88px)" }}
             >
                 <Container className="py-5">
-                    {error ? (
-                        <ErrorState
-                            title="Erreur lors de l'accès au produit"
-                            message={
-                                typeof error === "string"
-                                    ? error
-                                    : "Ce produit agricole n'a pas pu être chargé depuis la base de données."
-                            }
-                            onRetry={handleRetry}
-                        />
-                    ) : (
-                        <EmptyState
-                            title="Produit introuvable"
-                            description="Cette récolte n'existe plus ou a été retirée par son exploitant."
-                            action={
-                                <Button as={Link} to="/products" variant="primary" pill>
-                                    Retour au catalogue des récoltes
-                                </Button>
-                            }
-                        />
-                    )}
+                    <ErrorState
+                        title="Produit introuvable"
+                        message={typeof error === "string" ? error : "La récolte demandée n'est plus répertoriée ou a été retirée du catalogue."}
+                        onRetry={handleRetry}
+                        retryLabel="Réessayer"
+                    />
+                    <div className="text-center mt-4">
+                        <Button as={Link} to="/products" variant="secondary" pill>
+                            ← Retour au catalogue
+                        </Button>
+                    </div>
                 </Container>
             </div>
         );
     }
 
-    // ─── RENDU PRINCIPAL ─────────────────────────────────────────────────────────
+    if (!product) {
+        return (
+            <div
+                className="py-5"
+                style={{ backgroundColor: "var(--af-canvas, #F6F8F5)", minHeight: "calc(100vh - 88px)" }}
+            >
+                <Container className="py-5">
+                    <EmptyState
+                        title="Récolte non disponible"
+                        description="Cette référence n'existe pas ou n'est plus accessible."
+                        action={
+                            <Button as={Link} to="/products" variant="primary" pill>
+                                Découvrir les récoltes actives
+                            </Button>
+                        }
+                    />
+                </Container>
+            </div>
+        );
+    }
+
+    // ─── RENDU PRINCIPAL DE LA PAGE PRODUIT ──────────────────────────────────────
 
     const farmerZone = product.farmer?.zone || "Maroc";
-    const categoryOrVariety =
-        (typeof product.category === "object" ? product.category?.name : product.category) ||
-        product.variety ||
-        "Récolte de terroir";
+    const farmerName = product.farmer?.company_name || product.farmer?.name || "Exploitant partenaire";
+    const categoryName = (typeof product.category === "object" ? product.category?.name : product.category) || product.variety || "Récolte";
 
     return (
         <div
-            className="pb-5"
+            className="af-product-details-page pb-5"
             style={{
                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                 minHeight: "calc(100vh - 88px)",
             }}
         >
-            <Container className="py-4 py-md-5">
-                {/* ── B. Fil d'Ariane épuré ───────────────────────────── */}
+            <Container className="pt-4">
+                {/* ── A. Fil d'Ariane sobre ─────────────────────────────────── */}
                 <nav aria-label="Fil d'Ariane" className="mb-4">
-                    <ol className="breadcrumb m-0 d-flex align-items-center gap-2 small">
+                    <ol className="breadcrumb mb-0 align-items-center" style={{ fontSize: "0.85rem" }}>
                         <li className="breadcrumb-item">
-                            <Link
-                                to="/"
-                                className="text-decoration-none"
-                                style={{ color: "var(--af-ink-600, #68756E)", fontWeight: 500 }}
-                            >
+                            <Link to="/" className="text-decoration-none text-muted">
                                 Accueil
                             </Link>
                         </li>
                         <li className="breadcrumb-item">
-                            <Link
-                                to="/products"
-                                className="text-decoration-none"
-                                style={{ color: "var(--af-ink-600, #68756E)", fontWeight: 500 }}
-                            >
-                                Catalogue des récoltes
+                            <Link to="/products" className="text-decoration-none text-muted">
+                                Catalogue
                             </Link>
                         </li>
-                        <li
-                            className="breadcrumb-item active text-truncate"
-                            style={{
-                                color: "var(--af-green-950, #15372F)",
-                                fontWeight: 600,
-                                maxWidth: "260px",
-                            }}
-                            aria-current="page"
-                        >
+                        <li className="breadcrumb-item active text-dark fw-semibold" aria-current="page">
                             {product.name}
                         </li>
                     </ol>
                 </nav>
 
-                {/* ── C. Présentation principale (Galerie & Bloc d'achat) ── */}
-                <Row className="g-4 g-lg-5 mb-5 align-items-start">
-                    {/* Colonne Gauche : Product Gallery */}
+                {/* Notification d'ajout au panier */}
+                {cartSuccess && (
+                    <Alert
+                        variant="success"
+                        className="rounded-4 mb-4 shadow-sm d-flex align-items-center justify-content-between"
+                        style={{ backgroundColor: "var(--af-green-50, #F4F9F6)", borderColor: "var(--af-green-200, #C4DFD1)" }}
+                    >
+                        <div className="d-flex align-items-center gap-2">
+                            <span>✅</span>
+                            <span className="fw-semibold text-dark">
+                                Lot ajouté à votre panier d'approvisionnement avec succès !
+                            </span>
+                        </div>
+                        <Button as={Link} to="/client/cart" variant="primary" pill size="sm">
+                            Voir mon panier →
+                        </Button>
+                    </Alert>
+                )}
+
+                {/* ── B. En-tête produit & Galerie ─────────────────────────── */}
+                <Row className="g-4 mb-5">
+                    {/* Colonne visuels */}
                     <Col xs={12} lg={6}>
-                        <ProductGallery
-                            primaryImage={product.image}
-                            productName={product.name}
-                            isAvailable={isAvailable}
-                            zone={farmerZone}
-                        />
+                        <ProductGallery product={product} />
                     </Col>
 
-                    {/* Colonne Droite : Informations Produit & Commerce */}
+                    {/* Colonne informations d'achat B2B */}
                     <Col xs={12} lg={6}>
-                        <div className="d-flex flex-column h-100">
-                            {/* Puces de synthèse : catégorie, terroir, disponibilité */}
-                            <div className="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                                <Badge variant="green">{categoryOrVariety}</Badge>
-                                <span
-                                    className="px-2 py-1 rounded-pill small fw-medium"
-                                    style={{ backgroundColor: "var(--af-surface, #FFFFFF)", border: "1px solid var(--af-border, #E2E9E3)", color: "var(--af-ink-700, #3F4D45)" }}
+                        <div
+                            className="p-4 p-md-5 rounded-4 h-100 d-flex flex-column justify-content-between"
+                            style={{
+                                backgroundColor: "var(--af-surface, #FFFFFF)",
+                                border: "1px solid var(--af-border, #E2E9E3)",
+                                boxShadow: "0 2px 8px rgba(21, 55, 47, 0.04)",
+                            }}
+                        >
+                            <div>
+                                {/* Badges & Localisation */}
+                                <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                                    <div className="d-flex align-items-center gap-2">
+                                        <Badge variant="green" size="md">
+                                            {categoryName}
+                                        </Badge>
+                                        <span className="small text-muted fw-semibold">
+                                            📍 {farmerZone}
+                                        </span>
+                                    </div>
+
+                                    {isAvailable ? (
+                                        <Badge variant="primary" size="md">
+                                            ✓ Récolte disponible
+                                        </Badge>
+                                    ) : (
+                                        <Badge variant="danger" size="md">
+                                            Épuisé
+                                        </Badge>
+                                    )}
+                                </div>
+
+                                {/* Titre produit */}
+                                <h1
+                                    className="fw-bold mb-2"
+                                    style={{
+                                        color: "var(--af-green-950, #15372F)",
+                                        fontSize: "clamp(1.75rem, 3vw, 2.3rem)",
+                                        lineHeight: 1.2,
+                                        letterSpacing: "-0.02em",
+                                    }}
                                 >
-                                    📍 Bassin {farmerZone}
-                                </span>
-                                {isAvailable ? (
-                                    <span
-                                        className="px-2 py-1 rounded-pill small fw-medium"
-                                        style={{ backgroundColor: "var(--af-green-100, #E8F2EC)", color: "var(--af-green-900, #194638)" }}
-                                    >
-                                        ✓ En stock
-                                    </span>
-                                ) : (
-                                    <span
-                                        className="px-2 py-1 rounded-pill small fw-medium text-danger"
-                                        style={{ backgroundColor: "#FEE2E2" }}
-                                    >
-                                        Épuisé
-                                    </span>
-                                )}
-                            </div>
+                                    {product.name}
+                                </h1>
 
-                            {/* Nom du produit */}
-                            <h1
-                                className="fw-bold mb-3"
-                                style={{
-                                    color: "var(--af-green-950, #15372F)",
-                                    fontSize: "clamp(2rem, 3.4vw, 2.7rem)",
-                                    letterSpacing: "-0.025em",
-                                    lineHeight: 1.18,
-                                }}
-                            >
-                                {product.name}
-                            </h1>
+                                {/* Exploitant */}
+                                <p className="mb-4 text-muted small">
+                                    Produit par <strong className="text-dark">{farmerName}</strong> · Terroir de {farmerZone}
+                                </p>
 
-                            {/* Boîte tarifaire & actions commerciales */}
-                            <div
-                                className="p-4 rounded-4 mb-3"
-                                style={{
-                                    backgroundColor: "var(--af-surface, #FFFFFF)",
-                                    border: "1px solid var(--af-border, #E2E9E3)",
-                                }}
-                            >
-                                <div className="d-flex align-items-baseline gap-2 mb-3">
+                                {/* Prix principal */}
+                                <div
+                                    className="p-3 rounded-3 mb-4 d-flex align-items-baseline gap-2"
+                                    style={{ backgroundColor: "var(--af-canvas, #F6F8F5)" }}
+                                >
                                     <span
                                         className="fw-bold"
                                         style={{
-                                            fontSize: "clamp(2rem, 3.2vw, 2.5rem)",
+                                            fontSize: "2.1rem",
                                             color: "var(--af-green-900, #194638)",
                                             letterSpacing: "-0.03em",
                                         }}
@@ -311,42 +317,50 @@ export default function ProductDetailsPage() {
                                         {unitPrice ? `${unitPrice.toFixed(2)} MAD` : "Sur devis"}
                                     </span>
                                     {unitPrice && (
-                                        <span
-                                            className="small"
-                                            style={{ color: "var(--af-ink-600, #68756E)", fontWeight: 500 }}
-                                        >
-                                            HT / {unitLabel}
+                                        <span className="text-muted fw-semibold" style={{ fontSize: "0.95rem" }}>
+                                            net HT / {unitLabel}
                                         </span>
                                     )}
                                 </div>
 
-                                {/* Sélecteur de packs si disponible */}
+                                {/* Description succincte */}
+                                <div className="mb-4">
+                                    <h4 className="fw-bold mb-2" style={{ fontSize: "0.95rem", color: "var(--af-green-950, #15372F)" }}>
+                                        Présentation du lot
+                                    </h4>
+                                    <p
+                                        style={{
+                                            color: "var(--af-ink-600, #68756E)",
+                                            fontSize: "0.92rem",
+                                            lineHeight: 1.65,
+                                            margin: 0,
+                                        }}
+                                    >
+                                        {product.description || "Production maraîchère de plein champ ou verger sous contrôle de maturité. Vente directe réservée aux professionnels."}
+                                    </p>
+                                </div>
+
+                                {/* Choix de conditionnement si disponible */}
                                 {quantities.length > 0 && (
-                                    <div className="mb-3">
-                                        <label
-                                            className="small text-muted fw-semibold mb-2 d-block"
-                                        >
-                                            Conditionnement au choix :
+                                    <div className="mb-4">
+                                        <label className="form-label fw-bold small text-muted text-uppercase mb-2" style={{ letterSpacing: "0.05em" }}>
+                                            Conditionnement professionnel disponible :
                                         </label>
                                         <div className="d-flex flex-wrap gap-2">
                                             {quantities.map((q) => {
-                                                const isSelected = selectedQty?.id === q.id;
+                                                const isSelected = (selectedQty?.id === q.id);
                                                 return (
                                                     <button
                                                         key={q.id}
                                                         type="button"
-                                                        onClick={() => setSelectedQtyId(q.id)}
-                                                        className="btn btn-sm rounded-pill px-3 py-1 fw-semibold transition-all"
+                                                        className="btn btn-sm rounded-pill px-3 py-2 fw-semibold transition-all"
                                                         style={{
-                                                            backgroundColor: isSelected
-                                                                ? "var(--af-green-900, #194638)"
-                                                                : "var(--af-canvas, #F6F8F5)",
-                                                            color: isSelected ? "#FFFFFF" : "var(--af-ink-900, #1D2924)",
-                                                            border: isSelected
-                                                                ? "1px solid var(--af-green-900, #194638)"
-                                                                : "1px solid var(--af-border, #E2E9E3)",
-                                                            fontSize: "0.85rem",
+                                                            backgroundColor: isSelected ? "var(--af-green-950, #15372F)" : "#FFFFFF",
+                                                            color: isSelected ? "#FFFFFF" : "var(--af-green-950, #15372F)",
+                                                            border: "1px solid",
+                                                            borderColor: isSelected ? "var(--af-green-950, #15372F)" : "var(--af-border, #E2E9E3)",
                                                         }}
+                                                        onClick={() => setSelectedQtyId(q.id)}
                                                     >
                                                         Pack {q.label} kg · {parseFloat(q.price).toFixed(2)} MAD
                                                     </button>
@@ -355,135 +369,51 @@ export default function ProductDetailsPage() {
                                         </div>
                                     </div>
                                 )}
+                            </div>
 
-                                {/* Quantité de packs si commande possible */}
-                                {isAvailable && firstHarvest && selectedQty && (
-                                    <div className="d-flex align-items-center justify-content-between mb-3 pt-2 border-top" style={{ borderColor: "var(--af-border, #E2E9E3)" }}>
-                                        <span className="small text-muted fw-semibold">
-                                            Quantité de packs :
-                                        </span>
-                                        <div className="d-flex align-items-center gap-2">
-                                            <button
-                                                type="button"
-                                                className="btn btn-sm btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center"
-                                                style={{ width: "30px", height: "30px", padding: 0 }}
-                                                onClick={() => setPackQty(Math.max(1, packQty - 1))}
-                                            >
-                                                −
-                                            </button>
-                                            <span className="fw-bold px-2" style={{ minWidth: "26px", textAlign: "center" }}>
-                                                {packQty}
-                                            </span>
-                                            <button
-                                                type="button"
-                                                className="btn btn-sm btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center"
-                                                style={{ width: "30px", height: "30px", padding: 0 }}
-                                                onClick={() => setPackQty(packQty + 1)}
-                                            >
-                                                +
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
-
-                                {cartSuccess && (
-                                    <Alert
-                                        variant="success"
-                                        className="rounded-3 mb-3 py-2 small d-flex justify-content-between align-items-center"
-                                        style={{ backgroundColor: "var(--af-green-100)", color: "var(--af-green-900)" }}
-                                    >
-                                        <span>✓ Ajouté à votre panier !</span>
-                                        <Link to="/client/cart" className="fw-bold text-decoration-underline ms-2" style={{ color: "var(--af-green-950)" }}>
-                                            Voir mon panier →
-                                        </Link>
-                                    </Alert>
-                                )}
-
-                                {/* Boutons d'action clairs */}
-                                <div className="d-flex flex-column gap-2">
+                            {/* Actions B2B */}
+                            <div className="pt-3 border-top" style={{ borderColor: "var(--af-border, #E2E9E3)" }}>
+                                <div className="d-flex flex-column flex-sm-row gap-3">
                                     <Button
                                         type="button"
                                         variant="primary"
-                                        size="lg"
                                         pill
+                                        size="lg"
+                                        className="flex-grow-1 text-center"
                                         onClick={() => setShowInquiryModal(true)}
-                                        className="w-100"
                                     >
-                                        Demander une cotation directe →
+                                        📋 Transmettre une demande d'achat →
                                     </Button>
 
-                                    {isAvailable && firstHarvest && selectedQty && (
+                                    {firstHarvest && selectedQty && (
                                         <Button
                                             type="button"
                                             variant="secondary"
-                                            size="lg"
                                             pill
+                                            size="lg"
                                             onClick={handleAddToCart}
-                                            className="w-100"
+                                            className="px-4"
+                                            title="Ajouter au panier d'approvisionnement"
                                         >
-                                            Ajouter au panier ({((unitPrice || 0) * packQty).toFixed(2)} MAD)
+                                            🛒 Ajouter
                                         </Button>
                                     )}
                                 </div>
-                            </div>
 
-                            {/* Repères qualité simples et sobres (sans phrases à rallonge) */}
-                            <div className="d-flex flex-wrap align-items-center gap-3 pt-1">
-                                <span className="small text-muted">
-                                    <strong style={{ color: "var(--af-green-700, #398565)" }}>✓</strong> Direct producteur
-                                </span>
-                                <span className="small text-muted">
-                                    <strong style={{ color: "var(--af-green-700, #398565)" }}>✓</strong> Chaîne du frais
-                                </span>
-                                <span className="small text-muted">
-                                    <strong style={{ color: "var(--af-green-700, #398565)" }}>✓</strong> Traçabilité garantie
-                                </span>
+                                <div className="d-flex align-items-center gap-2 mt-3 small text-muted">
+                                    <span>🔒</span>
+                                    <span>Paiement direct à la livraison ou virement convenu avec l'agriculteur.</span>
+                                </div>
                             </div>
                         </div>
                     </Col>
                 </Row>
 
-                {/* ── E. Description simple & Fiche technique ─────────── */}
+                {/* ── C. Spécifications & Profil exploitant ─────────────────── */}
                 <Row className="g-4 mb-5">
                     <Col xs={12} lg={8}>
-                        {/* Bloc Description : sobre, aéré, sans lourdeur */}
-                        <div
-                            className="p-4 rounded-4 mb-4"
-                            style={{
-                                backgroundColor: "var(--af-surface, #FFFFFF)",
-                                border: "1px solid var(--af-border, #E2E9E3)",
-                            }}
-                        >
-                            <h3
-                                className="fw-bold mb-2"
-                                style={{
-                                    color: "var(--af-green-950, #15372F)",
-                                    fontSize: "1.15rem",
-                                    letterSpacing: "-0.015em",
-                                }}
-                            >
-                                Description de la récolte
-                            </h3>
-
-                            <p
-                                className="m-0"
-                                style={{
-                                    color: "var(--af-ink-700, #3F4D45)",
-                                    fontSize: "0.98rem",
-                                    lineHeight: 1.65,
-                                    maxWidth: "680px",
-                                }}
-                            >
-                                {product.description ||
-                                    "Récolte fraîche sélectionnée et préparée sur exploitation partenaire pour les professionnels de l'alimentation et de la distribution."}
-                            </p>
-                        </div>
-
-                        {/* ── G. Caractéristiques du lot (Grille synthétique) ── */}
                         <ProductSpecsTable product={product} />
                     </Col>
-
-                    {/* ── F. Profil du Producteur ────────────────────── */}
                     <Col xs={12} lg={4}>
                         <div className="sticky-top" style={{ top: "108px" }}>
                             <ProductProducerCard
@@ -494,7 +424,7 @@ export default function ProductDetailsPage() {
                     </Col>
                 </Row>
 
-                {/* ── H. Récoltes similaires ─────────────────────────── */}
+                {/* ── D. Récoltes similaires ─────────────────────────────────── */}
                 {relatedProducts.length > 0 && (
                     <section aria-label="Récoltes similaires" className="pt-4 border-top" style={{ borderColor: "var(--af-border, #E2E9E3)" }}>
                         <div className="d-flex justify-content-between align-items-baseline mb-4">
@@ -533,33 +463,7 @@ export default function ProductDetailsPage() {
                 )}
             </Container>
 
-            {/* ── I. Barre d'action mobile fixe ───────────────────────── */}
-            <div
-                className="d-lg-none position-fixed bottom-0 start-0 end-0 p-3 bg-white border-top shadow-lg"
-                style={{ zIndex: 1030, borderColor: "var(--af-border, #E2E9E3)" }}
-            >
-                <div className="d-flex align-items-center justify-content-between gap-3">
-                    <div>
-                        <span className="small text-muted d-block" style={{ fontSize: "0.75rem" }}>Prix net</span>
-                        <strong className="fw-bold" style={{ color: "var(--af-green-900)", fontSize: "1.1rem" }}>
-                            {unitPrice ? `${unitPrice.toFixed(2)} MAD` : "Sur devis"}
-                        </strong>
-                    </div>
-
-                    <Button
-                        type="button"
-                        variant="primary"
-                        pill
-                        size="md"
-                        onClick={() => setShowInquiryModal(true)}
-                        className="flex-grow-1 text-center"
-                    >
-                        Demander cotation →
-                    </Button>
-                </div>
-            </div>
-
-            {/* ── Dialogue de cotation / prise de contact ────────────── */}
+            {/* Modal de demande d'achat directe (Lot 12) */}
             <ProductInquiryModal
                 show={showInquiryModal}
                 onHide={() => setShowInquiryModal(false)}

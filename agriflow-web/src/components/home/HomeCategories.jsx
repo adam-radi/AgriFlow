@@ -33,6 +33,10 @@ const SECTORS = [
     },
 ];
 
+/**
+ * HomeCategories — Filières agricoles régionales du Maroc (Lot 13)
+ * Présentation sobre, badges filières et liens directs vers le catalogue.
+ */
 export default function HomeCategories() {
     return (
         <section
