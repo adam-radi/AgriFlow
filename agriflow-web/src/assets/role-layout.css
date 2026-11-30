@@ -42,20 +42,23 @@
    --------------------------------------------------------- */
 
 .af-workspace-outer {
-  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
   background-color: var(--af-canvas-bg);
-  padding: 24px;
+  padding: 20px;
   display: flex;
   justify-content: center;
   align-items: stretch;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .af-workspace {
   display: flex;
   width: 100%;
   max-width: 1720px;
-  min-height: calc(100vh - 48px);
+  height: 100%;
+  max-height: 100%;
   background: var(--af-surface-white);
   border-radius: var(--af-radius-app);
   border: 1px solid rgba(0, 0, 0, 0.05);
@@ -69,15 +72,37 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  min-height: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
   background: #ffffff;
 }
 
 .af-workspace-content {
   flex: 1;
   width: 100%;
-  padding: 8px 36px 36px 36px;
+  min-height: 0;
+  padding: 12px 36px 36px 36px;
   box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.af-workspace-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.af-workspace-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.af-workspace-content::-webkit-scrollbar-thumb {
+  background: #d8e2dc;
+  border-radius: 999px;
+}
+
+.af-workspace-content::-webkit-scrollbar-thumb:hover {
+  background: #b5c7bc;
 }
 
 /* ---------------------------------------------------------
@@ -85,20 +110,18 @@
    --------------------------------------------------------- */
 
 .af-sidebar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
   flex: 0 0 var(--af-sidebar-width);
-  flex-direction: column;
   width: var(--af-sidebar-width);
   height: 100%;
-  max-height: 100vh;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
   padding: 20px 14px 16px 16px;
   background: var(--af-surface-white);
   border-right: 1px solid var(--af-layout-border-soft);
   box-sizing: border-box;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .af-sidebar-header-group {
@@ -1259,21 +1282,25 @@
 @media (max-width: 900px) {
   .af-workspace-outer {
     padding: 0;
+    height: 100vh;
+    max-height: 100vh;
   }
 
   .af-workspace {
     border-radius: 0;
-    min-height: 100vh;
+    height: 100vh;
+    max-height: 100vh;
   }
 
   .af-sidebar {
     position: fixed;
     top: 0;
     left: 0;
+    bottom: 0;
     z-index: 200;
     width: 280px;
-    height: 100dvh;
-    min-height: 100dvh;
+    height: 100vh;
+    max-height: 100vh;
     transform: translateX(-105%);
     transition: transform 0.25s ease;
     box-shadow: var(--af-shadow-app);
