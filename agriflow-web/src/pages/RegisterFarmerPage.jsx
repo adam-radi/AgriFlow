@@ -138,7 +138,7 @@ export default function RegisterFarmerPage() {
                         {/* En-tête avec Logo officiel & Badge rôle */}
                         <div className="af-auth-form-header">
                             <Link to="/" className="text-decoration-none d-inline-block" aria-label="Retour à l'accueil AgriFlow">
-                                <Logo height={38} />
+                                <Logo height={48} to={false} />
                             </Link>
                             <Badge variant="green" size="sm">
                                 COMPTE AGRICULTEUR 🌾

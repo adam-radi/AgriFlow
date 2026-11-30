@@ -102,10 +102,10 @@ export default function RoleHeader({
 
         <Link
           to="/"
-          className="d-lg-none d-flex align-items-center text-decoration-none me-2"
+          className="af-role-header-mobile-logo text-decoration-none me-1"
           aria-label="Retour à l'accueil AgriFlow"
         >
-          <Logo height={30} to={false} />
+          <Logo height={34} to={false} />
         </Link>
 
         <form

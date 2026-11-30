@@ -86,7 +86,7 @@ export default function DeliveryDashboard() {
 
         <div className="af-stat-card-white">
           <div className="af-stat-card-top">
-            <span className="af-stat-card-label">Livrées aux Clients</span>
+            <span className="af-stat-card-label">Livrées aux Acheteurs</span>
           </div>
           <div className="af-stat-value">{statusCounts.delivered}</div>
           <span className="af-stat-subtitle-text">Réceptionnées avec succès</span>

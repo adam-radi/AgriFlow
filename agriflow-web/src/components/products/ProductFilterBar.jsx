@@ -93,6 +93,7 @@ export default function ProductFilterBar({
                                 fontSize: "0.95rem",
                                 color: "var(--af-green-950, #15372F)",
                                 padding: "8px 0",
+                                minWidth: 0,
                             }}
                             aria-label="Recherche textuelle dans le catalogue"
                         />
@@ -115,13 +116,14 @@ export default function ProductFilterBar({
 
                         <button
                             type="submit"
-                            className="btn rounded-pill px-4 py-2 fw-semibold"
+                            className="btn rounded-pill px-3 px-sm-4 py-2 fw-semibold"
                             style={{
                                 backgroundColor: "var(--af-green-950, #15372F)",
                                 color: "#FFFFFF",
-                                fontSize: "0.88rem",
+                                fontSize: "0.85rem",
                                 border: "none",
                                 whiteSpace: "nowrap",
+                                flexShrink: 0,
                             }}
                         >
                             Rechercher
@@ -232,7 +234,7 @@ export default function ProductFilterBar({
                             Tarifs :
                         </span>
                         <div
-                            className="d-inline-flex rounded-pill p-1"
+                            className="d-inline-flex flex-wrap gap-1 rounded-4 p-1"
                             style={{
                                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                                 border: "1px solid var(--af-border, #E2E9E3)",

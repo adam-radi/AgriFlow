@@ -164,7 +164,7 @@ export default function RegisterPage() {
                         {/* En-tête */}
                         <div className="af-auth-form-header">
                             <Link to="/" className="text-decoration-none d-inline-block" aria-label="Retour à l'accueil AgriFlow">
-                                <Logo height={36} />
+                                <Logo height={48} to={false} />
                             </Link>
                             <span
                                 className="small px-2 py-1 rounded-pill"

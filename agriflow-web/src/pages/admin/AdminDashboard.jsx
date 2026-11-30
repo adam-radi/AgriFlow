@@ -199,7 +199,7 @@ export default function AdminDashboard() {
                   <thead>
                     <tr>
                       <th>Réf</th>
-                      <th>Client</th>
+                      <th>Acheteur</th>
                       <th>Montant</th>
                       <th>Statut</th>
                       <th className="text-end">Détails</th>

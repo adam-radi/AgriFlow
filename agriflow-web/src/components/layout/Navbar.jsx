@@ -142,7 +142,7 @@ export default function Navbar() {
                         flexShrink: 0,
                     }}
                 >
-                    <Logo height={34} alt="AgriFlow Logo" to="/" />
+                    <Logo height={40} alt="AgriFlow Logo" to="/" />
                     <span
                         className="d-none d-sm-inline fw-bold"
                         style={{

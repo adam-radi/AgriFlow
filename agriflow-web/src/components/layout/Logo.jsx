@@ -14,7 +14,7 @@ import logoImg from "../../assets/logo.png";
  * @param {object}        style     - Styles en ligne additionnels
  */
 export default function Logo({
-    height = 40,
+    height = 44,
     width,
     alt = "AgriFlow - Marketplace agricole",
     className = "",

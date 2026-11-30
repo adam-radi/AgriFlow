@@ -275,3 +275,14 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 .breadcrumb-item.active {
   color: var(--text-muted) !important;
 }
+
+@media (max-width: 575.98px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .container-fluid, .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}

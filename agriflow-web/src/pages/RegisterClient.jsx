@@ -130,7 +130,7 @@ export default function RegisterClientPage() {
                         {/* En-tête avec Logo officiel */}
                         <div className="af-auth-form-header">
                             <Link to="/" className="text-decoration-none d-inline-block" aria-label="Retour à l'accueil AgriFlow">
-                                <Logo height={38} />
+                                <Logo height={48} to={false} />
                             </Link>
                             <Badge variant="neutral" size="sm">
                                 COMPTE ACHETEUR PRO

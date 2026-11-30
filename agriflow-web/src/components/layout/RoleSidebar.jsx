@@ -27,7 +27,7 @@ export default function RoleSidebar({
           aria-label="Retour à l'accueil AgriFlow"
         >
           <div className="af-sidebar-logo-link">
-            <Logo height={34} to={false} />
+            <Logo height={38} to={false} />
           </div>
 
           <div className="af-sidebar-brand-content">
