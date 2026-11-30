@@ -93,18 +93,28 @@
   flex-direction: column;
   width: var(--af-sidebar-width);
   height: 100%;
-  min-height: 100%;
-  padding: 28px 18px 24px 22px;
+  max-height: 100vh;
+  padding: 20px 14px 16px 16px;
   background: var(--af-surface-white);
   border-right: 1px solid var(--af-layout-border-soft);
   box-sizing: border-box;
+  overflow: hidden;
+}
+
+.af-sidebar-header-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--af-layout-border-soft);
 }
 
 .af-sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 4px 6px 28px;
+  gap: 10px;
+  padding: 2px 4px;
 }
 
 .af-sidebar-logo-link {
@@ -116,14 +126,15 @@
 .af-sidebar-brand-content {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .af-sidebar-brand-content strong {
   color: var(--af-primary-forest);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
 }
 
 .af-sidebar-brand-content span {
@@ -132,34 +143,62 @@
   font-weight: 500;
 }
 
+.af-sidebar-home-direct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--af-radius-pill);
+  background: var(--af-primary-soft);
+  color: var(--af-primary-forest);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  border: 1px solid rgba(21, 55, 47, 0.08);
+}
+
+.af-sidebar-home-direct-btn:hover {
+  background: #d8eae0;
+  color: var(--af-primary-forest);
+  transform: translateY(-1px);
+}
+
 .af-sidebar-navigation {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.af-sidebar-navigation::-webkit-scrollbar {
+  display: none;
 }
 
 .af-sidebar-section {
-  margin: 18px 10px 8px;
+  margin: 10px 8px 3px;
   color: var(--af-layout-subtle);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 750;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
 }
 
 .af-sidebar-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 0 14px;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 12px;
   color: #55675d;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 550;
   text-decoration: none;
-  border-radius: 12px;
-  transition: all 0.2s ease;
+  border-radius: 10px;
+  transition: all 0.18s ease;
 }
 
 .af-sidebar-link:hover {
@@ -175,8 +214,8 @@
 
 .af-sidebar-link-icon {
   display: grid;
-  width: 20px;
-  flex: 0 0 20px;
+  width: 18px;
+  flex: 0 0 18px;
   place-items: center;
   color: inherit;
 }
@@ -190,14 +229,38 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  height: 20px;
-  padding: 0 6px;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
   color: var(--af-primary-forest);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   background: #d8eae0;
   border-radius: var(--af-radius-pill);
+}
+
+.af-sidebar-footer-compact {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--af-layout-border-soft);
+}
+
+.af-sidebar-footer-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--af-layout-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.af-sidebar-footer-link:hover {
+  background: #f4f7f5;
+  color: var(--af-primary-forest);
 }
 
 /* Sidebar Promo Card */
@@ -381,6 +444,28 @@
   cursor: pointer;
   position: relative;
   transition: all 0.2s ease;
+}
+
+.af-header-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e6ece8;
+  color: #33473d;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.af-header-home-btn:hover {
+  background: var(--af-primary-soft);
+  color: var(--af-primary-forest);
+  border-color: #d1ded6;
 }
 
 .af-header-icon-btn:hover {

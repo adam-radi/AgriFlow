@@ -7,6 +7,10 @@ import { selectVerificationStatus } from "../../features/verification/verificati
 import NotificationBell from "../notifications/NotificationBell";
 import Logo from "./Logo";
 
+/**
+ * RoleHeader — Barre supérieure des tableaux de bord (Lot 13)
+ * Lien direct vers l'accueil, recherche instantanée, cloche notifications et profil utilisateur.
+ */
 export default function RoleHeader({
   user: propUser = null,
   onMenuClick,
@@ -19,7 +23,7 @@ export default function RoleHeader({
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // Prefer store user if prop is null/fallback
+  // Données utilisateur
   const storeUser = useSelector(selectUser);
   const currentUser = propUser || storeUser;
   const verificationStatus = useSelector(selectVerificationStatus);
@@ -35,7 +39,7 @@ export default function RoleHeader({
     .map((part) => part.charAt(0).toUpperCase())
     .join("");
 
-  // Close dropdown on outside click
+  // Fermeture du dropdown au clic extérieur
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -85,7 +89,7 @@ export default function RoleHeader({
 
   return (
     <header className="af-role-header">
-      {/* Left side: Hamburger menu (mobile) + Modern search bar */}
+      {/* ── Gauche : Menu mobile + Logo mobile + Recherche rapide ─── */}
       <div className="af-role-header-left">
         <button
           type="button"
@@ -151,9 +155,32 @@ export default function RoleHeader({
         </form>
       </div>
 
-      {/* Right side: Actions (Catalogue link, Notifications) + Interactive User Profile */}
+      {/* ── Droite : Raccourci Accueil direct + Catalogue + Notifications + Profil ─── */}
       <div className="af-role-header-right">
-        {/* Marketplace shortcut */}
+        {/* Raccourci direct vers la Home Page */}
+        <Link
+          to="/"
+          className="af-header-home-btn"
+          aria-label="Aller à la page d'accueil publique"
+          title="Retourner à la page d'accueil AgriFlow"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span className="d-none d-sm-inline">Accueil</span>
+        </Link>
+
+        {/* Raccourci Catalogue public */}
         <Link
           to="/products"
           className="af-header-icon-btn"
@@ -176,10 +203,10 @@ export default function RoleHeader({
           </svg>
         </Link>
 
-        {/* Notifications button */}
+        {/* Cloche de notifications */}
         <NotificationBell />
 
-        {/* User Profile Chip with Interactive Dropdown */}
+        {/* Pastille profil avec menu déroulant */}
         <div className="af-header-user-wrapper" ref={dropdownRef}>
           <button
             type="button"
@@ -217,7 +244,7 @@ export default function RoleHeader({
             </svg>
           </button>
 
-          {/* Floating Profile Dropdown Menu */}
+          {/* Menu flottant */}
           {isDropdownOpen && (
             <div className="af-header-dropdown" role="menu">
               <div className="af-dropdown-user-header">
@@ -231,6 +258,19 @@ export default function RoleHeader({
               </div>
 
               <div className="af-dropdown-divider" />
+
+              <Link
+                to="/"
+                className="af-dropdown-item"
+                role="menuitem"
+                onClick={() => setIsDropdownOpen(false)}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                Page d'accueil publique
+              </Link>
 
               <Link
                 to={profilePath}

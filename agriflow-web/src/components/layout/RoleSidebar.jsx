@@ -2,12 +2,8 @@ import { NavLink, Link } from "react-router-dom";
 import Logo from "./Logo";
 
 /**
- * RoleSidebar
- *
- * Sidebar réutilisable pour les espaces :
- * - Agriculteur
- * - Acheteur professionnel
- * - Administrateur
+ * RoleSidebar — Navigation latérale compacte et épurée (Lot 13)
+ * Sans barre de défilement verticale indésirable, avec lien direct vers la page d'accueil.
  */
 export default function RoleSidebar({
   brand = "AgriFlow",
@@ -23,24 +19,48 @@ export default function RoleSidebar({
       className={`af-sidebar ${className}`.trim()}
       aria-label={`Navigation ${roleLabel}`}
     >
-      {/* Brand Header */}
-      <Link
-        to="/"
-        className="af-sidebar-brand text-decoration-none"
-        aria-label="Retour à l'accueil AgriFlow"
-      >
-        <div className="af-sidebar-logo-link">
-          <Logo height={38} to={false} />
-        </div>
+      {/* ── 1. En-tête Brand & Lien Direct Accueil ──────────────────── */}
+      <div className="af-sidebar-header-group">
+        <Link
+          to="/"
+          className="af-sidebar-brand text-decoration-none"
+          aria-label="Retour à l'accueil AgriFlow"
+        >
+          <div className="af-sidebar-logo-link">
+            <Logo height={34} to={false} />
+          </div>
 
-        <div className="af-sidebar-brand-content">
-          <strong>{brand}</strong>
-          <span>{subtitle}</span>
-        </div>
-      </Link>
+          <div className="af-sidebar-brand-content">
+            <strong>{brand}</strong>
+            <span>{subtitle}</span>
+          </div>
+        </Link>
 
-      {/* Navigation List */}
-      <nav className="af-sidebar-navigation">
+        {/* Bouton direct vers le site public / Accueil */}
+        <Link
+          to="/"
+          className="af-sidebar-home-direct-btn"
+          title="Aller à la page d'accueil du site"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span>Site public / Accueil</span>
+        </Link>
+      </div>
+
+      {/* ── 2. Liste compacte de navigation (sans scroll) ─────────────── */}
+      <nav className="af-sidebar-navigation" aria-label="Menu principal du tableau de bord">
         {items.map((item, index) => {
           if (item.type === "section") {
             return (
@@ -86,41 +106,32 @@ export default function RoleSidebar({
         })}
       </nav>
 
-      {/* Sidebar Footer or Default Mobile App Promo Card */}
+      {/* ── 3. Pied de sidebar sobre (sans carte promo encombrante) ─── */}
       {footer ? (
         <div className="af-sidebar-footer">{footer}</div>
       ) : (
-        <div className="af-sidebar-promo-card">
-          <div className="af-sidebar-promo-content">
-            <div className="af-sidebar-promo-icon-wrap">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 2v13M19 9l-7 7-7-7" />
-                <path d="M2 17l.62 2.48A2 2 0 0 0 4.56 21h14.88a2 2 0 0 0 1.94-1.52L22 17" />
-              </svg>
-            </div>
-            <strong className="af-sidebar-promo-title">
-              Application Mobile
-            </strong>
-            <p className="af-sidebar-promo-desc">
-              Gérez vos récoltes et commandes partout.
-            </p>
-            <button
-              type="button"
-              className="af-sidebar-promo-btn"
-              onClick={() => alert("L'application mobile AgriFlow arrive bientôt sur iOS et Android.")}
+        <div className="af-sidebar-footer-compact">
+          <Link
+            to="/products"
+            className="af-sidebar-footer-link"
+            title="Consulter le catalogue des récoltes"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              Télécharger
-            </button>
-          </div>
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span>Catalogue récoltes</span>
+          </Link>
         </div>
       )}
     </aside>
