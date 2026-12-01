@@ -56,6 +56,15 @@ export default function Navbar() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const location = useLocation();
+    const [activeHash, setActiveHash] = useState(location.hash || "");
+
+    useEffect(() => {
+        if (location.pathname !== "/") {
+            setActiveHash("");
+        } else {
+            setActiveHash(location.hash || "");
+        }
+    }, [location.pathname, location.hash]);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -83,6 +92,7 @@ export default function Navbar() {
     const handleHashClick = (e, hash) => {
         e.preventDefault();
         const id = hash.replace("#", "");
+        setActiveHash(hash);
         closeMenus();
 
         if (location.pathname === "/") {
@@ -93,6 +103,14 @@ export default function Navbar() {
             }
         } else {
             navigate(`/${hash}`);
+        }
+    };
+
+    const handleHomeClick = () => {
+        setActiveHash("");
+        closeMenus();
+        if (location.pathname === "/") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
     };
 
@@ -176,18 +194,21 @@ export default function Navbar() {
                 >
                     {MAIN_NAV_LINKS.map((link) => {
                         if (link.isHash) {
+                            const hash = link.to.replace("/", "");
+                            const isHashActive = location.pathname === "/" && activeHash === hash;
                             return (
                                 <a
                                     key={link.to}
                                     href={link.to}
-                                    onClick={(e) => handleHashClick(e, link.to.replace("/", ""))}
-                                    className="nav-pill-link"
+                                    onClick={(e) => handleHashClick(e, hash)}
+                                    className={`nav-pill-link ${isHashActive ? "active" : ""}`}
                                     style={{
                                         padding: "7px clamp(8px, 1vw, 14px)",
                                         borderRadius: "999px",
                                         fontSize: "clamp(0.76rem, 0.92vw, 0.88rem)",
-                                        fontWeight: 600,
-                                        color: "#2C3E35",
+                                        fontWeight: isHashActive ? 700 : 600,
+                                        color: isHashActive ? "#FFFFFF" : "#2C3E35",
+                                        backgroundColor: isHashActive ? "#15372F" : "transparent",
                                         textDecoration: "none",
                                         whiteSpace: "nowrap",
                                         flexShrink: 0,
@@ -204,21 +225,26 @@ export default function Navbar() {
                                 key={link.to}
                                 to={link.to}
                                 end={link.end}
-                                className={({ isActive }) =>
-                                    `nav-pill-link ${isActive ? "active" : ""}`
-                                }
-                                style={({ isActive }) => ({
-                                    padding: "7px clamp(8px, 1vw, 14px)",
-                                    borderRadius: "999px",
-                                    fontSize: "clamp(0.76rem, 0.92vw, 0.88rem)",
-                                    fontWeight: isActive ? 700 : 600,
-                                    color: isActive ? "#FFFFFF" : "#2C3E35",
-                                    backgroundColor: isActive ? "#15372F" : "transparent",
-                                    textDecoration: "none",
-                                    whiteSpace: "nowrap",
-                                    flexShrink: 0,
-                                    transition: "all 150ms ease",
-                                })}
+                                onClick={link.to === "/" ? handleHomeClick : closeMenus}
+                                className={({ isActive }) => {
+                                    const active = link.to === "/" ? isActive && !activeHash : isActive;
+                                    return `nav-pill-link ${active ? "active" : ""}`;
+                                }}
+                                style={({ isActive }) => {
+                                    const active = link.to === "/" ? isActive && !activeHash : isActive;
+                                    return {
+                                        padding: "7px clamp(8px, 1vw, 14px)",
+                                        borderRadius: "999px",
+                                        fontSize: "clamp(0.76rem, 0.92vw, 0.88rem)",
+                                        fontWeight: active ? 700 : 600,
+                                        color: active ? "#FFFFFF" : "#2C3E35",
+                                        backgroundColor: active ? "#15372F" : "transparent",
+                                        textDecoration: "none",
+                                        whiteSpace: "nowrap",
+                                        flexShrink: 0,
+                                        transition: "all 150ms ease",
+                                    };
+                                }}
                             >
                                 {t(link.labelKey)}
                             </NavLink>
