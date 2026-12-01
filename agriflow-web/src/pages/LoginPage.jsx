@@ -12,6 +12,7 @@ import {
 } from "../features/auth/authSelectors";
 import Logo from "../components/layout/Logo";
 import { Button } from "../components/common";
+import { useTranslation } from "../i18n/I18nContext";
 import "../assets/auth.css";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,6 +22,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Conception split-screen premium, feedback temps réel et gestion fine des erreurs.
  */
 export default function LoginPage() {
+    const { t } = useTranslation();
     const [formData, setFormData] = useState({ email: "", password: "" });
     const [fieldErrors, setFieldErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
@@ -101,9 +103,9 @@ export default function LoginPage() {
                         </div>
 
                         {/* Titre & Sous-titre accueillants */}
-                        <h1 className="af-auth-title">Bonjour !</h1>
+                        <h1 className="af-auth-title">{t("auth.loginTitle")}</h1>
                         <p className="af-auth-subtitle">
-                            Pour vous connecter à votre compte, renseignez votre adresse e-mail ainsi que votre mot de passe.
+                            {t("auth.loginSubtitle")}
                         </p>
 
                         {/* Alerte d'erreur globale ou serveur */}

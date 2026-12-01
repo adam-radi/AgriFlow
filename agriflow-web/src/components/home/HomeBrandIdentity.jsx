@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
+import { useTranslation } from "../../i18n/I18nContext";
 import logoImg from "../../assets/logo.png";
 
 /**
@@ -8,6 +9,7 @@ import logoImg from "../../assets/logo.png";
  * typographie éditoriale haut de gamme, deux cartes asymétriques Producteurs / Acheteurs.
  */
 export default function HomeBrandIdentity() {
+    const { t } = useTranslation();
     return (
         <section
             id="brand-identity"
@@ -34,7 +36,7 @@ export default function HomeBrandIdentity() {
                                 textTransform: "uppercase",
                             }}
                         >
-                            CIRCUIT COURT AGRICOLE · ROYAUME DU MAROC
+                            {t("home.brandEyebrow")}
                         </div>
 
                         <h2
@@ -46,7 +48,7 @@ export default function HomeBrandIdentity() {
                                 letterSpacing: "-0.03em",
                             }}
                         >
-                            La passerelle directe entre les terroirs et les professionnels.
+                            {t("home.brandTitle")}
                         </h2>
 
                         <p
@@ -58,8 +60,7 @@ export default function HomeBrandIdentity() {
                                 margin: "0 auto",
                             }}
                         >
-                            AgriFlow digitalise les filières maraîchères et fruitières marocaines pour éliminer
-                            les intermédiaires spéculatifs et garantir un échange commercial juste et transparent.
+                            {t("home.brandSubtitle")}
                         </p>
                     </Col>
                 </Row>

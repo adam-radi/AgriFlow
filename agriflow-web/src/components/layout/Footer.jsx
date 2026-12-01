@@ -41,8 +41,7 @@ export default function Footer() {
                                 maxWidth: 360,
                             }}
                         >
-                            La plateforme marocaine qui relie directement les producteurs agricoles locaux
-                            aux acheteurs professionnels. Produits frais, prix transparents et logistique optimisée.
+                            {t("footer.tagline")}
                         </p>
                         <div
                             className="d-inline-flex align-items-center px-3 py-1 rounded-pill"
@@ -53,7 +52,7 @@ export default function Footer() {
                                 border: "1px solid rgba(255, 255, 255, 0.1)",
                             }}
                         >
-                            <span>Déployé au Maroc · Agadir, Souss-Massa &amp; Régions</span>
+                            <span>{t("footer.regionBadge")}</span>
                         </div>
                     </Col>
 
@@ -67,32 +66,32 @@ export default function Footer() {
                                 color: "#FFFFFF",
                             }}
                         >
-                            Navigation
+                            {t("footer.navigation")}
                         </h6>
                         <ul className="list-unstyled d-flex flex-column gap-2 mb-0" style={{ fontSize: "0.9rem" }}>
                             <li>
                                 <Link to="/" style={{ color: "#C8DED4", textDecoration: "none" }}>
-                                    Accueil
+                                    {t("nav.home")}
                                 </Link>
                             </li>
                             <li>
                                 <Link to="/products" style={{ color: "#C8DED4", textDecoration: "none" }}>
-                                    Catalogue des récoltes
+                                    {t("footer.catalogLink")}
                                 </Link>
                             </li>
                             <li>
                                 <Link to="/register/farmer" style={{ color: "#C8DED4", textDecoration: "none" }}>
-                                    Rejoindre comme Agriculteur
+                                    {t("footer.joinFarmer")}
                                 </Link>
                             </li>
                             <li>
                                 <Link to="/register/client" style={{ color: "#C8DED4", textDecoration: "none" }}>
-                                    Créer un compte Acheteur
+                                    {t("footer.joinBuyer")}
                                 </Link>
                             </li>
                             <li>
                                 <Link to="/login" style={{ color: "#C8DED4", textDecoration: "none" }}>
-                                    Espace de connexion
+                                    {t("footer.loginLink")}
                                 </Link>
                             </li>
                         </ul>
@@ -108,20 +107,20 @@ export default function Footer() {
                                 color: "#FFFFFF",
                             }}
                         >
-                            Engagements &amp; Confiance
+                            {t("footer.commitments")}
                         </h6>
                         <ul className="list-unstyled d-flex flex-column gap-2 mb-0" style={{ fontSize: "0.88rem", color: "#B8CFC3" }}>
                             <li className="d-flex align-items-start gap-2">
                                 <span style={{ color: "#398565", fontWeight: 700 }}>—</span>
-                                <span>Producteurs et exploitations validés</span>
+                                <span>{t("footer.c1")}</span>
                             </li>
                             <li className="d-flex align-items-start gap-2">
                                 <span style={{ color: "#398565", fontWeight: 700 }}>—</span>
-                                <span>Circuits courts directs, zéro intermédiaire</span>
+                                <span>{t("footer.c2")}</span>
                             </li>
                             <li className="d-flex align-items-start gap-2">
                                 <span style={{ color: "#398565", fontWeight: 700 }}>—</span>
-                                <span>Regroupement et expédition par zone</span>
+                                <span>{t("footer.c3")}</span>
                             </li>
                         </ul>
                     </Col>
@@ -136,13 +135,13 @@ export default function Footer() {
                                 color: "#FFFFFF",
                             }}
                         >
-                            Support B2B
+                            {t("footer.support")}
                         </h6>
                         <div style={{ fontSize: "0.88rem", color: "#B8CFC3", lineHeight: 1.7 }}>
                             <div>contact@agriflow.ma</div>
                             <div className="mt-1">Agadir, Maroc</div>
                             <div className="mt-2" style={{ fontSize: "0.8rem", color: "#8DA89B" }}>
-                                Lun – Ven · 08h30 – 18h00
+                                {t("footer.hours")}
                             </div>
                         </div>
                     </Col>
@@ -152,15 +151,15 @@ export default function Footer() {
             <div style={{ borderTop: "1px solid rgba(255, 255, 255, 0.08)", fontSize: "0.82rem", color: "#8DA89B" }}>
                 <Container className="py-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
                     <div>
-                        &copy; {new Date().getFullYear()} AgriFlow Maroc. Tous droits réservés.
+                        &copy; {new Date().getFullYear()} {t("footer.rights")}
                     </div>
                     <div className="d-flex gap-3">
                         <Link to="/products" style={{ color: "#8DA89B", textDecoration: "none" }}>
-                            Catalogue
+                            {t("nav.catalog")}
                         </Link>
                         <span>·</span>
                         <Link to="/login" style={{ color: "#8DA89B", textDecoration: "none" }}>
-                            Connexion
+                            {t("nav.login")}
                         </Link>
                     </div>
                 </Container>

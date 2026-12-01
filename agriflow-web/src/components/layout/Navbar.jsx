@@ -167,8 +167,10 @@ export default function Navbar() {
                     className="d-none d-lg-flex align-items-center"
                     style={{
                         ...pillGlassStyle,
-                        padding: "6px 12px",
-                        gap: "4px",
+                        padding: "5px 8px",
+                        gap: "2px",
+                        flexWrap: "nowrap",
+                        minWidth: 0,
                     }}
                     aria-label="Navigation principale"
                 >
@@ -181,12 +183,14 @@ export default function Navbar() {
                                     onClick={(e) => handleHashClick(e, link.to.replace("/", ""))}
                                     className="nav-pill-link"
                                     style={{
-                                        padding: "8px 16px",
+                                        padding: "7px clamp(8px, 1vw, 14px)",
                                         borderRadius: "999px",
-                                        fontSize: "0.88rem",
+                                        fontSize: "clamp(0.76rem, 0.92vw, 0.88rem)",
                                         fontWeight: 600,
                                         color: "#2C3E35",
                                         textDecoration: "none",
+                                        whiteSpace: "nowrap",
+                                        flexShrink: 0,
                                         transition: "all 150ms ease",
                                     }}
                                 >
@@ -204,13 +208,15 @@ export default function Navbar() {
                                     `nav-pill-link ${isActive ? "active" : ""}`
                                 }
                                 style={({ isActive }) => ({
-                                    padding: "8px 16px",
+                                    padding: "7px clamp(8px, 1vw, 14px)",
                                     borderRadius: "999px",
-                                    fontSize: "0.88rem",
+                                    fontSize: "clamp(0.76rem, 0.92vw, 0.88rem)",
                                     fontWeight: isActive ? 700 : 600,
                                     color: isActive ? "#FFFFFF" : "#2C3E35",
                                     backgroundColor: isActive ? "#15372F" : "transparent",
                                     textDecoration: "none",
+                                    whiteSpace: "nowrap",
+                                    flexShrink: 0,
                                     transition: "all 150ms ease",
                                 })}
                             >
@@ -228,13 +234,15 @@ export default function Navbar() {
                                 `nav-pill-link ${isActive ? "active" : ""}`
                             }
                             style={({ isActive }) => ({
-                                padding: "8px 16px",
+                                padding: "7px clamp(8px, 1vw, 14px)",
                                 borderRadius: "999px",
-                                fontSize: "0.88rem",
+                                fontSize: "clamp(0.76rem, 0.92vw, 0.88rem)",
                                 fontWeight: isActive ? 700 : 600,
                                 color: isActive ? "#FFFFFF" : "#194638",
                                 backgroundColor: isActive ? "#194638" : "rgba(25, 70, 56, 0.08)",
                                 textDecoration: "none",
+                                whiteSpace: "nowrap",
+                                flexShrink: 0,
                                 transition: "all 150ms ease",
                                 display: "inline-flex",
                                 alignItems: "center",
@@ -368,31 +376,33 @@ export default function Navbar() {
                             )}
                         </div>
                     ) : (
-                        <div className="d-flex align-items-center gap-2">
+                        <div className="d-flex align-items-center gap-2" style={{ flexShrink: 0 }}>
                             <Link
                                 to="/login"
-                                className="text-decoration-none px-3 py-2 rounded-pill fw-semibold"
+                                className="text-decoration-none px-2 px-xl-3 py-2 rounded-pill fw-semibold"
                                 style={{
-                                    fontSize: "0.85rem",
+                                    fontSize: "clamp(0.76rem, 0.9vw, 0.85rem)",
                                     color: "#15372F",
+                                    whiteSpace: "nowrap",
                                     transition: "background 150ms ease",
                                 }}
                             >
-                                Connexion
+                                {t("nav.login")}
                             </Link>
 
                             <Link
                                 to="/register/client"
-                                className="text-decoration-none px-4 py-2 rounded-pill fw-bold"
+                                className="text-decoration-none px-3 px-xl-4 py-2 rounded-pill fw-bold"
                                 style={{
-                                    fontSize: "0.85rem",
+                                    fontSize: "clamp(0.76rem, 0.9vw, 0.85rem)",
                                     backgroundColor: "#15372F",
                                     color: "#FFFFFF",
+                                    whiteSpace: "nowrap",
                                     boxShadow: "0 4px 14px rgba(21, 55, 47, 0.2)",
                                     transition: "all 150ms ease",
                                 }}
                             >
-                                S'inscrire →
+                                {t("nav.register")} →
                             </Link>
                         </div>
                     )}

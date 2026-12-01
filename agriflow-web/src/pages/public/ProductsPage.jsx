@@ -12,6 +12,7 @@ import {
 import ProductCard from "../../components/products/ProductCard";
 import ProductFilterBar from "../../components/products/ProductFilterBar";
 import { EmptyState, LoadingState, Button } from "../../components/common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 /**
  * SkeletonCard — Placeholder d'attente sobre inspiré One UI
@@ -99,6 +100,7 @@ function getProductEffectivePrice(product) {
  * Navigation intuitive, filtres complets, design aéré Samsung One UI.
  */
 export default function ProductsPage() {
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const rawProducts = useSelector(selectAllProducts);
     const products = useMemo(() => rawProducts || [], [rawProducts]);
@@ -211,7 +213,7 @@ export default function ProductsPage() {
                             textTransform: "uppercase",
                         }}
                     >
-                        <span>🇲🇦</span> Marketplace B2B · Circuit Court
+                        <span>🇲🇦</span> {t("catalog.eyebrow")}
                     </div>
 
                     <h1
@@ -223,7 +225,7 @@ export default function ProductsPage() {
                             letterSpacing: "-0.025em",
                         }}
                     >
-                        Catalogue des Récoltes Agricoles
+                        {t("catalog.title")}
                     </h1>
 
                     <p
@@ -234,8 +236,7 @@ export default function ProductsPage() {
                             lineHeight: 1.6,
                         }}
                     >
-                        Approvisionnez votre établissement en direct des exploitations et coopératives partenaires.
-                        Lots maraîchers, agrumes, huiles et produits du terroir disponibles en gros.
+                        {t("catalog.subtitle")}
                     </p>
                 </header>
 

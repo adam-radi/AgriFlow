@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Badge, Button } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 const SORT_OPTIONS = [
     { value: "latest", label: "Plus récents d'abord" },
@@ -35,7 +36,22 @@ export default function ProductFilterBar({
     filteredCount = 0,
     hasActiveFilters = false,
 }) {
+    const { t } = useTranslation();
     const inputRef = useRef(null);
+
+    const sortOptions = [
+        { value: "latest", label: t("catalog.sortLatest") },
+        { value: "price_asc", label: t("catalog.sortPriceAsc") },
+        { value: "price_desc", label: t("catalog.sortPriceDesc") },
+        { value: "name_asc", label: t("catalog.sortNameAsc") },
+    ];
+
+    const priceTiers = [
+        { value: "all", label: t("catalog.priceAll") },
+        { value: "under_10", label: t("catalog.priceUnder10") },
+        { value: "10_to_25", label: t("catalog.price10to25") },
+        { value: "above_25", label: t("catalog.priceAbove25") },
+    ];
 
     return (
         <section
@@ -86,7 +102,7 @@ export default function ProductFilterBar({
                             type="search"
                             value={searchQuery}
                             onChange={(e) => onSearchChange(e.target.value)}
-                            placeholder="Rechercher une récolte, variété, producteur ou terroir..."
+                            placeholder={t("catalog.searchPlaceholder")}
                             className="w-100 border-0 bg-transparent"
                             style={{
                                 outline: "none",
@@ -126,7 +142,7 @@ export default function ProductFilterBar({
                                 flexShrink: 0,
                             }}
                         >
-                            Rechercher
+                            {t("catalog.searchBtn")}
                         </button>
                     </form>
 
@@ -136,7 +152,7 @@ export default function ProductFilterBar({
                             htmlFor="catalog-sort-select"
                             className="small text-muted fw-semibold text-nowrap d-none d-sm-inline"
                         >
-                            Trier par :
+                            {t("catalog.sortBy")}
                         </label>
                         <select
                             id="catalog-sort-select"
@@ -154,7 +170,7 @@ export default function ProductFilterBar({
                                 cursor: "pointer",
                             }}
                         >
-                            {SORT_OPTIONS.map((opt) => (
+                            {sortOptions.map((opt) => (
                                 <option key={opt.value} value={opt.value}>
                                     {opt.label}
                                 </option>
