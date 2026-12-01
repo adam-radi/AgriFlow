@@ -1,5 +1,6 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { useTranslation } from "../../i18n/I18nContext";
 import Logo from "./Logo";
 
 /**
@@ -7,6 +8,7 @@ import Logo from "./Logo";
  * Logo cliquable, navigation complète, engagements B2B et coordonnées directes.
  */
 export default function Footer() {
+    const { t } = useTranslation();
     return (
         <footer
             style={{

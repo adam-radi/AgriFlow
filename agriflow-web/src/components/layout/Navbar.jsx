@@ -3,35 +3,37 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { selectIsAuthenticated, selectUser } from "../../features/auth/authSelectors";
 import { logoutUser } from "../../features/auth/authThunks";
+import { useTranslation } from "../../i18n/I18nContext";
+import LanguageSwitcher from "../common/LanguageSwitcher";
 import Logo from "./Logo";
 
 const MAIN_NAV_LINKS = [
-    { to: "/", label: "Accueil", end: true },
-    { to: "/products", label: "Catalogue" },
-    { to: "/#about", label: "À propos", isHash: true },
-    { to: "/#farmers", label: "Producteurs", isHash: true },
-    { to: "/#buyers", label: "Acheteurs Pro", isHash: true },
-    { to: "/#contact", label: "Contact", isHash: true },
+    { to: "/", labelKey: "nav.home", end: true },
+    { to: "/products", labelKey: "nav.catalog" },
+    { to: "/#about", labelKey: "nav.about", isHash: true },
+    { to: "/#farmers", labelKey: "nav.farmers", isHash: true },
+    { to: "/#buyers", labelKey: "nav.buyers", isHash: true },
+    { to: "/#contact", labelKey: "nav.contact", isHash: true },
 ];
 
-function getRoleLinks(role) {
+function getRoleLinks(role, t) {
     switch (role) {
         case "Client":
             return [
-                { to: "/client/orders", label: "Commandes" },
-                { to: "/client/cart", label: "Panier", hasCartBadge: true },
+                { to: "/client/orders", label: t("nav.orders") },
+                { to: "/client/cart", label: t("nav.cart"), hasCartBadge: true },
             ];
         case "Admin":
             return [
-                { to: "/admin", label: "Administration" },
+                { to: "/admin", label: t("nav.admin") },
             ];
         case "Farmer":
             return [
-                { to: "/farmer/products", label: "Espace Producteur" },
+                { to: "/farmer/products", label: t("nav.farmerSpace") },
             ];
         case "Livreur":
             return [
-                { to: "/delivery/dashboard", label: "Espace Livraisons" },
+                { to: "/delivery/dashboard", label: t("nav.deliverySpace") },
             ];
         default:
             return [];
@@ -47,6 +49,7 @@ export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [accountOpen, setAccountOpen] = useState(false);
 
+    const { t } = useTranslation();
     const isAuthenticated = useSelector(selectIsAuthenticated);
     const user = useSelector(selectUser);
     const cartCount = useSelector((state) => state.cart?.count ?? 0);
@@ -93,7 +96,7 @@ export default function Navbar() {
         }
     };
 
-    const roleLinks = isAuthenticated ? getRoleLinks(user?.role) : [];
+    const roleLinks = isAuthenticated ? getRoleLinks(user?.role, t) : [];
 
     const pillGlassStyle = {
         backgroundColor: scrolled
@@ -187,7 +190,7 @@ export default function Navbar() {
                                         transition: "all 150ms ease",
                                     }}
                                 >
-                                    {link.label}
+                                    {t(link.labelKey)}
                                 </a>
                             );
                         }
@@ -211,7 +214,7 @@ export default function Navbar() {
                                     transition: "all 150ms ease",
                                 })}
                             >
-                                {link.label}
+                                {t(link.labelKey)}
                             </NavLink>
                         );
                     })}
@@ -251,7 +254,7 @@ export default function Navbar() {
                     ))}
                 </nav>
 
-                {/* ── 3. DROITE : Actions & Profil Pill ─────────────────────── */}
+                {/* ── 3. DROITE : Actions, Langue & Profil Pill ─────────────── */}
                 <div
                     style={{
                         ...pillGlassStyle,
@@ -261,6 +264,9 @@ export default function Navbar() {
                         gap: "8px",
                     }}
                 >
+                    <div className="d-none d-md-flex align-items-center">
+                        <LanguageSwitcher compact />
+                    </div>
                     {isAuthenticated ? (
                         <div style={{ position: "relative" }}>
                             <button
@@ -440,7 +446,7 @@ export default function Navbar() {
                                             className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark"
                                             style={{ fontSize: "0.95rem" }}
                                         >
-                                            {link.label}
+                                            {t(link.labelKey)}
                                         </a>
                                     );
                                 }
@@ -458,7 +464,7 @@ export default function Navbar() {
                                             backgroundColor: isActive ? "#E8F2EC" : "transparent",
                                         })}
                                     >
-                                        {link.label}
+                                        {t(link.labelKey)}
                                     </NavLink>
                                 );
                             })}
@@ -490,7 +496,7 @@ export default function Navbar() {
                                     onClick={closeMenus}
                                     className="btn btn-outline-dark rounded-pill py-2 text-center fw-semibold"
                                 >
-                                    Connexion
+                                    {t("nav.login")}
                                 </Link>
                                 <Link
                                     to="/register/client"
@@ -498,10 +504,14 @@ export default function Navbar() {
                                     className="btn rounded-pill py-2 text-center text-white fw-bold"
                                     style={{ backgroundColor: "#15372F" }}
                                 >
-                                    S'inscrire sur AgriFlow →
+                                    {t("nav.registerFull")} →
                                 </Link>
                             </div>
                         )}
+
+                        <div className="d-flex d-md-none justify-content-center pt-2 border-top">
+                            <LanguageSwitcher />
+                        </div>
                     </div>
                 )}
             </div>

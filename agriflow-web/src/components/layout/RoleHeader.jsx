@@ -5,6 +5,8 @@ import { logoutUser } from "../../features/auth/authThunks";
 import { selectUser } from "../../features/auth/authSelectors";
 import { selectVerificationStatus } from "../../features/verification/verificationSelectors";
 import NotificationBell from "../notifications/NotificationBell";
+import LanguageSwitcher from "../common/LanguageSwitcher";
+import { useTranslation } from "../../i18n/I18nContext";
 import Logo from "./Logo";
 
 /**
@@ -16,6 +18,7 @@ export default function RoleHeader({
   onMenuClick,
   onNotificationsClick,
 }) {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -132,7 +135,7 @@ export default function RoleHeader({
           <input
             type="search"
             className="af-search-input"
-            placeholder="Rechercher un produit, catégorie..."
+            placeholder={t("nav.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Rechercher dans le catalogue"
@@ -155,8 +158,12 @@ export default function RoleHeader({
         </form>
       </div>
 
-      {/* ── Droite : Raccourci Accueil direct + Catalogue + Notifications + Profil ─── */}
+      {/* ── Droite : Langue + Raccourci Accueil + Catalogue + Notifications + Profil ─── */}
       <div className="af-role-header-right">
+        <div className="d-none d-md-flex align-items-center">
+          <LanguageSwitcher compact />
+        </div>
+
         {/* Raccourci direct vers la Home Page */}
         <Link
           to="/"

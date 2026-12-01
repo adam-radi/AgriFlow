@@ -1,6 +1,7 @@
 import { Container, Row, Col } from "react-bootstrap";
 import heroImg from "../../assets/hero.png";
 import { Card } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 import Logo from "../layout/Logo";
 
 /**
@@ -8,6 +9,7 @@ import Logo from "../layout/Logo";
  * Design épuré Samsung One UI : typographie soignée, grille 4 piliers, photos réelles.
  */
 export default function HomeAbout() {
+    const { t } = useTranslation();
     return (
         <section
             id="about"
@@ -32,7 +34,7 @@ export default function HomeAbout() {
                                 letterSpacing: "0.06em",
                             }}
                         >
-                            NOTRE MISSION
+                            {t("home.aboutEyebrow")}
                         </div>
 
                         <h2
@@ -44,7 +46,7 @@ export default function HomeAbout() {
                                 letterSpacing: "-0.03em",
                             }}
                         >
-                            Ce qui rend AgriFlow différent.
+                            {t("home.aboutTitle")}
                         </h2>
 
                         <p
@@ -55,8 +57,7 @@ export default function HomeAbout() {
                                 lineHeight: 1.7,
                             }}
                         >
-                            Nous éliminons les intermédiaires spéculatifs pour créer un lien direct et équitable
-                            entre les exploitants agricoles marocains et les professionnels de l'alimentation.
+                            {t("home.aboutSubtitle")}
                         </p>
 
                         {/* Identité de marque AgriFlow avec Logo officiel */}
@@ -81,14 +82,13 @@ export default function HomeAbout() {
                                     className="fw-bold mb-1"
                                     style={{ color: "var(--af-green-950, #15372F)", fontSize: "1rem" }}
                                 >
-                                    Agri<span style={{ color: "var(--af-green-600, #398565)" }}>Flow</span> · L&apos;identité de la marque
+                                    Agri<span style={{ color: "var(--af-green-600, #398565)" }}>Flow</span> · {t("home.aboutBrandTitle")}
                                 </div>
                                 <p
                                     className="mb-0 small"
                                     style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.55 }}
                                 >
-                                    <strong>Agri</strong> incarne nos producteurs et terroirs marocains ; <strong>Flow</strong> symbolise
-                                    un flux commercial direct, fluide et sans intermédiaire vers les acheteurs professionnels.
+                                    {t("home.aboutBrandDesc")}
                                 </p>
                             </div>
                         </div>
