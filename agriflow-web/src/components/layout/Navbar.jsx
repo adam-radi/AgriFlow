@@ -78,14 +78,18 @@ export default function Navbar() {
     };
 
     const handleHashClick = (e, hash) => {
+        e.preventDefault();
+        const id = hash.replace("#", "");
+        closeMenus();
+
         if (location.pathname === "/") {
-            e.preventDefault();
-            const id = hash.replace("#", "");
             const elem = document.getElementById(id);
             if (elem) {
                 elem.scrollIntoView({ behavior: "smooth" });
-                closeMenus();
+                window.history.replaceState(null, "", `/${hash}`);
             }
+        } else {
+            navigate(`/${hash}`);
         }
     };
 

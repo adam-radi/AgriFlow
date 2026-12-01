@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import HomeHero from "../../components/home/HomeHero";
 import HomeBrandIdentity from "../../components/home/HomeBrandIdentity";
 import HomeFeaturedProducts from "../../components/home/HomeFeaturedProducts";
@@ -22,6 +24,21 @@ import HomeContact from "../../components/home/HomeContact";
  * 9. Footer moderne (rendu par PublicLayout)
  */
 export default function HomePage() {
+    const { hash } = useLocation();
+
+    useEffect(() => {
+        if (hash) {
+            const id = hash.replace("#", "");
+            const timer = setTimeout(() => {
+                const elem = document.getElementById(id);
+                if (elem) {
+                    elem.scrollIntoView({ behavior: "smooth" });
+                }
+            }, 60);
+            return () => clearTimeout(timer);
+        }
+    }, [hash]);
+
     return (
         <main id="agriflow-home" className="d-flex flex-column">
             {/* 2. Hero Section */}

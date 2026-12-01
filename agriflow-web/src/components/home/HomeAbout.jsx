@@ -1,6 +1,7 @@
 import { Container, Row, Col } from "react-bootstrap";
 import heroImg from "../../assets/hero.png";
 import { Card } from "../common";
+import Logo from "../layout/Logo";
 
 /**
  * HomeAbout — Présentation de la mission et des engagements AgriFlow (Lot 13)
@@ -57,6 +58,40 @@ export default function HomeAbout() {
                             Nous éliminons les intermédiaires spéculatifs pour créer un lien direct et équitable
                             entre les exploitants agricoles marocains et les professionnels de l'alimentation.
                         </p>
+
+                        {/* Identité de marque AgriFlow avec Logo officiel */}
+                        <div
+                            className="p-3 p-sm-4 rounded-4 mb-4 d-flex align-items-center gap-3"
+                            style={{
+                                backgroundColor: "var(--af-canvas, #F6F8F5)",
+                                border: "1px solid var(--af-border, #E2E9E3)",
+                            }}
+                        >
+                            <div
+                                className="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 p-2"
+                                style={{
+                                    backgroundColor: "#FFFFFF",
+                                    border: "1px solid var(--af-border, #E2E9E3)",
+                                }}
+                            >
+                                <Logo height={52} to={false} alt="Identité visuelle AgriFlow" />
+                            </div>
+                            <div>
+                                <div
+                                    className="fw-bold mb-1"
+                                    style={{ color: "var(--af-green-950, #15372F)", fontSize: "1rem" }}
+                                >
+                                    Agri<span style={{ color: "var(--af-green-600, #398565)" }}>Flow</span> · L&apos;identité de la marque
+                                </div>
+                                <p
+                                    className="mb-0 small"
+                                    style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.55 }}
+                                >
+                                    <strong>Agri</strong> incarne nos producteurs et terroirs marocains ; <strong>Flow</strong> symbolise
+                                    un flux commercial direct, fluide et sans intermédiaire vers les acheteurs professionnels.
+                                </p>
+                            </div>
+                        </div>
 
                         {/* 2 vignettes photos réelles */}
                         <div className="d-flex gap-3 pt-2">

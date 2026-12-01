@@ -19,7 +19,7 @@ export default function Footer() {
                 <Row className="g-4">
                     <Col md={5} lg={4}>
                         <div className="d-flex align-items-center gap-2 mb-3">
-                            <Logo height={32} alt="AgriFlow Logo" to="/" />
+                            <Logo height={38} alt="AgriFlow Logo" to="/" style={{ filter: "brightness(0) invert(1)" }} />
                             <span
                                 style={{
                                     fontSize: "1.25rem",
