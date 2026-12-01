@@ -1,5 +1,6 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { useTranslation } from "../../i18n/I18nContext";
 import heroImg from "../../assets/hero.png";
 
 /**
@@ -7,6 +8,7 @@ import heroImg from "../../assets/hero.png";
  * Design éditorial moderne, contrastes étudiés, typographie Samsung One UI.
  */
 export default function HomeHero() {
+    const { t } = useTranslation();
     return (
         <section
             id="hero"
@@ -76,7 +78,7 @@ export default function HomeHero() {
                                     border: "1px solid rgba(255, 255, 255, 0.25)",
                                 }}
                             >
-                                MAROC · CIRCUIT COURT AGRICOLE
+                                {t("home.heroBadge")}
                             </span>
 
                             <span
@@ -106,7 +108,7 @@ export default function HomeHero() {
                                         textShadow: "0 2px 10px rgba(0,0,0,0.3)",
                                     }}
                                 >
-                                    Le circuit court direct entre la terre et les professionnels.
+                                    {t("home.heroTitle")}
                                 </h1>
 
                                 <p
@@ -119,9 +121,7 @@ export default function HomeHero() {
                                         textShadow: "0 1px 4px rgba(0,0,0,0.25)",
                                     }}
                                 >
-                                    AgriFlow relie directement les exploitants agricoles du Maroc aux commerçants,
-                                    restaurateurs et acheteurs professionnels. Récoltes fraîches en gros, au juste prix
-                                    et sans intermédiaire.
+                                    {t("home.heroSubtitle")}
                                 </p>
 
                                 <div className="d-flex flex-wrap gap-3">
@@ -145,7 +145,7 @@ export default function HomeHero() {
                                             e.currentTarget.style.transform = "translateY(0)";
                                         }}
                                     >
-                                        <span>Explorer les récoltes</span>
+                                        <span>{t("home.heroExplore")}</span>
                                         <span style={{ fontSize: "1.1rem" }}>→</span>
                                     </Link>
 

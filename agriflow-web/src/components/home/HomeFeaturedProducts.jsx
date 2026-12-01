@@ -9,6 +9,7 @@ import {
     selectProductsError,
 } from "../../features/products/productSelectors";
 import ProductCard from "../products/ProductCard";
+import { useTranslation } from "../../i18n/I18nContext";
 import {
     SectionHeader,
     Button,
@@ -22,6 +23,7 @@ import {
  * Présentation Samsung One UI : en-tête sobre, grille de cartes B2B, état vide & chargement.
  */
 export default function HomeFeaturedProducts() {
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const products = useSelector(selectAllProducts);
     const loading = useSelector(selectProductsLoading);
@@ -48,9 +50,9 @@ export default function HomeFeaturedProducts() {
             <Container>
                 {/* Standardized Section Header */}
                 <SectionHeader
-                    eyebrow="Offre Directe Producteurs"
-                    title="Récoltes disponibles en direct"
-                    subtitle="Lots et productions vérifiés en provenance directe des exploitations marocaines."
+                    eyebrow={t("home.featuredEyebrow")}
+                    title={t("home.featuredTitle")}
+                    subtitle={t("home.featuredSubtitle")}
                     action={
                         <Button
                             as={Link}
@@ -58,7 +60,7 @@ export default function HomeFeaturedProducts() {
                             variant="secondary"
                             pill
                         >
-                            <span>Voir tout le catalogue ({products.length || 0})</span>
+                            <span>{t("home.featuredViewAll")} ({products.length || 0})</span>
                             <span className="ms-1">→</span>
                         </Button>
                     }

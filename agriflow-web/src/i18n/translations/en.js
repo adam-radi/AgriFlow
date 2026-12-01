@@ -25,6 +25,16 @@ const en = {
     searchPlaceholder: "Search a product, category...",
   },
   home: {
+    heroBadge: "MOROCCO · DIRECT AGRICULTURAL TRADE",
+    heroTitle: "The direct short circuit between farms and professionals.",
+    heroSubtitle:
+      "AgriFlow connects Moroccan farmers directly with merchants, restaurants, and professional buyers. Fresh wholesale harvests, fair prices, zero middlemen.",
+    heroExplore: "Explore harvests",
+    heroSell: "Sell my harvests",
+    featuredEyebrow: "Direct Producer Offer",
+    featuredTitle: "Harvests available directly",
+    featuredSubtitle: "Verified wholesale lots straight from Moroccan farms.",
+    featuredViewAll: "View full catalog",
     brandEyebrow: "AGRICULTURAL SHORT CIRCUIT · MOROCCO",
     brandTitle: "The direct bridge between farms and professional buyers.",
     brandSubtitle:

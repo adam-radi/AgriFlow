@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import AuthLayout from "../../layouts/AuthLayout";
 import ClientLayout from "../../layouts/ClientLayout";
 import ClientWorkspaceLayout from "../../layouts/ClientWorkspaceLayout";
@@ -65,9 +66,26 @@ import FarmerInquiryDetailsPage from "../../pages/farmer/inquiries/FarmerInquiry
 import ClientInquiriesPage from "../../pages/client/inquiries/ClientInquiriesPage";
 import ClientInquiryDetailsPage from "../../pages/client/inquiries/ClientInquiryDetailsPage";
 
+function ScrollToTop() {
+    const { pathname, hash } = useLocation();
+
+    useEffect(() => {
+        if (!hash) {
+            window.scrollTo({ top: 0, behavior: "instant" });
+            const workspaceContent = document.querySelector(".af-workspace-content");
+            if (workspaceContent) {
+                workspaceContent.scrollTop = 0;
+            }
+        }
+    }, [pathname, hash]);
+
+    return null;
+}
+
 function AppRouter() {
     return (
         <Router>
+            <ScrollToTop />
             <Routes>
 
                 {/* ── Public Marketplace & Home ───────────────────────── */}

@@ -25,6 +25,16 @@ const fr = {
     searchPlaceholder: "Rechercher un produit, catégorie...",
   },
   home: {
+    heroBadge: "MAROC · CIRCUIT COURT AGRICOLE",
+    heroTitle: "Le circuit court direct entre la terre et les professionnels.",
+    heroSubtitle:
+      "AgriFlow relie directement les exploitants agricoles du Maroc aux commerçants, restaurateurs et acheteurs professionnels. Récoltes fraîches en gros, au juste prix et sans intermédiaire.",
+    heroExplore: "Explorer les récoltes",
+    heroSell: "Vendre mes récoltes",
+    featuredEyebrow: "Offre Directe Producteurs",
+    featuredTitle: "Récoltes disponibles en direct",
+    featuredSubtitle: "Lots et productions vérifiés en provenance directe des exploitations marocaines.",
+    featuredViewAll: "Voir tout le catalogue",
     brandEyebrow: "CIRCUIT COURT AGRICOLE · ROYAUME DU MAROC",
     brandTitle: "La passerelle directe entre les terroirs et les professionnels.",
     brandSubtitle:
