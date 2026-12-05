@@ -1,4 +1,3 @@
-
 FROM php:8.4-cli
 
 # Dépendances système et extensions PHP
@@ -33,4 +32,4 @@ RUN chmod -R 775 storage bootstrap/cache
 EXPOSE 10000
 
 # Configuration, migrations distantes, démarrage API
-CMD ["sh", "-c", "php artisan config:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
+CMD ["sh", "-c", "php artisan config:cache && php artisan route:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
