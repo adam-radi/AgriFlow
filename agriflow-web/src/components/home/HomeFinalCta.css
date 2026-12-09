@@ -1,0 +1,171 @@
+/* ==========================================================================
+   AGRIFLOW — HOME FINAL CTA SECTION (Part 08)
+   Fichier dédié à la section de conversion finale (HomeFinalCta.jsx).
+   Fond vert profond + accent radial, deux CTA à poids égal.
+   Palette design system : #15372F · #215B46 · #4B9A76 · #E8F2EC · #FFFFFF
+   Breakpoints testés : 360 · 375 · 390 · 430 · 768 · 1024 · 1440
+   ========================================================================== */
+
+.af-cta-final {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 8vw, 104px) 0;
+  background-color: var(--af-green-950, #15372f);
+  text-align: center;
+  isolation: isolate;
+}
+
+/* Accent radial discret (cohérent avec le Hero) */
+.af-cta-final::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(75, 154, 118, 0.28) 0%,
+    rgba(75, 154, 118, 0) 68%
+  );
+  pointer-events: none;
+}
+
+.af-cta-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.af-cta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: var(--af-green-100, #e8f2ec);
+  color: var(--af-green-950, #15372f);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.af-cta-title {
+  margin: 18px 0 12px;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.af-cta-desc {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ── Deux CTA à poids égal ──────────────────────────────────────────────── */
+
+.af-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.af-cta-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease,
+    color 180ms ease, transform 180ms ease;
+}
+
+.af-cta-btn:focus-visible {
+  outline: 3px solid rgba(167, 243, 208, 0.7);
+  outline-offset: 3px;
+}
+
+.af-cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Agriculteur : pilule blanche pleine */
+.af-cta-btn--solid {
+  background-color: #ffffff;
+  color: var(--af-green-950, #15372f);
+  border-color: #ffffff;
+}
+
+.af-cta-btn--solid:hover {
+  background-color: var(--af-green-100, #e8f2ec);
+  border-color: var(--af-green-100, #e8f2ec);
+  color: var(--af-green-950, #15372f);
+}
+
+/* Acheteur : pilule contour clair */
+.af-cta-btn--outline {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.af-cta-btn--outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Lien secondaire : connexion */
+.af-cta-note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.9rem;
+}
+
+.af-cta-note a {
+  color: #a7f3d0;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.af-cta-note a:hover {
+  color: #ffffff;
+}
+
+.af-cta-note a:focus-visible {
+  outline: 2px solid rgba(167, 243, 208, 0.7);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Mobile : boutons pleine largeur, cibles tactiles ───────────────────── */
+@media (max-width: 575.98px) {
+  .af-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .af-cta-btn {
+    width: 100%;
+  }
+}
+
+/* ── Accessibilité : réduction des animations ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .af-cta-btn {
+    transition: none;
+  }
+
+  .af-cta-btn:hover {
+    transform: none;
+  }
+}

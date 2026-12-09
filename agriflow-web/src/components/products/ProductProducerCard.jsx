@@ -1,4 +1,5 @@
 import { Card, Badge, Button } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 /**
  * ProductProducerCard — Fiche producteur sobre, factuelle et sans verbiage inutile
@@ -7,9 +8,10 @@ import { Card, Badge, Button } from "../common";
 export default function ProductProducerCard({ farmer, onOpenInquiry }) {
     if (!farmer) return null;
 
+    const { t } = useTranslation();
     const isApproved = farmer.farmer_status === "approved";
-    const farmerName = farmer.name || "Exploitation partenaire";
-    const farmerZone = farmer.zone || "Maroc";
+    const farmerName = farmer.name || t("common.producer");
+    const farmerZone = farmer.zone || t("common.morocco");
     const farmerPhone = farmer.phone || null;
 
     const initials = farmerName
@@ -61,11 +63,11 @@ export default function ProductProducerCard({ farmer, onOpenInquiry }) {
                     <div className="d-flex align-items-center gap-2 mt-1">
                         {isApproved ? (
                             <Badge variant="green" size="sm">
-                                Exploitant certifié ✓
+                                {t("common.farmer")} ✓
                             </Badge>
                         ) : (
                             <Badge variant="neutral" size="sm">
-                                Exploitant partenaire
+                                {t("common.partner")}
                             </Badge>
                         )}
                         <span className="small text-muted">· {farmerZone}</span>

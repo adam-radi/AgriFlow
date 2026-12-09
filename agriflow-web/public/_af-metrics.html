@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>AF responsive metrics</title>
+<style>
+  body { margin: 0; font-family: monospace; font-size: 13px; background: #111; color: #eee; }
+  pre { margin: 0; padding: 12px; white-space: pre-wrap; }
+  iframe { border: 0; display: block; }
+  .row { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<pre id="out">pending</pre>
+<div id="frames"></div>
+<script>
+const WIDTHS = [360, 375, 390, 430, 768, 820, 1280, 1440];
+const results = {};
+
+function measureFrame(w) {
+  return new Promise((resolve) => {
+    const wrap = document.createElement("div");
+    wrap.className = "row";
+    const label = document.createElement("div");
+    label.textContent = w + "px";
+    const f = document.createElement("iframe");
+    f.width = w;
+    f.height = 500;
+    f.src = "/";
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      setTimeout(() => {
+        let m;
+        try {
+          const d = f.contentDocument;
+          const win = f.contentWindow;
+          const vw = win.innerWidth;
+          const doc = d.documentElement;
+          m = { viewport: vw, docScrollWidth: doc.scrollWidth, bodyScrollWidth: d.body.scrollWidth };
+
+          const rect = (el) => {
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return { l: Math.round(r.left), t: Math.round(r.top), r: Math.round(r.right), b: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) };
+          };
+          const q = (sel) => rect(d.querySelector(sel));
+
+          m.header = q("header");
+          m.bar = q("header > div");
+          m.brand = q(".af-nav-brand") || q("header > div > div");
+          m.actions = q(".af-nav-actions") || q("header > div > div:last-of-type");
+          m.burger = q(".af-nav-burger");
+          m.drawer = q(".af-nav-drawer");
+
+          // overflow offenders inside header
+          const offenders = [];
+          const hr = d.querySelector("header");
+          if (hr) {
+            hr.querySelectorAll("*").forEach((el) => {
+              const r = el.getBoundingClientRect();
+              if (r.right > vw + 1 && r.width > 0) {
+                offenders.push({
+                  tag: el.tagName.toLowerCase(),
+                  cls: (el.className || "").toString().slice(0, 60),
+                  right: Math.round(r.right),
+                  w: Math.round(r.width),
+                });
+              }
+            });
+          }
+          m.headerOffenders = offenders.slice(0, 8);
+
+          // page-level overflow offenders (outside header)
+          const pageOff = [];
+          d.body.querySelectorAll("*").forEach((el) => {
+            if (hr && hr.contains(el)) return;
+            const r = el.getBoundingClientRect();
+            if (r.right > vw + 1 && r.width > 0 && r.height > 0) {
+              pageOff.push({ tag: el.tagName.toLowerCase(), cls: (el.className || "").toString().slice(0, 50), right: Math.round(r.right), w: Math.round(r.width) });
+            }
+          });
+          m.pageOffenders = pageOff.slice(0, 6);
+        } catch (e) {
+          m = { error: String(e) };
+        }
+        results[w] = m;
+        document.getElementById("out").textContent = JSON.stringify(results, null, 1);
+        wrap.remove();
+        resolve();
+      }, 700);
+    };
+    f.addEventListener("load", finish);
+    setTimeout(finish, 12000);
+    wrap.appendChild(label);
+    wrap.appendChild(f);
+    document.getElementById("frames").appendChild(wrap);
+  });
+}
+
+(async () => {
+  for (const w of WIDTHS) {
+    await measureFrame(w);
+  }
+  document.getElementById("out").textContent = "DONE\n" + JSON.stringify(results, null, 1);
+})();
+</script>
+</body>
+</html>

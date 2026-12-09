@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "../../i18n/I18nContext";
 
 /**
  * ProductCard — Carte produit B2B AgriFlow
@@ -15,10 +16,12 @@ const FALLBACK_IMG =
 export default function ProductCard({ product }) {
     if (!product) return null;
 
+    const { t } = useTranslation();
+
     const farmerName =
         product.farmer?.name ??
         (typeof product.farmer_name === "string" ? product.farmer_name : null) ??
-        "Exploitant partenaire";
+        t("common.notSpecified");
 
     const farmerZone = product.farmer?.zone ?? null;
 
@@ -56,7 +59,7 @@ export default function ProductCard({ product }) {
             aria-label={`Voir le produit ${product.name}`}
         >
             <article
-                className="h-100 d-flex flex-column"
+                className="h-100 d-flex flex-column af-pc-card"
                 style={{
                     backgroundColor: "var(--af-surface, #FFFFFF)",
                     borderRadius: "20px",
@@ -76,6 +79,7 @@ export default function ProductCard({ product }) {
             >
                 {/* ── Photo + badges ──────────────────────────────────── */}
                 <div
+                    className="af-pc-media"
                     style={{
                         position: "relative",
                         width: "100%",
@@ -86,6 +90,7 @@ export default function ProductCard({ product }) {
                     }}
                 >
                     <img
+                        className="af-pc-img"
                         src={product.image ?? FALLBACK_IMG}
                         alt={product.name ?? "Produit agricole"}
                         loading="lazy"
@@ -156,10 +161,11 @@ export default function ProductCard({ product }) {
                 </div>
 
                 {/* ── Contenu texte ────────────────────────────────────── */}
-                <div className="p-3 d-flex flex-column flex-grow-1">
+                <div className="p-3 d-flex flex-column flex-grow-1 af-pc-content">
                     {/* Catégorie */}
                     {categoryLabel && (
                         <span
+                            className="af-pc-category"
                             style={{
                                 fontSize: "0.68rem",
                                 fontWeight: 700,
@@ -176,6 +182,7 @@ export default function ProductCard({ product }) {
 
                     {/* Nom du produit */}
                     <h3
+                        className="af-pc-title"
                         style={{
                             fontSize: "1.05rem",
                             fontWeight: 700,
@@ -191,6 +198,7 @@ export default function ProductCard({ product }) {
                     {/* Description courte */}
                     {product.description && (
                         <p
+                            className="af-pc-desc"
                             style={{
                                 fontSize: "0.82rem",
                                 color: "var(--af-ink-600, #68756E)",
@@ -209,6 +217,7 @@ export default function ProductCard({ product }) {
 
                     {/* ── Pied de carte : prix + exploitant ───────────── */}
                     <div
+                        className="af-pc-footer"
                         style={{
                             borderTop: "1px solid var(--af-border, #E2E9E3)",
                             paddingTop: "10px",
@@ -219,9 +228,10 @@ export default function ProductCard({ product }) {
                             gap: "8px",
                         }}
                     >
-                        <div style={{ minWidth: 0 }}>
+                        <div className="af-pc-price-left" style={{ minWidth: 0 }}>
                             {/* Exploitant */}
                             <span
+                                className="af-pc-farmer"
                                 style={{
                                     fontSize: "0.72rem",
                                     color: "var(--af-ink-600, #68756E)",
@@ -238,6 +248,7 @@ export default function ProductCard({ product }) {
                             {/* Prix */}
                             <div style={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
                                 <span
+                                    className="af-pc-price"
                                     style={{
                                         fontSize: "1.18rem",
                                         fontWeight: 800,
@@ -249,6 +260,7 @@ export default function ProductCard({ product }) {
                                 </span>
                                 {displayPrice && (
                                     <span
+                                        className="af-pc-unit"
                                         style={{
                                             fontSize: "0.72rem",
                                             color: "var(--af-ink-600, #68756E)",
@@ -263,6 +275,7 @@ export default function ProductCard({ product }) {
 
                         {/* Flèche */}
                         <span
+                            className="af-pc-arrow"
                             style={{
                                 width: "32px",
                                 height: "32px",

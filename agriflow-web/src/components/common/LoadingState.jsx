@@ -2,6 +2,8 @@
  * Composant LoadingState pour unifier les états de chargement (skeletons et spinners).
  * Permet d'éviter les spinners bruts et offre une transition visuelle fluide.
  */
+import { useTranslation } from "../../i18n/I18nContext";
+
 export default function LoadingState({
     variant = "card",
     count = 4,
@@ -11,6 +13,7 @@ export default function LoadingState({
     style = {},
     ...props
 }) {
+    const { t } = useTranslation();
     if (variant === "spinner") {
         return (
             <div
@@ -27,9 +30,9 @@ export default function LoadingState({
                         height: "2.5rem",
                     }}
                 >
-                    <span className="visually-hidden">Chargement en cours...</span>
+                    <span className="visually-hidden">{t("common.loading")}</span>
                 </div>
-                <small style={{ color: "var(--af-ink-600, #65736b)" }}>Synchronisation en cours...</small>
+                <small style={{ color: "var(--af-ink-600, #65736b)" }}>{t("common.syncing")}</small>
             </div>
         );
     }

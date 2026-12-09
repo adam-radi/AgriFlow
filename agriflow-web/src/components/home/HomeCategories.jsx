@@ -1,6 +1,7 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { SectionHeader, Card, Badge } from "../common";
+import "./HomeCategories.css";
 
 const SECTORS = [
     {
@@ -41,6 +42,7 @@ export default function HomeCategories() {
     return (
         <section
             id="categories"
+            className="af-home-cats"
             style={{
                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                 padding: "96px 0",
@@ -53,23 +55,24 @@ export default function HomeCategories() {
                     title="Les terroirs et productions régionales"
                     subtitle="Naviguez au cœur des bassins agricoles du Royaume pour approvisionner votre établissement."
                     align="center"
-                    className="mb-5"
+                    className="mb-5 af-home-cats__header"
                 />
 
-                <Row className="g-4">
+                <Row className="g-4 af-home-cats__row">
                     {SECTORS.map((sector, index) => (
-                        <Col key={index} xs={12} sm={6} lg={3}>
+                        <Col key={index} xs={12} sm={6} lg={3} className="af-home-cats__col">
                             <Link
                                 to="/products"
-                                className="text-decoration-none d-block h-100"
+                                className="text-decoration-none d-block h-100 af-home-cats__link"
                                 style={{ color: "inherit" }}
                             >
                                 <Card
                                     variant="interactive"
-                                    className="p-3 h-100 d-flex flex-column"
+                                    className="p-3 h-100 d-flex flex-column af-home-cats__card"
                                 >
                                     {/* Thumbnail Image */}
                                     <div
+                                        className="af-home-cats__media"
                                         style={{
                                             width: "100%",
                                             height: "140px",
@@ -104,22 +107,22 @@ export default function HomeCategories() {
                                         </div>
                                     </div>
 
-                                    <Card.Title as="h4" className="mb-2" style={{ fontSize: "1.1rem" }}>
+                                    <Card.Title as="h4" className="mb-2 af-home-cats__title" style={{ fontSize: "1.1rem" }}>
                                         {sector.title}
                                     </Card.Title>
 
                                     <p
-                                        className="small mb-3 flex-grow-1"
+                                        className="small mb-3 flex-grow-1 af-home-cats__desc"
                                         style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.55 }}
                                     >
                                         {sector.description}
                                     </p>
 
-                                    <Card.Footer className="d-flex justify-content-between align-items-center">
-                                        <span style={{ color: "var(--af-ink-600, #68756E)", fontSize: "0.8rem" }}>
+                                    <Card.Footer className="d-flex justify-content-between align-items-center af-home-cats__footer">
+                                        <span className="af-home-cats__region" style={{ color: "var(--af-ink-600, #68756E)", fontSize: "0.8rem" }}>
                                             {sector.region}
                                         </span>
-                                        <span className="fw-semibold" style={{ color: "var(--af-green-600, #398565)", fontSize: "0.82rem" }}>
+                                        <span className="fw-semibold af-home-cats__cta" style={{ color: "var(--af-green-600, #398565)", fontSize: "0.82rem" }}>
                                             Explorer →
                                         </span>
                                     </Card.Footer>

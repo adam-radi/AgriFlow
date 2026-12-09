@@ -2,16 +2,20 @@ import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../../i18n/I18nContext";
 import heroImg from "../../assets/hero.png";
+import "./HomeHero.css";
 
 /**
  * HomeHero — Hero Section plein écran pour la Marketplace B2B AgriFlow (Lot 13)
  * Design éditorial moderne, contrastes étudiés, typographie Samsung One UI.
+ * Classes af-hero-* : sans effet sur Desktop, elles servent uniquement aux
+ * media queries Mobile & Tablet de HomeHero.css.
  */
 export default function HomeHero() {
     const { t } = useTranslation();
     return (
         <section
             id="hero"
+            className="af-hero"
             style={{
                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                 padding: "8px 0 24px",
@@ -22,6 +26,7 @@ export default function HomeHero() {
             <Container>
                 {/* Conteneur Hero Widescreen contraint dans le viewport */}
                 <div
+                    className="af-hero-frame"
                     style={{
                         position: "relative",
                         width: "100%",
@@ -53,6 +58,7 @@ export default function HomeHero() {
 
                     {/* Gradient Overlay pour lisibilité et contraste élevé */}
                     <div
+                        className="af-hero-overlay"
                         style={{
                             position: "absolute",
                             inset: 0,
@@ -67,7 +73,7 @@ export default function HomeHero() {
                         {/* Tags supérieurs */}
                         <div className="d-flex justify-content-between align-items-center">
                             <span
-                                className="px-3 py-1 rounded-pill fw-bold"
+                                className="px-3 py-1 rounded-pill fw-bold af-hero-badge"
                                 style={{
                                     backgroundColor: "rgba(255, 255, 255, 0.2)",
                                     backdropFilter: "blur(12px)",
@@ -97,10 +103,10 @@ export default function HomeHero() {
                         </div>
 
                         {/* Contenu inférieur : Titre, sous-titre, actions directes */}
-                        <Row className="align-items-end g-4">
-                            <Col lg={8} xl={7}>
+                        <Row className="align-items-end g-4 af-hero-row">
+                            <Col lg={8} xl={7} className="af-hero-copy">
                                 <h1
-                                    className="fw-bold text-white mb-3"
+                                    className="fw-bold text-white mb-3 af-hero-title"
                                     style={{
                                         fontSize: "clamp(2rem, 4.2vw, 3.4rem)",
                                         lineHeight: 1.12,
@@ -112,7 +118,7 @@ export default function HomeHero() {
                                 </h1>
 
                                 <p
-                                    className="mb-4"
+                                    className="mb-4 af-hero-lead"
                                     style={{
                                         color: "#E2EDE6",
                                         fontSize: "clamp(0.95rem, 1.4vw, 1.12rem)",
@@ -124,10 +130,10 @@ export default function HomeHero() {
                                     {t("home.heroSubtitle")}
                                 </p>
 
-                                <div className="d-flex flex-wrap gap-3">
+                                <div className="d-flex flex-wrap gap-3 af-hero-actions">
                                     <Link
                                         to="/products"
-                                        className="text-decoration-none d-inline-flex align-items-center gap-2 rounded-pill px-4 py-3"
+                                        className="text-decoration-none d-inline-flex align-items-center gap-2 rounded-pill px-4 py-3 af-hero-btn"
                                         style={{
                                             backgroundColor: "#FFFFFF",
                                             color: "#15372F",
@@ -151,7 +157,7 @@ export default function HomeHero() {
 
                                     <Link
                                         to="/register/farmer"
-                                        className="text-decoration-none d-inline-flex align-items-center rounded-pill px-4 py-3"
+                                        className="text-decoration-none d-inline-flex align-items-center rounded-pill px-4 py-3 af-hero-btn"
                                         style={{
                                             backgroundColor: "rgba(255, 255, 255, 0.15)",
                                             backdropFilter: "blur(10px)",
@@ -176,9 +182,9 @@ export default function HomeHero() {
                                 </div>
                             </Col>
 
-                            <Col lg={4} xl={5} className="d-none d-lg-flex justify-content-end">
+                            <Col lg={4} xl={5} className="d-none d-lg-flex justify-content-end af-hero-guarantee">
                                 <div
-                                    className="p-3 rounded-4"
+                                    className="p-3 rounded-4 af-hero-guarantee-card"
                                     style={{
                                         backgroundColor: "rgba(255, 255, 255, 0.12)",
                                         backdropFilter: "blur(14px)",

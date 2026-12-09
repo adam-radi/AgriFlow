@@ -12,6 +12,7 @@ import {
 import CartItem from "../../../components/orders/CartItem";
 import CartSummary from "../../../components/orders/CartSummary";
 import { Button, LoadingState, EmptyState, Badge } from "../../../components/common";
+import { useTranslation } from "../../../i18n/I18nContext";
 import { Alert, Row, Col } from "react-bootstrap";
 
 /**
@@ -20,6 +21,7 @@ import { Alert, Row, Col } from "react-bootstrap";
 export default function CartPage() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const { t } = useTranslation();
     const cartItems = useSelector(selectCartItems) || [];
     const cartCount = useSelector(selectCartCount) || 0;
     const cartTotal = useSelector(selectCartTotal) || 0;
@@ -62,7 +64,7 @@ export default function CartPage() {
 
                 <div className="af-dashboard-actions">
                     <Link to="/products" className="af-btn-secondary-pill">
-                        ← Continuer mes achats
+                        {t("cart.continueShopping")}
                     </Link>
                     {cartItems.length > 0 && (
                         <button

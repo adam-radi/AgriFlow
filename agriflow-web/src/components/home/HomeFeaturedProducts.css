@@ -1,0 +1,49 @@
+/* ==========================================================================
+   AGRIFLOW — HOME FEATURED PRODUCTS (Part 05)
+   Fichier dédié au responsive de HomeFeaturedProducts.jsx.
+   RESPONSIVE MOBILE & TABLET UNIQUEMENT :
+   ce fichier ne contient QUE des media queries (aucune règle de base). Le
+   rendu Desktop (>= 992px) reste piloté à 100% par les styles inline du
+   composant et n'est pas modifié.
+   Breakpoints testés : 360 · 375 · 390 · 430 · 768 · 820 · 1280 · 1440
+   ========================================================================== */
+
+/* ── 1. MOBILE — 360 · 375 · 390 · 430 ─────────────────────────────────── */
+@media (max-width: 767.98px) {
+  .af-fp-section {
+    padding: 60px 0 !important;
+  }
+
+  .af-fp-row {
+    --bs-gutter-x: 1rem !important;
+    --bs-gutter-y: 1.5rem !important;
+  }
+
+  /* Une colonne pleine largeur sur mobile (xs={12} déjà appliqué) */
+  .af-fp-col {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-right: 0.5rem !important;
+    padding-left: 0.5rem !important;
+  }
+}
+
+/* ── 2. TABLETTE — 768 · 820 ───────────────────────────────────────────── */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .af-fp-section {
+    padding: 72px 0 !important;
+  }
+
+  .af-fp-row {
+    --bs-gutter-x: 1.5rem !important;
+    --bs-gutter-y: 1.5rem !important;
+  }
+
+  /* Deux colonnes équilibrées (sm={6} déjà appliqué) : cartes non étroites */
+  .af-fp-col {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+}

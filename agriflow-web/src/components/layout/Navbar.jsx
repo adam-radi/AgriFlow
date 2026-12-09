@@ -6,6 +6,7 @@ import { logoutUser } from "../../features/auth/authThunks";
 import { useTranslation } from "../../i18n/I18nContext";
 import LanguageSwitcher from "../common/LanguageSwitcher";
 import Logo from "./Logo";
+import "../../assets/navbar-responsive.css";
 
 const MAIN_NAV_LINKS = [
     { to: "/", labelKey: "nav.home", end: true },
@@ -114,6 +115,25 @@ export default function Navbar() {
         }
     };
 
+    // Clavier & redimensionnement : fermeture cohérente des menus ouverts
+    useEffect(() => {
+        if (!mobileOpen && !accountOpen) return;
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") closeMenus();
+        };
+        const handleResize = () => {
+            if (window.innerWidth >= 992) closeMenus();
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        window.addEventListener("resize", handleResize);
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+            window.removeEventListener("resize", handleResize);
+        };
+    }, [mobileOpen, accountOpen]);
+
     const roleLinks = isAuthenticated ? getRoleLinks(user?.role, t) : [];
 
     const pillGlassStyle = {
@@ -132,6 +152,7 @@ export default function Navbar() {
 
     return (
         <header
+            className="af-nav-header"
             style={{
                 position: "fixed",
                 top: 0,
@@ -145,6 +166,7 @@ export default function Navbar() {
             }}
         >
             <div
+                className="af-nav-bar"
                 style={{
                     pointerEvents: "auto",
                     width: "100%",
@@ -158,6 +180,7 @@ export default function Navbar() {
             >
                 {/* ── 1. GAUCHE : Brand Logo Pill ─────────────────────────── */}
                 <div
+                    className="af-nav-brand"
                     style={{
                         ...pillGlassStyle,
                         padding: "8px 18px",
@@ -290,6 +313,7 @@ export default function Navbar() {
 
                 {/* ── 3. DROITE : Actions, Langue & Profil Pill ─────────────── */}
                 <div
+                    className="af-nav-actions"
                     style={{
                         ...pillGlassStyle,
                         padding: "6px 10px",
@@ -402,10 +426,10 @@ export default function Navbar() {
                             )}
                         </div>
                     ) : (
-                        <div className="d-flex align-items-center gap-2" style={{ flexShrink: 0 }}>
-                            <Link
-                                to="/login"
-                                className="text-decoration-none px-2 px-xl-3 py-2 rounded-pill fw-semibold"
+                        <div className="d-flex align-items-center gap-2 af-nav-auth-bar" style={{ flexShrink: 0 }}>
+                                <Link
+                                    to="/login"
+                                    className="text-decoration-none px-2 px-xl-3 py-2 rounded-pill fw-semibold af-nav-login"
                                 style={{
                                     fontSize: "clamp(0.76rem, 0.9vw, 0.85rem)",
                                     color: "#15372F",
@@ -416,9 +440,9 @@ export default function Navbar() {
                                 {t("nav.login")}
                             </Link>
 
-                            <Link
-                                to="/register/client"
-                                className="text-decoration-none px-3 px-xl-4 py-2 rounded-pill fw-bold"
+                                <Link
+                                    to="/register/client"
+                                    className="text-decoration-none px-3 px-xl-4 py-2 rounded-pill fw-bold af-nav-register"
                                 style={{
                                     fontSize: "clamp(0.76rem, 0.9vw, 0.85rem)",
                                     backgroundColor: "#15372F",
@@ -437,7 +461,7 @@ export default function Navbar() {
                     <button
                         type="button"
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        className="d-lg-none btn btn-sm rounded-circle d-flex align-items-center justify-content-center p-0 border-0"
+                        className={`d-lg-none btn btn-sm rounded-circle d-flex align-items-center justify-content-center p-0 border-0 af-nav-burger`}
                         style={{
                             width: "38px",
                             height: "38px",
@@ -446,13 +470,25 @@ export default function Navbar() {
                         }}
                         aria-label="Basculer le menu mobile"
                     >
-                        {mobileOpen ? "✕" : "☰"}
+                        {mobileOpen ? (
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        ) : (
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <line x1="3" y1="12" x2="21" y2="12" />
+                                <line x1="3" y1="6" x2="21" y2="6" />
+                                <line x1="3" y1="18" x2="21" y2="18" />
+                            </svg>
+                        )}
                     </button>
                 </div>
 
                 {/* ── 4. Mobile Menu Drawer ─────────────────────────────────── */}
                 {mobileOpen && (
                     <div
+                        className="af-nav-drawer"
                         style={{
                             position: "absolute",
                             top: "calc(100% + 10px)",
@@ -479,7 +515,7 @@ export default function Navbar() {
                                             key={link.to}
                                             href={link.to}
                                             onClick={(e) => handleHashClick(e, link.to.replace("/", ""))}
-                                            className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark"
+                                            className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark af-nav-link"
                                             style={{ fontSize: "0.95rem" }}
                                         >
                                             {t(link.labelKey)}
@@ -492,7 +528,7 @@ export default function Navbar() {
                                         to={link.to}
                                         end={link.end}
                                         onClick={closeMenus}
-                                        className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark"
+                                        className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark af-nav-link"
                                         style={({ isActive }) => ({
                                             fontSize: "0.95rem",
                                             fontWeight: isActive ? 700 : 500,
@@ -510,7 +546,7 @@ export default function Navbar() {
                                     key={link.to}
                                     to={link.to}
                                     onClick={closeMenus}
-                                    className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark d-flex align-items-center justify-content-between"
+                                    className="text-decoration-none py-2 px-3 rounded fw-semibold text-dark d-flex align-items-center justify-content-between af-nav-link"
                                     style={({ isActive }) => ({
                                         fontSize: "0.95rem",
                                         color: isActive ? "#15372F" : "#1D2924",
@@ -530,14 +566,14 @@ export default function Navbar() {
                                 <Link
                                     to="/login"
                                     onClick={closeMenus}
-                                    className="btn btn-outline-dark rounded-pill py-2 text-center fw-semibold"
+                                    className="btn btn-outline-dark rounded-pill py-2 text-center fw-semibold af-nav-auth-btn"
                                 >
                                     {t("nav.login")}
                                 </Link>
                                 <Link
                                     to="/register/client"
                                     onClick={closeMenus}
-                                    className="btn rounded-pill py-2 text-center text-white fw-bold"
+                                    className="btn rounded-pill py-2 text-center text-white fw-bold af-nav-auth-btn"
                                     style={{ backgroundColor: "#15372F" }}
                                 >
                                     {t("nav.registerFull")} →
@@ -545,7 +581,7 @@ export default function Navbar() {
                             </div>
                         )}
 
-                        <div className="d-flex d-md-none justify-content-center pt-2 border-top">
+                        <div className="d-flex d-md-none justify-content-center pt-2 border-top af-nav-drawer-lang">
                             <LanguageSwitcher />
                         </div>
                     </div>

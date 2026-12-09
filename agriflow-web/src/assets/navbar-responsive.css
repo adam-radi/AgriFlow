@@ -1,0 +1,206 @@
+/* ============================================================================
+ * AgriFlow — HEADER & NAVIGATION responsive (Mobile & Tablette uniquement)
+ * ----------------------------------------------------------------------------
+ * PÉRIMÈTRE STRICT :
+ *   - Mobile  : 360px, 375px, 390px, 430px  → bloc « ≤ 575.98px »
+ *   - Tablette: 768px, 820px                → bloc « ≤ 991.98px »
+ *   - Desktop : ≥ 992px                     → AUCUNE règle ici ne s'applique.
+ *
+ * Le composant Navbar (src/components/layout/Navbar.jsx) porte encore les
+ * styles Desktop en inline styles : ces valeurs sont donc neutralisées avec
+ * !important UNIQUEMENT à l'intérieur des media queries ci-dessous, afin que
+ * le rendu Desktop reste strictement identique, pixel par pixel.
+ * ========================================================================== */
+
+/* keyframes utilisés uniquement par le tiroir mobile/tablette ci-dessous */
+@keyframes af-nav-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================================
+ * 1. TABLETTE + MOBILE — 768px / 820px et sous 992px
+ * ========================================================================== */
+@media (max-width: 991.98px) {
+  /* Barre : en-tête plus compacte, jamais plus large que le viewport */
+  .af-nav-header {
+    padding: 12px 14px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  .af-nav-bar {
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Pilule Logo */
+  .af-nav-brand {
+    padding: 6px 12px !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 60px) !important;
+  }
+
+  /* Pilule Actions */
+  .af-nav-actions {
+    gap: 8px !important;
+    min-width: 0;
+  }
+
+  /* Bouton Burger : zone tactile confortable (≥ 42px) */
+  .af-nav-burger {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .af-nav-burger:active {
+    transform: scale(0.94);
+  }
+
+  .af-nav-burger svg {
+    display: block;
+  }
+
+  /* ── Tiroir de navigation (menu ouvert) ─────────────────────────────── */
+  .af-nav-drawer {
+    /* Sur tablette : panneau ancré sous le bouton menu, largeur maîtrisée */
+    left: auto !important;
+    right: 0 !important;
+    width: min(420px, 100%) !important;
+    max-width: 100%;
+    /* Jamais de débordement vertical sur petit écran */
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px !important;
+    gap: 10px !important;
+    border-radius: 22px !important;
+    transform-origin: top right;
+    animation: af-nav-drawer-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Liens du menu : cibles tactiles généreuses */
+  .af-nav-drawer .af-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border-radius: 12px !important;
+    font-size: 0.97rem !important;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .af-nav-drawer .af-nav-link:not(.active):hover,
+  .af-nav-drawer .af-nav-link:not(.active):focus-visible {
+    background-color: rgba(21, 55, 47, 0.07) !important;
+    color: #15372F !important;
+  }
+
+  /* Actions du menu (Connexion / Inscription) */
+  .af-nav-drawer .af-nav-auth-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    font-size: 0.95rem !important;
+  }
+
+  .af-nav-drawer-lang {
+    padding-top: 12px !important;
+    margin-top: auto;
+  }
+
+  .af-nav-drawer-lang .position-relative {
+    min-height: 42px;
+  }
+}
+
+/* ============================================================================
+ * 2. MOBILE — 360px / 375px / 390px / 430px (et sous 576px)
+ * ========================================================================== */
+@media (max-width: 575.98px) {
+  /* En-tête ultra-compact : tout tient sur une seule ligne, sans débordement */
+  .af-nav-header {
+    padding: 10px 12px !important;
+    max-width: 100vw !important;
+  }
+
+  .af-nav-bar {
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  /* Logo seul (le nom de marque reste masqué par la classe existante d-sm) */
+  .af-nav-brand {
+    padding: 6px 10px !important;
+  }
+
+  .af-nav-brand .af-logo-img {
+    height: 32px !important;
+  }
+
+  /* Actions : un seul CTA + menu, espacement resserré */
+  .af-nav-actions {
+    padding: 4px 6px !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .af-nav-login {
+    padding: 8px 6px !important;
+  }
+
+  .af-nav-register {
+    padding: 9px 14px !important;
+  }
+
+  /* Barre mobile : logo + burger uniquement (CTAs conservés dans le tiroir) — zéro débordement */
+  .af-nav-auth-bar {
+    display: none !important;
+  }
+
+  .af-nav-burger {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+  }
+
+  /* Tiroir pleine largeur sur mobile */
+  .af-nav-drawer {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px !important;
+    border-radius: 20px !important;
+    max-height: calc(100vh - 84px);
+    max-height: calc(100dvh - 84px);
+  }
+
+  .af-nav-drawer .af-nav-link {
+    min-height: 48px;
+    font-size: 1rem !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .af-nav-drawer .af-nav-auth-btn {
+    min-height: 48px;
+    font-size: 0.97rem !important;
+  }
+}

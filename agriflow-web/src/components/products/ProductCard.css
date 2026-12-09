@@ -1,0 +1,103 @@
+/* ==========================================================================
+   AGRIFLOW — PRODUCT CARD (Part 05)
+   Fichier dédié au responsive de ProductCard.jsx.
+   RESPONSIVE MOBILE & TABLET UNIQUEMENT :
+   ce fichier ne contient QUE des media queries (aucune règle de base). Le
+   rendu Desktop (>= 992px) reste piloté à 100% par les styles inline du
+   composant et n'est pas modifié.
+   Breakpoints testés : 360 · 375 · 390 · 430 · 768 · 820 · 1280 · 1440
+   ========================================================================== */
+
+/* ── 1. MOBILE — 360 · 375 · 390 · 430 ─────────────────────────────────── */
+@media (max-width: 767.98px) {
+  .af-pc-card {
+    border-radius: 16px !important;
+  }
+
+  /* Image : hauteur réduite pour libérer de l'espace au texte sur petit écran */
+  .af-pc-media {
+    height: 160px !important;
+    border-radius: 14px 14px 0 0 !important;
+    overflow: hidden !important;
+  }
+
+  .af-pc-img {
+    border-radius: 14px 14px 0 0 !important;
+  }
+
+  /* Contenu : padding resserré */
+  .af-pc-content {
+    padding: 16px 14px 18px !important;
+  }
+
+  .af-pc-category {
+    font-size: 0.65rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .af-pc-title {
+    font-size: 1rem !important;
+    line-height: 1.35 !important;
+    margin: 0 0 8px !important;
+  }
+
+  .af-pc-desc {
+    font-size: 0.8rem !important;
+    line-height: 1.5 !important;
+    margin: 0 0 14px !important;
+    -webkit-line-clamp: 2 !important;
+  }
+
+  /* Pied de carte : empilement propre, prix bien lisible */
+  .af-pc-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid var(--af-border, #E2E9E3) !important;
+  }
+
+  .af-pc-footer .af-pc-price-left {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 100% !important;
+  }
+
+  .af-pc-footer .af-pc-price {
+    font-size: 1.1rem !important;
+  }
+
+  .af-pc-footer .af-pc-arrow {
+    align-self: flex-end !important;
+  }
+}
+
+/* ── 2. TABLETTE — 768 · 820 ───────────────────────────────────────────── */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .af-pc-card {
+    border-radius: 18px !important;
+  }
+
+  .af-pc-media {
+    height: 180px !important;
+    border-radius: 16px 16px 0 0 !important;
+    overflow: hidden !important;
+  }
+
+  .af-pc-img {
+    border-radius: 16px 16px 0 0 !important;
+  }
+
+  .af-pc-content {
+    padding: 20px !important;
+  }
+
+  .af-pc-title {
+    font-size: 1.05rem !important;
+  }
+
+  .af-pc-desc {
+    font-size: 0.85rem !important;
+  }
+}

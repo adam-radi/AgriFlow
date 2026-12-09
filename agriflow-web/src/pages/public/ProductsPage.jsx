@@ -346,7 +346,7 @@ export default function ProductsPage() {
                                         window.scrollTo({ top: 0, behavior: "smooth" });
                                     }}
                                 >
-                                    ← Page précédente
+                                    {t("catalog.prevPage")}
                                 </Button>
 
                                 <div className="d-flex align-items-center gap-1 mx-2">
@@ -381,7 +381,7 @@ export default function ProductsPage() {
                                         window.scrollTo({ top: 0, behavior: "smooth" });
                                     }}
                                 >
-                                    Page suivante →
+                                    {t("catalog.nextPage")}
                                 </Button>
                             </nav>
                         )}

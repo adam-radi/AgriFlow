@@ -17,6 +17,7 @@ import {
     EmptyState,
     ErrorState,
 } from "../common";
+import "./HomeFeaturedProducts.css";
 
 /**
  * HomeFeaturedProducts — Sélection de récoltes agricoles disponibles en direct (Lot 13)
@@ -40,6 +41,7 @@ export default function HomeFeaturedProducts() {
     return (
         <section
             id="products"
+            className="af-fp-section"
             style={{
                 backgroundColor: "#FFFFFF",
                 padding: "80px 0",
@@ -104,9 +106,9 @@ export default function HomeFeaturedProducts() {
 
                 {/* Products Grid */}
                 {displayProducts.length > 0 && (
-                    <Row className="g-4">
+                    <Row className="g-4 af-fp-row">
                         {displayProducts.map((product) => (
-                            <Col key={product.id} xs={12} sm={6} lg={3}>
+                            <Col key={product.id} xs={12} sm={6} lg={3} className="af-fp-col">
                                 <ProductCard product={product} />
                             </Col>
                         ))}

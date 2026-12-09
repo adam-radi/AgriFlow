@@ -1,29 +1,31 @@
 import { Badge } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 const STATUS_MAP = {
-    pending: { variant: "warning", label: "En attente" },
-    confirmed: { variant: "info", label: "Confirmée" },
-    processing: { variant: "primary", label: "En préparation" },
-    preparing: { variant: "primary", label: "En préparation" },
-    harvesting: { variant: "secondary", label: "En récolte" },
-    ready_for_delivery: { variant: "info", label: "Prête à expédier" },
-    in_delivery: { variant: "info", label: "En livraison" },
-    delivering: { variant: "info", label: "En livraison" },
-    delivered: { variant: "success", label: "Livrée" },
-    completed: { variant: "success", label: "Terminée" },
-    cancelled: { variant: "danger", label: "Annulée" },
+    pending: { variant: "warning", label: "common.orderStatusPending" },
+    confirmed: { variant: "info", label: "common.orderStatusConfirmed" },
+    processing: { variant: "primary", label: "common.orderStatusProcessing" },
+    preparing: { variant: "primary", label: "common.orderStatusProcessing" },
+    harvesting: { variant: "secondary", label: "common.orderStatusProcessing" },
+    ready_for_delivery: { variant: "info", label: "common.orderStatusInDelivery" },
+    in_delivery: { variant: "info", label: "common.orderStatusInDelivery" },
+    delivering: { variant: "info", label: "common.orderStatusInDelivery" },
+    delivered: { variant: "success", label: "common.orderStatusDelivered" },
+    completed: { variant: "success", label: "common.orderStatusDelivered" },
+    cancelled: { variant: "danger", label: "common.orderStatusCancelled" },
 };
 
 /**
  * OrderStatusBadge — Badge de statut normalisé pour l'écosystème AgriFlow
  */
 export default function OrderStatusBadge({ status, size = "sm" }) {
+    const { t } = useTranslation();
     const normalized = (status || "").toLowerCase();
-    const config = STATUS_MAP[normalized] || { variant: "neutral", label: status || "Inconnu" };
+    const config = STATUS_MAP[normalized] || { variant: "neutral", label: status || t("common.notSpecified") };
 
     return (
         <Badge variant={config.variant} size={size}>
-            {config.label}
+            {t(config.label)}
         </Badge>
     );
 }

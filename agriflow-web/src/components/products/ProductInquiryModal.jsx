@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { Modal, Row, Col, Alert } from "react-bootstrap";
 import { Button, Input } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 import { selectUser } from "../../features/auth/authSelectors";
 import { createInquiry } from "../../features/inquiries/inquirySlice";
 
@@ -18,6 +19,7 @@ export default function ProductInquiryModal({
 }) {
     const dispatch = useDispatch();
     const authUser = useSelector(selectUser);
+    const { t } = useTranslation();
 
     const [form, setForm] = useState(() => ({
         quantity: "100",
@@ -146,7 +148,7 @@ export default function ProductInquiryModal({
                                 </Button>
                             )}
                             <Button variant="ghost" onClick={handleClose} className="w-100 text-muted">
-                                Continuer mes recherches
+                                {t("inquiry.continueResearching")}
                             </Button>
                         </div>
                     </div>

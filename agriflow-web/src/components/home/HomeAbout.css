@@ -1,0 +1,113 @@
+/* ==========================================================================
+   AGRIFLOW — HOME ABOUT SECTION / SECTION AVANTAGES (Part 03)
+   Fichier dédié au responsive de HomeAbout.jsx (4 piliers d'engagement).
+   RESPONSIVE MOBILE & TABLET UNIQUEMENT :
+   ce fichier ne contient QUE des media queries (aucune règle de base), et
+   toutes les règles sont préfixées par #about. Le rendu Desktop (>= 992px)
+   reste donc piloté à 100% par les styles inline du composant et n'est
+   pas modifié.
+   Palette : #15372F · #194638 · #398565 · #E8F2EC · #F6F8F5 · #FFFFFF
+   Breakpoints testés : 360 · 375 · 390 · 430 · 768 · 820 · 1280 · 1440
+   ========================================================================== */
+
+/* ── 1. MOBILE — 360 · 375 · 390 · 430 ─────────────────────────────────── */
+@media (max-width: 767.98px) {
+  #about {
+    padding: 60px 0 !important;
+  }
+
+  #about .af-about-title {
+    font-size: clamp(1.7rem, 8vw, 2.2rem) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 16px !important;
+  }
+
+  #about .af-about-lead {
+    font-size: 0.98rem !important;
+    line-height: 1.65 !important;
+    max-width: 100% !important;
+    margin: 0 0 24px 0 !important;
+  }
+
+  /* Identité de marque : bloc en colonne sur mobile pour éviter l'écrasement */
+  #about .af-about-brand {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 16px !important;
+  }
+
+  /* Vignettes photos : empilées en largeur complète, jamais côté à côte
+     sur petit écran (évite tout débordement sur 360px) */
+  #about .af-about-vignettes {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  #about .af-about-vignettes > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  /* 4 piliers : une carte par ligne, pleine largeur, lisible */
+  #about .af-about-pillars {
+    --bs-gutter-x: 0 !important;
+    --bs-gutter-y: 16px !important;
+    flex-direction: column !important;
+  }
+
+  #about .af-about-pillar {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  #about .af-about-pillar .Card,
+  #about .af-about-pillar .card {
+    min-height: auto !important;
+  }
+}
+
+/* ── 2. TABLETTE — 768 · 820 ───────────────────────────────────────────── */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #about {
+    padding: 72px 0 !important;
+  }
+
+  #about .af-about-title {
+    font-size: clamp(2rem, 4vw, 2.5rem) !important;
+  }
+
+  #about .af-about-lead {
+    font-size: 1rem !important;
+    max-width: 100% !important;
+    margin: 0 0 28px 0 !important;
+  }
+
+  /* Vignettes côte à côte (espace disponible) */
+  #about .af-about-vignettes {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  #about .af-about-vignettes > div {
+    width: calc(50% - 6px) !important;
+    max-width: calc(50% - 6px) !important;
+    height: 110px !important;
+  }
+
+  /* 4 piliers : grille 2 colonnes équilibrée, cartes non étroites */
+  #about .af-about-pillars {
+    --bs-gutter-x: 1rem !important;
+    --bs-gutter-y: 1rem !important;
+  }
+
+  #about .af-about-pillar {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+}

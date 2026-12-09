@@ -1,19 +1,21 @@
 import Button from "./Button";
+import { useTranslation } from "../../i18n/I18nContext";
 
 /**
  * Composant ErrorState pour les retours d'erreurs API ou d'affichage.
  * Permet d'informer l'utilisateur avec sobriété et de proposer un bouton de réessai.
  */
 export default function ErrorState({
-    title = "Une erreur est survenue",
-    message = "Impossible de récupérer les informations pour le moment. Veuillez réessayer.",
+    title = t("common.error"),
+    message = t("common.errorMsg"),
     onRetry,
-    retryLabel = "Réessayer",
+    retryLabel = t("common.retry"),
     variant = "warning",
     className = "",
     style = {},
     ...props
 }) {
+    const { t } = useTranslation();
     const alertClasses = {
         warning: "af-alert-warning",
         danger: "af-alert-danger",

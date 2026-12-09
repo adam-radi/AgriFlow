@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "../../i18n/I18nContext";
 
 const FALLBACK_PRODUCT_IMAGE =
     "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80";
@@ -15,11 +16,14 @@ const COMPLEMENTARY_AGRICULTURAL_VIEWS = [
  */
 export default function ProductGallery({
     primaryImage,
-    productName = "Récolte agricole",
+    productName,
     isAvailable = true,
-    zone = "Maroc",
+    zone,
 }) {
+    const { t } = useTranslation();
     const validPrimary = primaryImage || FALLBACK_PRODUCT_IMAGE;
+    const displayName = productName || t("common.harvests");
+    const displayZone = zone || t("common.morocco");
 
     // Galerie de 3 vignettes (image principale + vues du terroir/récolte)
     const galleryImages = [

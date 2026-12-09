@@ -1,16 +1,19 @@
+import { useTranslation } from "../../i18n/I18nContext";
+
 /**
  * Composant EmptyState pour afficher les cas où aucune donnée n'est disponible
  * (catalogue vide, panier vide, aucun résultat de recherche, etc.).
  */
 export default function EmptyState({
-    title = "Aucun élément trouvé",
-    description = "Il n'y a actuellement aucune donnée disponible à afficher.",
+    title = t("common.empty"),
+    description = t("common.emptyDesc"),
     icon,
     action,
     className = "",
     style = {},
     ...props
 }) {
+    const { t } = useTranslation();
     return (
         <div
             className={`af-empty-state rounded-4 p-5 text-center ${className}`}

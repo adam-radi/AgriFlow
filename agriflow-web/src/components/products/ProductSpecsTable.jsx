@@ -1,5 +1,6 @@
 import { Row, Col } from "react-bootstrap";
 import { Card } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 /**
  * ProductSpecsTable — Fiche technique moderne, épurée et visuelle
@@ -9,6 +10,8 @@ import { Card } from "../common";
 export default function ProductSpecsTable({ product }) {
     if (!product) return null;
 
+    const { t } = useTranslation();
+
     const firstHarvest = product.harvests?.[0] || null;
     const specs = [];
 
@@ -17,20 +20,20 @@ export default function ProductSpecsTable({ product }) {
         (typeof product.category === "object" ? product.category?.name : product.category) ||
         product.variety;
     if (catName) {
-        specs.push({ label: "Variété / Filière", value: catName });
+        specs.push({ label: t("common.variety"), value: catName });
     }
 
     // 2. Terroir / Origine
     if (product.farmer?.zone) {
-        specs.push({ label: "Bassin de culture", value: product.farmer.zone });
+        specs.push({ label: t("common.cultureBasin"), value: product.farmer.zone });
     }
 
     // 3. Conditionnements
     if (product.quantities && product.quantities.length > 0) {
         const labels = product.quantities.map((q) => `${q.label} kg`).join(", ");
-        specs.push({ label: "Conditionnement", value: `Packs ${labels}` });
+        specs.push({ label: t("common.conditionnement"), value: `Packs ${labels}` });
     } else if (product.base_price != null) {
-        specs.push({ label: "Conditionnement", value: "Vente au kg" });
+        specs.push({ label: t("common.conditionnement"), value: t("common.perKg") });
     }
 
     // 4. Calendrier de récolte
@@ -38,13 +41,13 @@ export default function ProductSpecsTable({ product }) {
         const dateRange = firstHarvest.end_date
             ? `${firstHarvest.start_date} → ${firstHarvest.end_date}`
             : `Dès le ${firstHarvest.start_date}`;
-        specs.push({ label: "Période de récolte", value: dateRange });
+        specs.push({ label: t("common.harvestPeriod"), value: dateRange });
     }
 
     // 5. Volume estimé
     if (firstHarvest?.estimated_total_qte) {
         specs.push({
-            label: "Volume disponible",
+            label: t("common.availableVolume"),
             value: `${Number(firstHarvest.estimated_total_qte).toLocaleString("fr-FR")} kg`,
         });
     }
@@ -52,14 +55,14 @@ export default function ProductSpecsTable({ product }) {
     // 6. Prélèvement journalier
     if (firstHarvest?.max_daily_qte) {
         specs.push({
-            label: "Capacité journalière",
+            label: t("common.dailyCapacity"),
             value: `${Number(firstHarvest.max_daily_qte).toLocaleString("fr-FR")} kg / jour`,
         });
     }
 
     // 7. Expédition
     specs.push({
-        label: "Expédition",
+        label: t("common.shipping"),
         value: "Direct exploitation · 24-48h",
     });
 
@@ -81,7 +84,7 @@ export default function ProductSpecsTable({ product }) {
                     letterSpacing: "-0.015em",
                 }}
             >
-                Caractéristiques du lot
+                {t("common.details")}
             </h3>
 
             {/* Grille de fiches synthétiques — aérée, moderne et sans surcharge textuelle */}

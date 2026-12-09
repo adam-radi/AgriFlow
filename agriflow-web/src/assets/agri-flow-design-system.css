@@ -77,11 +77,15 @@
 /* 02. Base and reset */
 html {
   min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--af-canvas);
   color: var(--af-ink-950);
   font-family: var(--af-font-sans);

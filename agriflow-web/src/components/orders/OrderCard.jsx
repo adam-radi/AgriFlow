@@ -1,6 +1,7 @@
 import { Card, Row, Col } from "react-bootstrap";
 import OrderStatusBadge from "./OrderStatusBadge";
 import { Button } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 /**
  * OrderCard — Présentation harmonisée d'une commande selon le Design System AgriFlow
@@ -8,6 +9,7 @@ import { Button } from "../common";
 export default function OrderCard({ order, onView }) {
     if (!order) return null;
 
+    const { t } = useTranslation();
     const formattedDate = order.created_at
         ? new Date(order.created_at).toLocaleDateString("fr-FR", {
               day: "numeric",

@@ -3,6 +3,7 @@ import heroImg from "../../assets/hero.png";
 import { Card } from "../common";
 import { useTranslation } from "../../i18n/I18nContext";
 import Logo from "../layout/Logo";
+import "./HomeAbout.css";
 
 /**
  * HomeAbout — Présentation de la mission et des engagements AgriFlow (Lot 13)
@@ -13,6 +14,7 @@ export default function HomeAbout() {
     return (
         <section
             id="about"
+            className="af-about"
             style={{
                 backgroundColor: "#FFFFFF",
                 padding: "96px 0",
@@ -23,7 +25,7 @@ export default function HomeAbout() {
             <Container>
                 <Row className="g-5 align-items-center">
                     {/* Colonne gauche : Titre, manifeste et vignettes visuelles */}
-                    <Col lg={5}>
+                    <Col lg={5} className="af-about-col-left">
                         <div
                             className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
                             style={{
@@ -38,7 +40,7 @@ export default function HomeAbout() {
                         </div>
 
                         <h2
-                            className="fw-bold mb-3"
+                            className="fw-bold mb-3 af-about-title"
                             style={{
                                 color: "var(--af-green-950, #15372F)",
                                 fontSize: "clamp(2rem, 3.6vw, 2.7rem)",
@@ -50,7 +52,7 @@ export default function HomeAbout() {
                         </h2>
 
                         <p
-                            className="mb-4"
+                            className="mb-4 af-about-lead"
                             style={{
                                 color: "var(--af-ink-600, #68756E)",
                                 fontSize: "1.05rem",
@@ -62,7 +64,7 @@ export default function HomeAbout() {
 
                         {/* Identité de marque AgriFlow avec Logo officiel */}
                         <div
-                            className="p-3 p-sm-4 rounded-4 mb-4 d-flex align-items-center gap-3"
+                            className="p-3 p-sm-4 rounded-4 mb-4 d-flex align-items-center gap-3 af-about-brand"
                             style={{
                                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                                 border: "1px solid var(--af-border, #E2E9E3)",
@@ -94,7 +96,7 @@ export default function HomeAbout() {
                         </div>
 
                         {/* 2 vignettes photos réelles */}
-                        <div className="d-flex gap-3 pt-2">
+                        <div className="d-flex gap-3 pt-2 af-about-vignettes">
                             <div
                                 style={{
                                     width: "140px",
@@ -164,9 +166,9 @@ export default function HomeAbout() {
                     </Col>
 
                     {/* Colonne droite : 4 piliers d'engagement */}
-                    <Col lg={7}>
-                        <Row className="g-3">
-                            <Col sm={6}>
+                    <Col lg={7} className="af-about-col-right">
+                        <Row className="g-3 af-about-pillars">
+                            <Col sm={6} className="af-about-pillar">
                                 <Card variant="muted" className="p-4 h-100">
                                     <div
                                         className="fw-bold mb-1"
@@ -183,7 +185,7 @@ export default function HomeAbout() {
                                 </Card>
                             </Col>
 
-                            <Col sm={6}>
+                            <Col sm={6} className="af-about-pillar">
                                 <Card variant="muted" className="p-4 h-100">
                                     <div
                                         className="fw-bold mb-1"
@@ -200,7 +202,7 @@ export default function HomeAbout() {
                                 </Card>
                             </Col>
 
-                            <Col sm={6}>
+                            <Col sm={6} className="af-about-pillar">
                                 <Card variant="muted" className="p-4 h-100">
                                     <div
                                         className="fw-bold mb-1"
@@ -217,7 +219,7 @@ export default function HomeAbout() {
                                 </Card>
                             </Col>
 
-                            <Col sm={6}>
+                            <Col sm={6} className="af-about-pillar">
                                 <Card variant="muted" className="p-4 h-100">
                                     <div
                                         className="fw-bold mb-1"

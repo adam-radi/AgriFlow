@@ -1,4 +1,5 @@
 import { Button } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 /**
  * ProductPagination — Contrôleur de pagination accessible et réactif
@@ -12,6 +13,8 @@ export default function ProductPagination({
     if (!totalPages || totalPages <= 1) {
         return null;
     }
+
+    const { t } = useTranslation();
 
     const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
@@ -29,7 +32,7 @@ export default function ProductPagination({
                 id="catalog-pagination-prev"
                 style={{ minWidth: "110px" }}
             >
-                ← Précédent
+                {t("catalog.prevPage")}
             </Button>
 
             <div className="d-flex align-items-center gap-1">
@@ -67,7 +70,7 @@ export default function ProductPagination({
                 id="catalog-pagination-next"
                 style={{ minWidth: "110px" }}
             >
-                Suivant →
+                {t("catalog.nextPage")}
             </Button>
         </nav>
     );

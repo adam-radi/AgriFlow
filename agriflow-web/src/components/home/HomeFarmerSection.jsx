@@ -36,10 +36,10 @@ export default function HomeFarmerSection() {
         >
             <Container>
                 {/* Header */}
-                <Row className="justify-content-center mb-5">
+                <Row className="justify-content-center mb-5 af-farmer-header">
                     <Col lg={8} className="text-center">
                         <div
-                            className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
+                            className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 af-farmer-eyebrow"
                             style={{
                                 backgroundColor: "var(--af-green-100, #E8F2EC)",
                                 color: "var(--af-green-950, #15372F)",

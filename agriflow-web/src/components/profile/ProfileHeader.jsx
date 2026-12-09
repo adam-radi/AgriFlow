@@ -1,13 +1,16 @@
 import VerificationStatusBadge from "../verification/VerificationStatusBadge";
 import { Button } from "../common";
+import { useTranslation } from "../../i18n/I18nContext";
 
 export default function ProfileHeader({
     user = {},
-    roleLabel = "Utilisateur",
+    roleLabel,
     verificationStatus = "not_submitted",
     isEditing = false,
     onToggleEdit,
 }) {
+    const { t } = useTranslation();
+    const defaultRoleLabel = t("common.profile");
     const initials = (user?.name || "AgriFlow")
         .split(" ")
         .map((n) => n[0])

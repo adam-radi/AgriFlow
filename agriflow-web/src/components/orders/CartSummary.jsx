@@ -1,7 +1,10 @@
+import { useTranslation } from "../../i18n/I18nContext";
+
 /**
  * CartSummary — Synthèse financière et réassurance du panier d'achat
  */
 export default function CartSummary({ cartItems = [], cartTotal = 0, cartCount = 0 }) {
+    const { t } = useTranslation();
     const totalAmount = Number(cartTotal) || 0;
 
     return (
@@ -12,7 +15,7 @@ export default function CartSummary({ cartItems = [], cartTotal = 0, cartCount =
                 border: "1px solid var(--af-border, #E2E9E3)",
             }}
         >
-            <h2 className="af-panel-title mb-3">Synthèse du Panier</h2>
+            <h2 className="af-panel-title mb-3">{t("cart.title")}</h2>
 
             <div className="d-flex flex-column gap-2 mb-3">
                 <div className="d-flex justify-content-between text-muted small">

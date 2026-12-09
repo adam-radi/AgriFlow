@@ -1,9 +1,12 @@
+import { useTranslation } from "../../i18n/I18nContext";
+
 /**
  * CartItem — Article du panier d'achat avec sélecteur de quantité et suppression
  */
 export default function CartItem({ item, onUpdate, onRemove }) {
     if (!item) return null;
 
+    const { t } = useTranslation();
     const productName = item.harvest?.product?.name || `Produit #${item.harvest?.product_id || item.product_id}`;
     const packLabel = item.quantity_standard?.label || "Standard";
     const unitPrice = item.unit_price != null ? Number(item.unit_price) : 0;

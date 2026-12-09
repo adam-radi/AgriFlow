@@ -1,8 +1,10 @@
 import { ProgressBar } from "react-bootstrap";
+import { useTranslation } from "../../i18n/I18nContext";
 
 export default function ProfileCompletionBar({ completion }) {
     if (!completion) return null;
 
+    const { t } = useTranslation();
     const { percentage = 0, missingFields = [], isComplete = false } = completion;
 
     const barVariant =
@@ -16,7 +18,7 @@ export default function ProfileCompletionBar({ completion }) {
         <div className="af-card mb-4" style={{ backgroundColor: "var(--af-surface, #ffffff)" }}>
             <div className="d-flex justify-content-between align-items-center mb-2">
                 <span className="small fw-bold text-uppercase" style={{ color: "var(--af-ink-700, #4b5a52)" }}>
-                    Niveau de complétion du profil
+                    {t("common.completionTitle")}
                 </span>
                 <span className="small fw-bold" style={{ color: "var(--af-green-800, #215b46)" }}>
                     {percentage}%
@@ -32,11 +34,11 @@ export default function ProfileCompletionBar({ completion }) {
 
             {isComplete ? (
                 <p className="small text-success m-0 fw-medium">
-                    ✓ Votre profil professionnel est 100% complet. Vos informations sont prêtes pour vos partenaires.
+                    {t("common.completionComplete")}
                 </p>
             ) : (
                 <div className="small text-muted m-0">
-                    <span>Complétez les informations suivantes pour valoriser votre profil : </span>
+                    <span>{t("common.completionMissing")} </span>
                     <strong style={{ color: "var(--af-ink-800, #34413a)" }}>
                         {missingFields.join(", ")}
                     </strong>

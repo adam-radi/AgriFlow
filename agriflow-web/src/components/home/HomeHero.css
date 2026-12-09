@@ -1,0 +1,160 @@
+/* ==========================================================================
+   AGRIFLOW — HOME HERO SECTION (Part 02)
+   Fichier dédié au Hero de la page Home (HomeHero.jsx).
+   RESPONSIVE MOBILE & TABLET UNIQUEMENT :
+   ce fichier ne contient QUE des media queries (aucune règle de base), et
+   toutes les règles sont préfixées par #hero. Le rendu Desktop (>= 992px)
+   reste donc piloté à 100% par les styles inline du composant et n'est
+   pas modifié.
+   Palette : #15372F · #194638 · #398565 · #E8F2EC · #F6F8F5 · #FFFFFF
+   Breakpoints testés : 360 · 375 · 390 · 430 · 768 · 820 · 1280 · 1440
+   ========================================================================== */
+
+/* ── 1. MOBILE — 360 · 375 · 390 · 430 ─────────────────────────────────── */
+@media (max-width: 767.98px) {
+  #hero {
+    max-height: none !important;
+    padding: 4px 0 16px !important;
+    overflow-x: clip !important;
+  }
+
+  /* Cadre : tient dans l'écran du téléphone sans dépasser */
+  #hero .af-hero-frame {
+    height: auto !important;
+    max-height: calc(100dvh - 88px) !important;
+    min-height: 0 !important;
+    border-radius: 20px !important;
+  }
+
+  /* Voile dégradé compact et équilibré */
+  #hero .af-hero-overlay {
+    position: relative !important;
+    inset: auto !important;
+    min-height: 360px !important;
+    max-height: calc(100dvh - 88px) !important;
+    padding: 16px 16px 18px !important;
+    gap: 16px !important;
+  }
+
+  /* Gouttières resserrées */
+  #hero .af-hero-row {
+    --bs-gutter-x: 0.75rem !important;
+  }
+
+  /* Badge supérieur compact */
+  #hero .af-hero-badge {
+    padding: 4px 10px !important;
+    font-size: 0.66rem !important;
+    letter-spacing: 0.05em !important;
+    max-width: 100%;
+  }
+
+  /* Titre : proportionné pour petit écran */
+  #hero .af-hero-title {
+    font-size: clamp(1.3rem, 5.4vw, 1.7rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Description : concise (3 lignes max) */
+  #hero .af-hero-lead {
+    max-width: none !important;
+    font-size: 0.84rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 12px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* CTA : boutons compacts côte à côte (ou empilés sous 400px) */
+  #hero .af-hero-actions {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  #hero .af-hero-btn {
+    flex: 1 1 calc(50% - 4px) !important;
+    width: auto !important;
+    min-height: 42px !important;
+    justify-content: center !important;
+    padding: 0.55rem 0.85rem !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 399.98px) {
+  #hero .af-hero-overlay {
+    min-height: 340px !important;
+    padding: 14px !important;
+  }
+
+  #hero .af-hero-actions {
+    flex-direction: column !important;
+  }
+
+  #hero .af-hero-btn {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 40px !important;
+  }
+}
+
+/* ── 2. TABLETTE — 768 · 820 ───────────────────────────────────────────── */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #hero {
+    max-height: none !important;
+  }
+
+  /* Cadre : hauteur équilibrée, ni la composition Desktop
+     (calc(100vh - 120px)) ni la pile Mobile n'est reprise telle quelle */
+  #hero .af-hero-frame {
+    height: clamp(560px, 76vh, 700px) !important;
+    max-height: none !important;
+    min-height: 560px !important;
+  }
+
+  #hero .af-hero-overlay {
+    padding: 30px 30px 34px !important;
+  }
+
+  /* Deux colonnes : contenu éditorial + carte Garantie AgriFlow */
+  #hero .af-hero-copy {
+    width: 60% !important;
+  }
+
+  /* Surcharge de .d-none (utilitaire Bootstrap en !important) :
+     la carte Garantie est visible dès 768px */
+  #hero .af-hero-row .af-hero-guarantee {
+    display: flex !important;
+    width: 40% !important;
+  }
+
+  /* Titre : hiérarchie renforcée par rapport au Mobile */
+  #hero .af-hero-title {
+    font-size: clamp(2.1rem, 4.6vw, 3rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  #hero .af-hero-lead {
+    font-size: 1.02rem !important;
+    line-height: 1.62 !important;
+  }
+
+  /* CTA : alignés sur une ligne quand la place le permet,
+     pleine largeur de colonne sinon (pas de débordement) */
+  #hero .af-hero-actions {
+    gap: 14px !important;
+  }
+
+  #hero .af-hero-btn {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    min-height: 50px !important;
+  }
+}
