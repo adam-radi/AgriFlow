@@ -98,13 +98,13 @@ export default function HomeHero() {
                                     border: "1px solid rgba(167, 243, 208, 0.2)",
                                 }}
                             >
-                                Souss-Massa · Saïss · Gharb · Haouz
+                                Oriontal
                             </span>
                         </div>
 
                         {/* Contenu inférieur : Titre, sous-titre, actions directes */}
                         <Row className="align-items-end g-4 af-hero-row">
-                            <Col lg={8} xl={7} className="af-hero-copy">
+                            <Col lg={8} xl={6} className="af-hero-copy">
                                 <h1
                                     className="fw-bold text-white mb-3 af-hero-title"
                                     style={{

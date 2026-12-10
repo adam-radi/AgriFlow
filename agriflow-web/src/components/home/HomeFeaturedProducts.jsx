@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
@@ -29,12 +29,14 @@ export default function HomeFeaturedProducts() {
     const products = useSelector(selectAllProducts);
     const loading = useSelector(selectProductsLoading);
     const error = useSelector(selectProductsError);
+    const hasFetchedRef = useRef(false);
 
     useEffect(() => {
-        if (!products || products.length === 0) {
+        if (!hasFetchedRef.current) {
+            hasFetchedRef.current = true;
             dispatch(fetchProducts());
         }
-    }, [dispatch, products]);
+    }, [dispatch]);
 
     const displayProducts = Array.isArray(products) ? products.slice(0, 4) : [];
 
@@ -82,12 +84,12 @@ export default function HomeFeaturedProducts() {
                 )}
 
                 {/* Loading state using shared LoadingState component */}
-                {loading && products.length === 0 && (
+                {loading && !error && products.length === 0 && (
                     <LoadingState variant="card" count={4} height={215} />
                 )}
 
                 {/* Empty state using shared EmptyState component */}
-                {!loading && displayProducts.length === 0 && (
+                {!loading && !error && displayProducts.length === 0 && (
                     <EmptyState
                         title="Aucune récolte actuellement listée"
                         description="Les agriculteurs partenaires publient leurs disponibilités au fur et à mesure des récoltes et saisons."

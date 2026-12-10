@@ -1,0 +1,233 @@
+/* ==========================================================================
+   AGRIFLOW — MODERN EDITORIAL FOOTER (Newsletter + Banner + Giant Wordmark)
+   ========================================================================== */
+
+.af-footer {
+  position: relative;
+  background-color: #0b1e19;
+  color: #e8f2ec;
+  padding-top: 64px;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.af-footer__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── 1. Top Row : Headline + Newsletter ───────────────────────────────────── */
+.af-footer__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.af-footer__headline {
+  color: #ffffff !important;
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.af-footer__newsletter {
+  width: 100%;
+  max-width: 400px;
+}
+
+.af-footer__nl-desc {
+  color: #9cb5a8;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.af-footer__nl-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 6px 8px 6px 14px;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.af-footer__nl-form:focus-within {
+  border-color: #398565;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.af-footer__nl-icon {
+  color: #8da89b;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.af-footer__nl-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+
+.af-footer__nl-input::placeholder {
+  color: #7d968a;
+}
+
+.af-footer__nl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 0;
+  background-color: #398565;
+  color: #ffffff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.af-footer__nl-btn:hover {
+  background-color: #4b9a76;
+  transform: translateX(1px);
+}
+
+.af-footer__nl-success {
+  color: #a7f3d0;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+
+/* ── 2. Wide Banner Image ─────────────────────────────────────────────────── */
+.af-footer__banner {
+  width: 100%;
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 44px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.af-footer__banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+}
+
+/* ── 3. Columns ───────────────────────────────────────────────────────────── */
+.af-footer__cols {
+  margin-bottom: 36px;
+}
+
+.af-footer__col-title {
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.af-footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.85rem;
+}
+
+.af-footer__list a {
+  color: #9cb5a8;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.af-footer__list a:hover {
+  color: #ffffff;
+}
+
+.af-footer__list--muted li {
+  color: #9cb5a8;
+  line-height: 1.45;
+}
+
+/* ── 4. Bottom Copyright Bar ──────────────────────────────────────────────── */
+.af-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  color: #7d968a;
+}
+
+/* ── 5. Giant Edge-to-Edge Watermark ──────────────────────────────────────── */
+.af-footer__watermark {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(3.6rem, 16vw, 13.5rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.14);
+  user-select: none;
+  pointer-events: none;
+  margin-top: 18px;
+  margin-bottom: -0.06em;
+  white-space: nowrap;
+}
+
+/* ── MOBILE (<= 767.98px) ─────────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+  .af-footer {
+    padding-top: 44px;
+  }
+
+  .af-footer__top {
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .af-footer__newsletter {
+    max-width: 100%;
+  }
+
+  .af-footer__banner {
+    height: 135px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+  }
+
+  .af-footer__cols {
+    margin-bottom: 24px;
+  }
+
+  .af-footer__bottom {
+    font-size: 0.74rem;
+    padding-top: 16px;
+  }
+
+  .af-footer__watermark {
+    font-size: 16.5vw;
+    margin-top: 14px;
+  }
+}

@@ -1,242 +1,131 @@
 import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import heroImg from "../../assets/hero.png";
-import { Card } from "../common";
 import { useTranslation } from "../../i18n/I18nContext";
 import Logo from "../layout/Logo";
 import "./HomeAbout.css";
 
+const PRODUCE_IMG = "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=85";
+
+const PILLARS = [
+    {
+        num: "01",
+        title: "Origine Directe Producteur",
+        desc: "Exploitations réelles certifiées, sans intermédiaire dissimulé.",
+    },
+    {
+        num: "02",
+        title: "Tarification Libre & Juste",
+        desc: "Prix fixés par l'agriculteur au pack ou au kilo.",
+    },
+    {
+        num: "03",
+        title: "Fraîcheur à Maturité",
+        desc: "Récoltes cueillies à point et acheminées en circuit court.",
+    },
+    {
+        num: "04",
+        title: "Groupage par Zone",
+        desc: "Tournées optimisées par bassin agricole pour réduire les coûts.",
+    },
+];
+
 /**
- * HomeAbout — Présentation de la mission et des engagements AgriFlow (Lot 13)
- * Design épuré Samsung One UI : typographie soignée, grille 4 piliers, photos réelles.
+ * HomeAbout — Editorial "À propos" inspiré du design moderne (Header + Bento Visual + Floating Stats + 4 Piliers)
  */
 export default function HomeAbout() {
     const { t } = useTranslation();
+
     return (
-        <section
-            id="about"
-            className="af-about"
-            style={{
-                backgroundColor: "#FFFFFF",
-                padding: "96px 0",
-                borderTop: "1px solid var(--af-border, #E2E9E3)",
-                borderBottom: "1px solid var(--af-border, #E2E9E3)",
-            }}
-        >
+        <section id="about" className="af-about">
             <Container>
-                <Row className="g-5 align-items-center">
-                    {/* Colonne gauche : Titre, manifeste et vignettes visuelles */}
-                    <Col lg={5} className="af-about-col-left">
-                        <div
-                            className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
-                            style={{
-                                backgroundColor: "var(--af-green-100, #E8F2EC)",
-                                color: "var(--af-green-900, #194638)",
-                                fontSize: "0.78rem",
-                                fontWeight: 700,
-                                letterSpacing: "0.06em",
-                            }}
-                        >
-                            {t("home.aboutEyebrow")}
-                        </div>
-
-                        <h2
-                            className="fw-bold mb-3 af-about-title"
-                            style={{
-                                color: "var(--af-green-950, #15372F)",
-                                fontSize: "clamp(2rem, 3.6vw, 2.7rem)",
-                                lineHeight: 1.18,
-                                letterSpacing: "-0.03em",
-                            }}
-                        >
-                            {t("home.aboutTitle")}
+                {/* 1. En-tête éditorial + CTA pill */}
+                <div className="af-about-header">
+                    <div className="af-about-header__copy">
+                        <span className="af-about-eyebrow">({t("home.aboutEyebrow")})</span>
+                        <h2 className="af-about-title">
+                            {t("home.aboutTitle")}{" "}
+                            <span className="af-about-title__accent">AgriFlow.</span>
                         </h2>
-
-                        <p
-                            className="mb-4 af-about-lead"
-                            style={{
-                                color: "var(--af-ink-600, #68756E)",
-                                fontSize: "1.05rem",
-                                lineHeight: 1.7,
-                            }}
-                        >
+                        <p className="af-about-lead mb-0">
                             {t("home.aboutSubtitle")}
                         </p>
+                    </div>
 
-                        {/* Identité de marque AgriFlow avec Logo officiel */}
-                        <div
-                            className="p-3 p-sm-4 rounded-4 mb-4 d-flex align-items-center gap-3 af-about-brand"
-                            style={{
-                                backgroundColor: "var(--af-canvas, #F6F8F5)",
-                                border: "1px solid var(--af-border, #E2E9E3)",
-                            }}
-                        >
-                            <div
-                                className="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 p-2"
-                                style={{
-                                    backgroundColor: "#FFFFFF",
-                                    border: "1px solid var(--af-border, #E2E9E3)",
-                                }}
-                            >
-                                <Logo height={52} to={false} alt="Identité visuelle AgriFlow" />
+                    <div className="af-about-header__cta">
+                        <Link to="/products" className="af-about-btn">
+                            <span>Explorer le catalogue</span>
+                            <span aria-hidden="true">→</span>
+                        </Link>
+                    </div>
+                </div>
+
+                {/* 2. Galerie asymétrique + carte stats flottante (même hauteur) */}
+                <Row className="g-4 align-items-stretch af-about-showcase">
+                    <Col lg={4} className="af-about-side">
+                        <div className="af-about-side__media">
+                            <img
+                                src={PRODUCE_IMG}
+                                alt="Produits agricoles marocains frais en direct des terroirs"
+                                loading="lazy"
+                            />
+                        </div>
+
+                        <div className="af-about-brand">
+                            <div className="af-about-brand__logo">
+                                <Logo height={38} to={false} alt="Logo AgriFlow" />
                             </div>
-                            <div>
-                                <div
-                                    className="fw-bold mb-1"
-                                    style={{ color: "var(--af-green-950, #15372F)", fontSize: "1rem" }}
-                                >
-                                    Agri<span style={{ color: "var(--af-green-600, #398565)" }}>Flow</span> · {t("home.aboutBrandTitle")}
+                            <div className="af-about-brand__body">
+                                <div className="af-about-brand__title">
+                                    Agri<span>Flow</span> · {t("home.aboutBrandTitle")}
                                 </div>
-                                <p
-                                    className="mb-0 small"
-                                    style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.55 }}
-                                >
+                                <p className="af-about-brand__desc mb-0">
                                     {t("home.aboutBrandDesc")}
                                 </p>
                             </div>
                         </div>
+                    </Col>
 
-                        {/* 2 vignettes photos réelles */}
-                        <div className="d-flex gap-3 pt-2 af-about-vignettes">
-                            <div
-                                style={{
-                                    width: "140px",
-                                    height: "105px",
-                                    borderRadius: "18px",
-                                    overflow: "hidden",
-                                    position: "relative",
-                                    boxShadow: "0 6px 16px rgba(21, 55, 47, 0.08)",
-                                    border: "1px solid var(--af-border, #E2E9E3)",
-                                }}
-                            >
-                                <img
-                                    src={heroImg}
-                                    alt="Terroir maraîcher marocain"
-                                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                                />
-                                <div
-                                    style={{
-                                        position: "absolute",
-                                        bottom: 0,
-                                        insetInline: 0,
-                                        padding: "4px 8px",
-                                        backgroundColor: "rgba(21, 55, 47, 0.8)",
-                                        color: "#FFFFFF",
-                                        fontSize: "0.72rem",
-                                        fontWeight: 600,
-                                        textAlign: "center",
-                                    }}
-                                >
-                                    Plein champ
+                    <Col lg={8} className="af-about-main">
+                        <div className="af-about-hero-card">
+                            <img
+                                src={heroImg}
+                                alt="Producteur partenaire AgriFlow et récoltes fraîches"
+                                loading="lazy"
+                            />
+
+                            {/* Carte stats flottante en bas à droite */}
+                            <div className="af-about-stats-float">
+                                <div className="af-about-stat-item">
+                                    <div className="af-about-stat-item__val">100%</div>
+                                    <div className="af-about-stat-item__lbl">Producteurs vérifiés</div>
                                 </div>
-                            </div>
-
-                            <div
-                                style={{
-                                    width: "140px",
-                                    height: "105px",
-                                    borderRadius: "18px",
-                                    overflow: "hidden",
-                                    position: "relative",
-                                    boxShadow: "0 6px 16px rgba(21, 55, 47, 0.08)",
-                                    border: "1px solid var(--af-border, #E2E9E3)",
-                                }}
-                            >
-                                <img
-                                    src={heroImg}
-                                    alt="Récoltes d'agrumes et primeurs"
-                                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "bottom" }}
-                                />
-                                <div
-                                    style={{
-                                        position: "absolute",
-                                        bottom: 0,
-                                        insetInline: 0,
-                                        padding: "4px 8px",
-                                        backgroundColor: "rgba(21, 55, 47, 0.8)",
-                                        color: "#FFFFFF",
-                                        fontSize: "0.72rem",
-                                        fontWeight: 600,
-                                        textAlign: "center",
-                                    }}
-                                >
-                                    Vergers &amp; Serres
+                                <div className="af-about-stat-divider" aria-hidden="true" />
+                                <div className="af-about-stat-item">
+                                    <div className="af-about-stat-item__val">0%</div>
+                                    <div className="af-about-stat-item__lbl">Intermédiaire caché</div>
+                                </div>
+                                <div className="af-about-stat-divider d-none d-sm-block" aria-hidden="true" />
+                                <div className="af-about-stat-item d-none d-sm-block">
+                                    <div className="af-about-stat-item__val">24h</div>
+                                    <div className="af-about-stat-item__lbl">Circuit court direct</div>
                                 </div>
                             </div>
                         </div>
                     </Col>
+                </Row>
 
-                    {/* Colonne droite : 4 piliers d'engagement */}
-                    <Col lg={7} className="af-about-col-right">
-                        <Row className="g-3 af-about-pillars">
-                            <Col sm={6} className="af-about-pillar">
-                                <Card variant="muted" className="p-4 h-100">
-                                    <div
-                                        className="fw-bold mb-1"
-                                        style={{ color: "var(--af-green-600, #398565)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.06em" }}
-                                    >
-                                        01 · Transparence
-                                    </div>
-                                    <h4 className="fw-bold mb-2" style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.1rem" }}>
-                                        Origine Directe Producteur
-                                    </h4>
-                                    <p className="small mb-0" style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.6 }}>
-                                        Chaque lot est rattaché à une exploitation réelle certifiée par notre équipe. Pas d'intermédiaire dissimulé.
-                                    </p>
-                                </Card>
-                            </Col>
-
-                            <Col sm={6} className="af-about-pillar">
-                                <Card variant="muted" className="p-4 h-100">
-                                    <div
-                                        className="fw-bold mb-1"
-                                        style={{ color: "var(--af-green-600, #398565)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.06em" }}
-                                    >
-                                        02 · Équité
-                                    </div>
-                                    <h4 className="fw-bold mb-2" style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.1rem" }}>
-                                        Tarification Libre &amp; Juste
-                                    </h4>
-                                    <p className="small mb-0" style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.6 }}>
-                                        Les agriculteurs fixent eux-mêmes leurs prix au pack ou au kilo. La marge commerciale reste entre les acteurs réels.
-                                    </p>
-                                </Card>
-                            </Col>
-
-                            <Col sm={6} className="af-about-pillar">
-                                <Card variant="muted" className="p-4 h-100">
-                                    <div
-                                        className="fw-bold mb-1"
-                                        style={{ color: "var(--af-green-600, #398565)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.06em" }}
-                                    >
-                                        03 · Qualité
-                                    </div>
-                                    <h4 className="fw-bold mb-2" style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.1rem" }}>
-                                        Fraîcheur à Maturité
-                                    </h4>
-                                    <p className="small mb-0" style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.6 }}>
-                                        Les récoltes sont cueillies au bon moment et acheminées sans passage prolongé par des hangars de stockage spéculatifs.
-                                    </p>
-                                </Card>
-                            </Col>
-
-                            <Col sm={6} className="af-about-pillar">
-                                <Card variant="muted" className="p-4 h-100">
-                                    <div
-                                        className="fw-bold mb-1"
-                                        style={{ color: "var(--af-green-600, #398565)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.06em" }}
-                                    >
-                                        04 · Logistique
-                                    </div>
-                                    <h4 className="fw-bold mb-2" style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.1rem" }}>
-                                        Groupage par Zone
-                                    </h4>
-                                    <p className="small mb-0" style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.6 }}>
-                                        Organisation intelligente des tournées par zone géographique pour réduire les coûts d'acheminement et les délais.
-                                    </p>
-                                </Card>
-                            </Col>
-                        </Row>
-                    </Col>
+                {/* 3. Bande des 4 piliers épurés en bas */}
+                <Row className="g-3 g-md-4 af-about-pillars">
+                    {PILLARS.map((pillar) => (
+                        <Col key={pillar.num} xs={6} lg={3}>
+                            <div className="af-about-pillar-item">
+                                <div className="af-about-pillar-item__num">{pillar.num}</div>
+                                <h4 className="af-about-pillar-item__title">{pillar.title}</h4>
+                                <p className="af-about-pillar-item__desc mb-0">{pillar.desc}</p>
+                            </div>
+                        </Col>
+                    ))}
                 </Row>
             </Container>
         </section>
