@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>AgriFlow — Test responsive Hero</title>
+    <style>
+      body { margin: 0; padding: 16px; background: #e5e7eb; font-family: system-ui, sans-serif; }
+      h1 { font-size: 15px; color: #15372f; margin: 0 0 12px; }
+      .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+      .device { background: #fff; padding: 8px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+      .label { font-size: 13px; font-weight: 700; margin: 0 0 6px; color: #15372f; }
+      iframe { display: block; border: 1px solid #ccc; background: #fff; }
+    </style>
+  </head>
+  <body>
+    <h1>Hero AgriFlow — vérification responsive (?set=mobile|tablet|desktop)</h1>
+    <div class="row" id="row"></div>
+    <script>
+      const devices = [
+        { w: 360, h: 640 }, { w: 375, h: 667 }, { w: 390, h: 844 }, { w: 430, h: 932 },
+        { w: 768, h: 1024 }, { w: 820, h: 1180 },
+        { w: 1280, h: 800 }, { w: 1440, h: 900 },
+      ];
+      const sets = { mobile: [0, 1, 2, 3], tablet: [4, 5], desktop: [6, 7] };
+      const q = new URLSearchParams(location.search).get("set") || "mobile";
+      const idx = q.split(",").flatMap((s) => sets[s] || []);
+      document.getElementById("row").innerHTML = idx
+        .map((i) => {
+          const d = devices[i];
+          return (
+            '<div class="device"><p class="label">' + d.w + " × " + d.h +
+            '</p><iframe src="/" width="' + d.w + '" height="' + d.h + '"></iframe></div>'
+          );
+        })
+        .join("");
+    </script>
+  </body>
+</html>
