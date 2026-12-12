@@ -2,332 +2,152 @@ import { Link } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
 import { useTranslation } from "../../i18n/I18nContext";
 import logoImg from "../../assets/logo.png";
+import "./HomeBrandIdentity.css";
 
 /**
- * HomeBrandIdentity — Section 2 de la page d'accueil (Lot 13 / Refonte)
- * Design créatif, sobre et épuré : fond clair (#FFFFFF), aucune icône/emoji kitsch,
- * typographie éditoriale haut de gamme, deux cartes asymétriques Producteurs / Acheteurs.
+ * HomeBrandIdentity — Section 2 : Circuit Direct Visuel (Producteur -> AgriFlow -> Client Pro)
  */
 export default function HomeBrandIdentity() {
     const { t } = useTranslation();
+
     return (
-        <section
-            id="brand-identity"
-            style={{
-                backgroundColor: "#FFFFFF",
-                padding: "88px 0 96px",
-                borderBottom: "1px solid var(--af-border, #E2E9E3)",
-                position: "relative",
-            }}
-        >
+        <section id="brand-identity" className="af-bi">
             <Container>
                 {/* ── 1. En-tête éditorial ──────────────────────────────────── */}
-                <Row className="justify-content-center mb-5">
-                    <Col lg={9} className="text-center">
-                        <div
-                            className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
-                            style={{
-                                backgroundColor: "var(--af-canvas, #F6F8F5)",
-                                border: "1px solid var(--af-border, #E2E9E3)",
-                                color: "var(--af-green-900, #194638)",
-                                fontSize: "0.75rem",
-                                fontWeight: 700,
-                                letterSpacing: "0.08em",
-                                textTransform: "uppercase",
-                            }}
-                        >
-                            {t("home.brandEyebrow")}
+                <div className="af-bi-header">
+                    <span className="af-bi-eyebrow">{t("home.brandEyebrow")}</span>
+                    <h2 className="af-bi-title">{t("home.brandTitle")}</h2>
+                    <p className="af-bi-subtitle mb-0">{t("home.brandSubtitle")}</p>
+                </div>
+
+                {/* ── 2. Circuit Graphique : Agriculteur -> AgriFlow -> Client ── */}
+                <div className="af-bi-circuit" aria-label="Circuit direct AgriFlow">
+                    {/* Nœud 1 : Agriculteur */}
+                    <div className="af-bi-node af-bi-node--farmer">
+                        <div className="af-bi-node__icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                            </svg>
                         </div>
-
-                        <h2
-                            className="fw-bold mb-3"
-                            style={{
-                                color: "var(--af-green-950, #15372F)",
-                                fontSize: "clamp(2rem, 3.6vw, 2.85rem)",
-                                lineHeight: 1.15,
-                                letterSpacing: "-0.03em",
-                            }}
-                        >
-                            {t("home.brandTitle")}
-                        </h2>
-
-                        <p
-                            style={{
-                                color: "var(--af-ink-600, #68756E)",
-                                fontSize: "1.08rem",
-                                lineHeight: 1.7,
-                                maxWidth: "660px",
-                                margin: "0 auto",
-                            }}
-                        >
-                            {t("home.brandSubtitle")}
+                        <div className="af-bi-node__step">01 · Terroir</div>
+                        <h3 className="af-bi-node__title">Agriculteur &amp; Coopérative</h3>
+                        <p className="af-bi-node__desc mb-0">
+                            Récolte fraîche, prix fixé librement par le producteur.
                         </p>
-                    </Col>
-                </Row>
+                    </div>
 
-                {/* ── 2. Deux cartes d'orientation asymétriques ─────────────── */}
-                <Row className="g-4 mb-5 align-items-stretch">
-                    {/* Carte 01 : Pour les Exploitants & Coopératives */}
+                    {/* Connecteur 1 */}
+                    <div className="af-bi-connector" aria-hidden="true">
+                        <div className="af-bi-connector__line" />
+                        <span className="af-bi-connector__pill">0% intermédiaire</span>
+                        <svg className="af-bi-connector__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </div>
+
+                    {/* Nœud 2 : AgriFlow Hub */}
+                    <div className="af-bi-node af-bi-node--hub">
+                        <div className="af-bi-hub-ring">
+                            <img src={logoImg} alt="AgriFlow" className="af-bi-hub-logo" />
+                        </div>
+                        <div className="af-bi-node__step af-bi-node__step--light">Plateforme B2B</div>
+                        <h3 className="af-bi-node__title af-bi-node__title--light">
+                            Agri<span>Flow</span> Direct
+                        </h3>
+                        <p className="af-bi-node__desc af-bi-node__desc--light mb-0">
+                            Mise en relation vérifiée, commandes &amp; groupage par zone.
+                        </p>
+                    </div>
+
+                    {/* Connecteur 2 */}
+                    <div className="af-bi-connector" aria-hidden="true">
+                        <div className="af-bi-connector__line" />
+                        <span className="af-bi-connector__pill">Circuit court</span>
+                        <svg className="af-bi-connector__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </div>
+
+                    {/* Nœud 3 : Client Pro */}
+                    <div className="af-bi-node af-bi-node--client">
+                        <div className="af-bi-node__icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+                                <path d="M2 7h20" />
+                                <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />
+                            </svg>
+                        </div>
+                        <div className="af-bi-node__step">02 · Réception</div>
+                        <h3 className="af-bi-node__title">Client Professionnel</h3>
+                        <p className="af-bi-node__desc mb-0">
+                            Restaurants, hôtels &amp; grossistes livrés à maturité optimale.
+                        </p>
+                    </div>
+                </div>
+
+                {/* ── 3. Deux cartes d'action Producteur / Acheteur ─────────── */}
+                <Row className="g-4 align-items-stretch">
                     <Col lg={6}>
-                        <div
-                            className="p-4 p-md-5 rounded-4 h-100 d-flex flex-column justify-content-between transition-all"
-                            style={{
-                                backgroundColor: "var(--af-canvas, #F6F8F5)",
-                                border: "1px solid var(--af-border, #E2E9E3)",
-                                position: "relative",
-                            }}
-                        >
+                        <div className="af-bi-card af-bi-card--light">
                             <div>
-                                <div className="d-flex justify-content-between align-items-center mb-4">
-                                    <span
-                                        className="fw-bold"
-                                        style={{
-                                            fontSize: "0.78rem",
-                                            letterSpacing: "0.1em",
-                                            textTransform: "uppercase",
-                                            color: "var(--af-green-700, #398565)",
-                                        }}
-                                    >
-                                        01 · Production Directe
-                                    </span>
-                                    <span
-                                        className="px-2 py-0.5 rounded-pill small fw-semibold"
-                                        style={{
-                                            backgroundColor: "#FFFFFF",
-                                            border: "1px solid var(--af-border, #E2E9E3)",
-                                            color: "var(--af-green-950, #15372F)",
-                                            fontSize: "0.72rem",
-                                        }}
-                                    >
-                                        Exploitants &amp; Coopératives
-                                    </span>
+                                <div className="af-bi-card__top">
+                                    <span className="af-bi-card__kicker">Pour les Producteurs</span>
+                                    <span className="af-bi-card__badge">Exploitants &amp; Coopératives</span>
                                 </div>
-
-                                <h3
-                                    className="fw-bold mb-3"
-                                    style={{
-                                        color: "var(--af-green-950, #15372F)",
-                                        fontSize: "1.55rem",
-                                        lineHeight: 1.25,
-                                        letterSpacing: "-0.02em",
-                                    }}
-                                >
+                                <h3 className="af-bi-card__title">
                                     Vendez vos récoltes au juste prix, sans intermédiaire.
                                 </h3>
-
-                                <p
-                                    className="mb-4"
-                                    style={{
-                                        color: "var(--af-ink-600, #68756E)",
-                                        fontSize: "0.95rem",
-                                        lineHeight: 1.65,
-                                    }}
-                                >
-                                    Publiez vos volumes disponibles, définissez librement vos tarifs au kilo ou au lot,
-                                    et recevez directement les demandes des professionnels sans commission cachée.
+                                <p className="af-bi-card__desc">
+                                    Publiez vos volumes disponibles, fixez librement vos tarifs au kilo ou au lot, et recevez directement les commandes des professionnels.
                                 </p>
-
-                                {/* Points clés sous forme de tags épurés (sans icônes) */}
-                                <div className="d-flex flex-wrap gap-2 mb-4">
-                                    {[
-                                        "Fixation libre des prix",
-                                        "Zéro commission cachée",
-                                        "Accès direct restaurants & grossistes",
-                                        "Règlement direct convenu",
-                                    ].map((tag) => (
-                                        <span
-                                            key={tag}
-                                            style={{
-                                                fontSize: "0.78rem",
-                                                fontWeight: 600,
-                                                color: "var(--af-green-900, #194638)",
-                                                backgroundColor: "#FFFFFF",
-                                                padding: "6px 12px",
-                                                borderRadius: "999px",
-                                                border: "1px solid var(--af-border, #E2E9E3)",
-                                            }}
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
+                                <div className="af-bi-tags">
+                                    <span>Fixation libre des prix</span>
+                                    <span>Zéro commission cachée</span>
+                                    <span>Accès direct B2B</span>
                                 </div>
                             </div>
-
-                            <div className="pt-3 border-top" style={{ borderColor: "var(--af-border, #E2E9E3)" }}>
-                                <Link
-                                    to="/register/farmer"
-                                    className="btn rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2"
-                                    style={{
-                                        backgroundColor: "var(--af-green-950, #15372F)",
-                                        color: "#FFFFFF",
-                                        fontSize: "0.92rem",
-                                        border: "none",
-                                    }}
-                                >
-                                    <span>Rejoindre le réseau producteurs</span>
-                                    <span>→</span>
+                            <div className="af-bi-card__footer">
+                                <Link to="/register/farmer" className="af-bi-cta af-bi-cta--dark">
+                                    <span>Devenir producteur partenaire</span>
+                                    <span aria-hidden="true">→</span>
                                 </Link>
                             </div>
                         </div>
                     </Col>
 
-                    {/* Carte 02 : Pour les Acheteurs Professionnels */}
                     <Col lg={6}>
-                        <div
-                            className="p-4 p-md-5 rounded-4 h-100 d-flex flex-column justify-content-between transition-all"
-                            style={{
-                                backgroundColor: "var(--af-canvas, #F6F8F5)",
-                                border: "1px solid var(--af-border, #E2E9E3)",
-                                position: "relative",
-                            }}
-                        >
+                        <div className="af-bi-card af-bi-card--dark">
                             <div>
-                                <div className="d-flex justify-content-between align-items-center mb-4">
-                                    <span
-                                        className="fw-bold"
-                                        style={{
-                                            fontSize: "0.78rem",
-                                            letterSpacing: "0.1em",
-                                            textTransform: "uppercase",
-                                            color: "var(--af-green-700, #398565)",
-                                        }}
-                                    >
-                                        02 · Sourcing B2B
-                                    </span>
-                                    <span
-                                        className="px-2 py-0.5 rounded-pill small fw-semibold"
-                                        style={{
-                                            backgroundColor: "#FFFFFF",
-                                            border: "1px solid var(--af-border, #E2E9E3)",
-                                            color: "var(--af-green-950, #15372F)",
-                                            fontSize: "0.72rem",
-                                        }}
-                                    >
-                                        Commerces &amp; Restauration
-                                    </span>
+                                <div className="af-bi-card__top">
+                                    <span className="af-bi-card__kicker af-bi-card__kicker--light">Pour les Acheteurs Pro</span>
+                                    <span className="af-bi-card__badge af-bi-card__badge--light">Hôtels · Restaurants · Grossistes</span>
                                 </div>
-
-                                <h3
-                                    className="fw-bold mb-3"
-                                    style={{
-                                        color: "var(--af-green-950, #15372F)",
-                                        fontSize: "1.55rem",
-                                        lineHeight: 1.25,
-                                        letterSpacing: "-0.02em",
-                                    }}
-                                >
-                                    Approvisionnez votre établissement directement à la source.
+                                <h3 className="af-bi-card__title af-bi-card__title--light">
+                                    Approvisionnez-vous à la source en toute transparence.
                                 </h3>
-
-                                <p
-                                    className="mb-4"
-                                    style={{
-                                        color: "var(--af-ink-600, #68756E)",
-                                        fontSize: "0.95rem",
-                                        lineHeight: 1.65,
-                                    }}
-                                >
-                                    Restaurants, épiceries fines, grandes surfaces et demi-grossistes : commandez
-                                    des lots calibrés en provenance directe des exploitations du Souss, Saïss, Gharb et Haouz.
+                                <p className="af-bi-card__desc af-bi-card__desc--light">
+                                    Consultez les disponibilités réelles par région, comparez les lots vérifiés et suivez vos livraisons en temps réel.
                                 </p>
-
-                                {/* Points clés sous forme de tags épurés (sans icônes) */}
-                                <div className="d-flex flex-wrap gap-2 mb-4">
-                                    {[
-                                        "Traçabilité par exploitation",
-                                        "Conditionnements par caisses & palettes",
-                                        "Demandes de cotation directes",
-                                        "Frais de transport optimisés",
-                                    ].map((tag) => (
-                                        <span
-                                            key={tag}
-                                            style={{
-                                                fontSize: "0.78rem",
-                                                fontWeight: 600,
-                                                color: "var(--af-green-900, #194638)",
-                                                backgroundColor: "#FFFFFF",
-                                                padding: "6px 12px",
-                                                borderRadius: "999px",
-                                                border: "1px solid var(--af-border, #E2E9E3)",
-                                            }}
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
+                                <div className="af-bi-tags af-bi-tags--dark">
+                                    <span>Producteurs vérifiés</span>
+                                    <span>Traçabilité par lot</span>
+                                    <span>Livraison groupée</span>
                                 </div>
                             </div>
-
-                            <div className="pt-3 border-top" style={{ borderColor: "var(--af-border, #E2E9E3)" }}>
-                                <Link
-                                    to="/products"
-                                    className="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2"
-                                    style={{
-                                        borderColor: "var(--af-border, #CBD7CE)",
-                                        color: "var(--af-green-950, #15372F)",
-                                        fontSize: "0.92rem",
-                                        backgroundColor: "#FFFFFF",
-                                    }}
-                                >
-                                    <span>Explorer le catalogue des récoltes</span>
-                                    <span>→</span>
+                            <div className="af-bi-card__footer af-bi-card__footer--dark">
+                                <Link to="/register/client" className="af-bi-cta af-bi-cta--light">
+                                    <span>Ouvrir un compte acheteur</span>
+                                    <span aria-hidden="true">→</span>
                                 </Link>
                             </div>
                         </div>
                     </Col>
                 </Row>
-
-                {/* ── 3. Bandeau synthétique 3 piliers (sans icônes) ────────── */}
-                <div
-                    className="p-4 rounded-4"
-                    style={{
-                        backgroundColor: "#FFFFFF",
-                        border: "1px solid var(--af-border, #E2E9E3)",
-                    }}
-                >
-                    <Row className="g-4 text-center text-md-start align-items-center">
-                        <Col md={4} className="border-end-md">
-                            <div className="pe-md-3">
-                                <div
-                                    className="fw-bold mb-1"
-                                    style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.05rem" }}
-                                >
-                                    Circuit Court Intégral
-                                </div>
-                                <p className="mb-0 small text-muted" style={{ lineHeight: 1.55 }}>
-                                    Relation contractuelle et commerciale directe entre producteurs et acheteurs professionnels.
-                                </p>
-                            </div>
-                        </Col>
-
-                        <Col md={4} className="border-end-md">
-                            <div className="px-md-3">
-                                <div
-                                    className="fw-bold mb-1"
-                                    style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.05rem" }}
-                                >
-                                    Exploitants Vérifiés
-                                </div>
-                                <p className="mb-0 small text-muted" style={{ lineHeight: 1.55 }}>
-                                    Chaque exploitation et lot répertorié fait l'objet d'un contrôle rigoureux de notre équipe.
-                                </p>
-                            </div>
-                        </Col>
-
-                        <Col md={4}>
-                            <div className="ps-md-3">
-                                <div
-                                    className="fw-bold mb-1"
-                                    style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.05rem" }}
-                                >
-                                    Tarifs Fixés à la Source
-                                </div>
-                                <p className="mb-0 small text-muted" style={{ lineHeight: 1.55 }}>
-                                    Des prix nets en MAD établis directement par les exploitants selon la réalité des récoltes.
-                                </p>
-                            </div>
-                        </Col>
-                    </Row>
-                </div>
             </Container>
         </section>
     );

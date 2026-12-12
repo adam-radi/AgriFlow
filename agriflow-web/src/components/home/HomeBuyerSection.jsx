@@ -84,8 +84,12 @@ export default function HomeBuyerSection() {
                             </div>
 
                             <div className="d-flex align-items-center gap-2 pt-2 border-top" style={{ borderColor: "var(--af-border, #E2E9E3)" }}>
-                                <span className="small text-muted">
-                                    🔒 Profils vérifiés · Facturation &amp; bons de livraison conformes.
+                                <span className="small text-muted d-inline-flex align-items-center gap-2">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#398565" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <span>Profils vérifiés · Facturation &amp; bons de livraison conformes.</span>
                                 </span>
                             </div>
                         </Card>

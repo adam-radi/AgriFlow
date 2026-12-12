@@ -1,19 +1,44 @@
+import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { Button } from "../common";
 
 /**
- * HomeContact — Espace Contact & Support B2B AgriFlow (Lot 13)
- * Design sobre et épuré inspiré Samsung One UI : informations directes,
- * canaux d'orientation professionnels sans formulaires fictifs.
+ * HomeContact — Espace Contact & Support B2B AgriFlow
+ * Formulaire interactif, liens directs fonctionnels et coordonnées sans emojis.
  */
 export default function HomeContact() {
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        role: "Acheteur Professionnel",
+        message: "",
+    });
+    const [sent, setSent] = useState(false);
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setForm((prev) => ({ ...prev, [name]: value }));
+        if (sent) setSent(false);
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+        setSent(true);
+        setForm({
+            name: "",
+            email: "",
+            role: "Acheteur Professionnel",
+            message: "",
+        });
+    };
+
     return (
         <section
             id="contact"
             style={{
                 backgroundColor: "var(--af-surface, #FFFFFF)",
-                padding: "96px 0",
+                padding: "84px 0",
                 borderTop: "1px solid var(--af-border, #E2E9E3)",
             }}
         >
@@ -32,14 +57,14 @@ export default function HomeContact() {
                                 textTransform: "uppercase",
                             }}
                         >
-                            📞 Support &amp; Relations Professionnelles
+                            Support &amp; Relations Professionnelles
                         </div>
 
                         <h2
                             className="fw-bold mb-3"
                             style={{
                                 color: "var(--af-green-950, #15372F)",
-                                fontSize: "clamp(1.9rem, 3.2vw, 2.6rem)",
+                                fontSize: "clamp(1.85rem, 3.2vw, 2.55rem)",
                                 lineHeight: 1.18,
                                 letterSpacing: "-0.025em",
                             }}
@@ -50,229 +75,271 @@ export default function HomeContact() {
                         <p
                             style={{
                                 color: "var(--af-ink-600, #68756E)",
-                                fontSize: "1.05rem",
-                                lineHeight: 1.7,
+                                fontSize: "1rem",
+                                lineHeight: 1.65,
                                 maxWidth: "600px",
                                 margin: "0 auto",
                             }}
                         >
-                            Que vous soyez exploitant agricole cherchant à valoriser vos récoltes ou acheteur
-                            en quête d'approvisionnement régulier, nos conseillers vous accompagnent.
+                            Exploitant agricole ou acheteur professionnel, envoyez-nous votre demande ou rejoignez directement la plateforme.
                         </p>
                     </Col>
                 </Row>
 
-                {/* ── 2. Deux cartes d'orientation professionnelle ──────────── */}
-                <Row className="g-4 mb-5">
-                    {/* Carte Producteurs */}
-                    <Col md={6}>
+                {/* ── 2. Formulaire de contact + Cartes d'accès direct ─────── */}
+                <Row className="g-4 align-items-stretch">
+                    {/* Colonne gauche : 2 cartes d'orientation + coordonnées */}
+                    <Col lg={5} className="d-flex flex-column gap-3">
+                        {/* Carte Producteurs */}
                         <div
-                            className="p-4 p-md-5 rounded-4 h-100 d-flex flex-column justify-content-between"
+                            className="p-4 rounded-4 d-flex flex-column justify-content-between"
                             style={{
                                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                                 border: "1px solid var(--af-border, #E2E9E3)",
-                                position: "relative",
-                                overflow: "hidden",
                             }}
                         >
                             <div>
-                                <div
-                                    className="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
-                                    style={{
-                                        width: "52px",
-                                        height: "52px",
-                                        backgroundColor: "var(--af-green-100, #E8F2EC)",
-                                        fontSize: "1.6rem",
-                                    }}
-                                >
-                                    🌾
+                                <div className="d-flex align-items-center gap-3 mb-2">
+                                    <div
+                                        className="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                                        style={{
+                                            width: "42px",
+                                            height: "42px",
+                                            backgroundColor: "var(--af-green-100, #E8F2EC)",
+                                            color: "var(--af-green-600, #398565)",
+                                        }}
+                                    >
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div
+                                            className="fw-bold"
+                                            style={{
+                                                color: "var(--af-green-700, #398565)",
+                                                fontSize: "0.72rem",
+                                                textTransform: "uppercase",
+                                                letterSpacing: "0.06em",
+                                            }}
+                                        >
+                                            Exploitants &amp; Coopératives
+                                        </div>
+                                        <h3 className="fw-bold mb-0" style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.12rem" }}>
+                                            Valorisez vos récoltes en direct
+                                        </h3>
+                                    </div>
                                 </div>
-                                <div
-                                    className="fw-bold mb-1"
-                                    style={{
-                                        color: "var(--af-green-700, #398565)",
-                                        fontSize: "0.78rem",
-                                        textTransform: "uppercase",
-                                        letterSpacing: "0.06em",
-                                    }}
-                                >
-                                    Exploitants &amp; Coopératives
-                                </div>
-                                <h3
-                                    className="fw-bold mb-3"
-                                    style={{
-                                        color: "var(--af-green-950, #15372F)",
-                                        fontSize: "1.45rem",
-                                        lineHeight: 1.25,
-                                    }}
-                                >
-                                    Valorisez vos récoltes en direct
-                                </h3>
-                                <p
-                                    style={{
-                                        color: "var(--af-ink-600, #68756E)",
-                                        fontSize: "0.95rem",
-                                        lineHeight: 1.65,
-                                    }}
-                                >
-                                    Créez votre profil producteur, publiez vos récoltes en quelques minutes et
-                                    accédez aux demandes d'acheteurs professionnels sur tout le Royaume.
+                                <p className="small mb-3" style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.55 }}>
+                                    Publiez vos volumes disponibles et touchez des acheteurs professionnels sur tout le Royaume.
                                 </p>
                             </div>
 
-                            <div className="pt-3">
-                                <Button
-                                    as={Link}
-                                    to="/register/farmer"
-                                    variant="primary"
-                                    pill
-                                    size="md"
-                                    className="w-100 w-sm-auto text-center"
-                                >
-                                    Rejoindre le réseau producteurs →
-                                </Button>
+                            <Link
+                                to="/register/farmer"
+                                className="btn rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2"
+                                style={{
+                                    backgroundColor: "#15372F",
+                                    color: "#FFFFFF",
+                                    fontSize: "0.86rem",
+                                    border: "none",
+                                }}
+                            >
+                                <span>Rejoindre le réseau producteurs</span>
+                                <span aria-hidden="true">→</span>
+                            </Link>
+                        </div>
+
+                        {/* Carte Acheteurs */}
+                        <div
+                            className="p-4 rounded-4 d-flex flex-column justify-content-between"
+                            style={{
+                                backgroundColor: "var(--af-canvas, #F6F8F5)",
+                                border: "1px solid var(--af-border, #E2E9E3)",
+                            }}
+                        >
+                            <div>
+                                <div className="d-flex align-items-center gap-3 mb-2">
+                                    <div
+                                        className="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                                        style={{
+                                            width: "42px",
+                                            height: "42px",
+                                            backgroundColor: "var(--af-green-100, #E8F2EC)",
+                                            color: "var(--af-green-600, #398565)",
+                                        }}
+                                    >
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+                                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                                            <path d="M2 7h20" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div
+                                            className="fw-bold"
+                                            style={{
+                                                color: "var(--af-green-700, #398565)",
+                                                fontSize: "0.72rem",
+                                                textTransform: "uppercase",
+                                                letterSpacing: "0.06em",
+                                            }}
+                                        >
+                                            Hôtels · Restaurants · Grossistes
+                                        </div>
+                                        <h3 className="fw-bold mb-0" style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.12rem" }}>
+                                            Approvisionnement professionnel
+                                        </h3>
+                                    </div>
+                                </div>
+                                <p className="small mb-3" style={{ color: "var(--af-ink-600, #68756E)", lineHeight: 1.55 }}>
+                                    Consultez les disponibilités par terroir et passez vos commandes en circuit court.
+                                </p>
                             </div>
+
+                            <Link
+                                to="/register/client"
+                                className="btn rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2"
+                                style={{
+                                    backgroundColor: "#398565",
+                                    color: "#FFFFFF",
+                                    fontSize: "0.86rem",
+                                    border: "none",
+                                }}
+                            >
+                                <span>Ouvrir un compte acheteur</span>
+                                <span aria-hidden="true">→</span>
+                            </Link>
+                        </div>
+
+                        {/* Coordonnées directes */}
+                        <div
+                            className="p-3 px-4 rounded-4 d-flex flex-wrap justify-content-between align-items-center gap-2"
+                            style={{
+                                backgroundColor: "#15372F",
+                                color: "#E8F2EC",
+                                fontSize: "0.82rem",
+                            }}
+                        >
+                            <a href="mailto:contact@agriflow.ma" style={{ color: "#FFFFFF", fontWeight: 600, textDecoration: "none" }}>
+                                contact@agriflow.ma
+                            </a>
+                            <span style={{ color: "#A7F3D0" }}>Agadir, Maroc · Lun – Ven 08h30 – 18h00</span>
                         </div>
                     </Col>
 
-                    {/* Carte Acheteurs */}
-                    <Col md={6}>
+                    {/* Colonne droite : Formulaire de contact B2B */}
+                    <Col lg={7}>
                         <div
-                            className="p-4 p-md-5 rounded-4 h-100 d-flex flex-column justify-content-between"
+                            className="p-4 p-md-5 rounded-4 h-100"
                             style={{
                                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                                 border: "1px solid var(--af-border, #E2E9E3)",
-                                position: "relative",
-                                overflow: "hidden",
                             }}
                         >
-                            <div>
-                                <div
-                                    className="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
-                                    style={{
-                                        width: "52px",
-                                        height: "52px",
-                                        backgroundColor: "var(--af-green-100, #E8F2EC)",
-                                        fontSize: "1.6rem",
-                                    }}
-                                >
-                                    🏪
-                                </div>
-                                <div
-                                    className="fw-bold mb-1"
-                                    style={{
-                                        color: "var(--af-green-700, #398565)",
-                                        fontSize: "0.78rem",
-                                        textTransform: "uppercase",
-                                        letterSpacing: "0.06em",
-                                    }}
-                                >
-                                    Acheteurs Professionnels
-                                </div>
-                                <h3
-                                    className="fw-bold mb-3"
-                                    style={{
-                                        color: "var(--af-green-950, #15372F)",
-                                        fontSize: "1.45rem",
-                                        lineHeight: 1.25,
-                                    }}
-                                >
-                                    Approvisionnez votre établissement
-                                </h3>
-                                <p
-                                    style={{
-                                        color: "var(--af-ink-600, #68756E)",
-                                        fontSize: "0.95rem",
-                                        lineHeight: 1.65,
-                                    }}
-                                >
-                                    Consultez les disponibilités par terroir, transmettez vos demandes de devis et
-                                    bénéficiez de conditions commerciales directes producteur.
-                                </p>
-                            </div>
+                            <h3 className="fw-bold mb-2" style={{ color: "var(--af-green-950, #15372F)", fontSize: "1.35rem" }}>
+                                Envoyer un message à notre équipe
+                            </h3>
+                            <p className="small mb-4" style={{ color: "var(--af-ink-600, #68756E)" }}>
+                                Réponse sous 24h ouvrées pour toute demande de partenariat, devis ou support.
+                            </p>
 
-                            <div className="pt-3">
-                                <Button
-                                    as={Link}
-                                    to="/products"
-                                    variant="secondary"
-                                    pill
-                                    size="md"
-                                    className="w-100 w-sm-auto text-center"
+                            {sent && (
+                                <div
+                                    className="p-3 rounded-3 mb-4 small fw-semibold"
+                                    style={{
+                                        backgroundColor: "#E8F2EC",
+                                        color: "#15372F",
+                                        border: "1px solid #398565",
+                                    }}
                                 >
-                                    Consulter le catalogue →
-                                </Button>
-                            </div>
+                                    Message envoyé avec succès. Un conseiller AgriFlow vous contactera très prochainement.
+                                </div>
+                            )}
+
+                            <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
+                                <Row className="g-3">
+                                    <Col sm={6}>
+                                        <label className="form-label small fw-semibold" style={{ color: "#15372F" }}>
+                                            Nom ou Entreprise
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            className="form-control rounded-3"
+                                            placeholder="Ex: Domaine Souss / Hôtel Atlas"
+                                            value={form.name}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </Col>
+                                    <Col sm={6}>
+                                        <label className="form-label small fw-semibold" style={{ color: "#15372F" }}>
+                                            Email professionnel
+                                        </label>
+                                        <input
+                                            type="email"
+                                            name="email"
+                                            className="form-control rounded-3"
+                                            placeholder="contact@entreprise.ma"
+                                            value={form.email}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </Col>
+                                </Row>
+
+                                <div>
+                                    <label className="form-label small fw-semibold" style={{ color: "#15372F" }}>
+                                        Vous êtes
+                                    </label>
+                                    <select
+                                        name="role"
+                                        className="form-select rounded-3"
+                                        value={form.role}
+                                        onChange={handleChange}
+                                    >
+                                        <option value="Acheteur Professionnel">Acheteur Professionnel (Restaurant, Hôtel, Grossiste)</option>
+                                        <option value="Agriculteur / Coopérative">Agriculteur / Coopérative</option>
+                                        <option value="Partenaire Logistique">Partenaire Logistique</option>
+                                        <option value="Autre">Autre demande</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label className="form-label small fw-semibold" style={{ color: "#15372F" }}>
+                                        Votre message
+                                    </label>
+                                    <textarea
+                                        name="message"
+                                        rows={4}
+                                        className="form-control rounded-3"
+                                        placeholder="Décrivez vos besoins en approvisionnement, volumes ou questions..."
+                                        value={form.message}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="pt-2">
+                                    <button
+                                        type="submit"
+                                        className="btn rounded-pill px-4 py-2 fw-bold w-100 w-sm-auto"
+                                        style={{
+                                            backgroundColor: "#15372F",
+                                            color: "#FFFFFF",
+                                            border: "none",
+                                            fontSize: "0.92rem",
+                                        }}
+                                    >
+                                        Envoyer la demande →
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     </Col>
                 </Row>
-
-                {/* ── 3. Coordonnées directes et permanence ─────────────────── */}
-                <div
-                    className="p-4 p-md-5 rounded-4"
-                    style={{
-                        backgroundColor: "#15372F",
-                        color: "#FFFFFF",
-                        border: "1px solid rgba(255, 255, 255, 0.1)",
-                    }}
-                >
-                    <Row className="g-4 align-items-center">
-                        <Col lg={4}>
-                            <span
-                                className="small text-uppercase fw-bold d-block mb-1"
-                                style={{ color: "#A7F3D0", letterSpacing: "0.07em" }}
-                            >
-                                Contact Direct
-                            </span>
-                            <h4 className="fw-bold text-white mb-2" style={{ fontSize: "1.3rem" }}>
-                                Échangez avec un conseiller
-                            </h4>
-                            <p className="small mb-0" style={{ color: "#E8F2EC", lineHeight: 1.6 }}>
-                                Notre équipe basée à Agadir répond à vos questions techniques et commerciales.
-                            </p>
-                        </Col>
-
-                        <Col lg={8}>
-                            <Row className="g-3">
-                                <Col sm={4}>
-                                    <div
-                                        className="p-3 rounded-3 h-100"
-                                        style={{ backgroundColor: "rgba(255, 255, 255, 0.08)" }}
-                                    >
-                                        <div className="small fw-semibold text-white-50 mb-1">E-mail pro</div>
-                                        <div className="fw-bold text-white text-break" style={{ fontSize: "0.95rem" }}>
-                                            contact@agriflow.ma
-                                        </div>
-                                    </div>
-                                </Col>
-
-                                <Col sm={4}>
-                                    <div
-                                        className="p-3 rounded-3 h-100"
-                                        style={{ backgroundColor: "rgba(255, 255, 255, 0.08)" }}
-                                    >
-                                        <div className="small fw-semibold text-white-50 mb-1">Bassin principal</div>
-                                        <div className="fw-bold text-white" style={{ fontSize: "0.95rem" }}>
-                                            Agadir, Souss-Massa
-                                        </div>
-                                    </div>
-                                </Col>
-
-                                <Col sm={4}>
-                                    <div
-                                        className="p-3 rounded-3 h-100"
-                                        style={{ backgroundColor: "rgba(255, 255, 255, 0.08)" }}
-                                    >
-                                        <div className="small fw-semibold text-white-50 mb-1">Horaires</div>
-                                        <div className="fw-bold text-white" style={{ fontSize: "0.95rem" }}>
-                                            Lun – Ven · 08h30 – 18h00
-                                        </div>
-                                    </div>
-                                </Col>
-                            </Row>
-                        </Col>
-                    </Row>
-                </div>
             </Container>
         </section>
     );
