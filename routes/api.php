@@ -5,7 +5,7 @@ use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\PublicController;
-use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\Api\HarvestController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\CartController;
