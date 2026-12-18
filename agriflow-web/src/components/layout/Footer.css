@@ -58,7 +58,7 @@
 }
 
 .af-footer__nl-form:focus-within {
-  border-color: #398565;
+  border-color: var(--af-accent-light, #f2b84b);
   background-color: rgba(255, 255, 255, 0.07);
 }
 

@@ -200,7 +200,7 @@ export default function HomeFarmerSection() {
                                     backgroundColor: "var(--af-green-600, #398565)",
                                     color: "#FFFFFF",
                                     fontSize: "0.97rem",
-                                    whiteSpace: "nowrap",
+                                    maxWidth: "100%",
                                     border: "none",
                                     transition: "opacity 0.2s",
                                 }}

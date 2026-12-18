@@ -204,3 +204,48 @@
     font-size: 0.97rem !important;
   }
 }
+
+/* ============================================================================
+ * 3. LAPTOP COMPACT — 992px à 1199px (ex. 1000px, 1024px)
+ * ========================================================================== */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .af-nav-header {
+    padding: 14px 16px !important;
+  }
+
+  .af-nav-bar {
+    gap: 8px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .af-nav-brand {
+    padding: 6px 12px !important;
+  }
+
+  .af-nav-brand span {
+    display: none !important;
+  }
+
+  .af-nav-bar nav {
+    padding: 4px 6px !important;
+    gap: 1px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .af-nav-bar nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .af-nav-bar .nav-pill-link {
+    padding: 6px 9px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .af-nav-actions {
+    padding: 5px 8px !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+}

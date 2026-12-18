@@ -118,8 +118,8 @@
 
 .af-fp-card__unit {
   font-size: 0.75rem;
-  color: #a7f3d0;
-  font-weight: 500;
+  color: var(--af-accent-light, #f2b84b);
+  font-weight: 600;
 }
 
 /* 2 metadata pills */
@@ -175,19 +175,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 13px 28px;
   border-radius: 999px;
   background-color: #15372f;
+  border: 1px solid rgba(242, 184, 75, 0.35);
   color: #ffffff !important;
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 10px 24px rgba(21, 55, 47, 0.2);
-  transition: transform 180ms ease, background-color 180ms ease;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 .af-fp-all-btn:hover {
-  background-color: #398565;
+  background-color: #194638;
+  border-color: var(--af-accent-light, #f2b84b);
   transform: translateY(-2px);
 }
 

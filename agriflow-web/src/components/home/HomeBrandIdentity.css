@@ -59,6 +59,7 @@
 }
 
 .af-bi-node {
+  min-width: 0;
   background-color: #ffffff;
   border: 1px solid var(--af-border, #e2e9e3);
   border-radius: 20px;
@@ -120,7 +121,7 @@
 }
 
 .af-bi-node__step--light {
-  color: #a7f3d0;
+  color: var(--af-accent-light, #f2b84b);
 }
 
 .af-bi-node__title {
@@ -172,9 +173,9 @@
 .af-bi-connector__pill {
   position: relative;
   z-index: 1;
-  background-color: #ffffff;
-  border: 1px solid rgba(57, 133, 101, 0.3);
-  color: #15372f;
+  background-color: var(--af-accent-bg, #fdf6e7);
+  border: 1px solid var(--af-accent-border, #f3dfb1);
+  color: var(--af-accent-hover, #b87d14);
   font-size: 0.68rem;
   font-weight: 700;
   padding: 4px 10px;
@@ -329,6 +330,22 @@
 .af-bi-cta--light {
   background-color: #ffffff;
   color: #15372f !important;
+}
+
+/* ── LAPTOP COMPACT (992px – 1199px) ──────────────────────────────────────── */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .af-bi-circuit {
+    padding: 22px 16px;
+    gap: 8px;
+  }
+
+  .af-bi-node {
+    padding: 18px 12px;
+  }
+
+  .af-bi-connector {
+    min-width: 78px;
+  }
 }
 
 /* ── TABLETTE & MOBILE (<= 991.98px) ──────────────────────────────────────── */

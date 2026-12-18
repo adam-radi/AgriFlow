@@ -12,8 +12,6 @@
 
 @media (min-width: 992px) {
   #about.af-about {
-    max-height: 100vh;
-    max-height: 100dvh;
     display: flex;
     align-items: center;
   }
@@ -227,7 +225,7 @@
 }
 
 .af-about-pillar-item__num {
-  color: var(--af-green-600, #398565);
+  color: var(--af-accent-hover, #b87d14);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -320,6 +318,8 @@
 
   .af-about-stat-item__lbl {
     font-size: 0.7rem;
+    white-space: normal;
+    text-align: center;
   }
 
   .af-about-pillars {

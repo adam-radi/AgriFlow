@@ -55,7 +55,7 @@ export default function HomeAbout() {
                     <div className="af-about-header__cta">
                         <Link to="/products" className="af-about-btn">
                             <span>Explorer le catalogue</span>
-                            <span aria-hidden="true">→</span>
+                            <span style={{ color: "var(--af-accent-light, #F2B84B)" }} aria-hidden="true">→</span>
                         </Link>
                     </div>
                 </div>

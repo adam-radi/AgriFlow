@@ -27,6 +27,13 @@
   --af-primary-soft: #eaf3ec;
   --af-primary-glow: rgba(21, 55, 47, 0.12);
 
+  /* 10% Accentuation : Ambre Doré / Safran Doux */
+  --af-accent: #d99b26;
+  --af-accent-hover: #b87d14;
+  --af-accent-light: #f2b84b;
+  --af-accent-bg: #fdf6e7;
+  --af-accent-border: #f3dfb1;
+
   /* Geometry & Shadows */
   --af-radius-app: 28px;
   --af-radius-card: 22px;

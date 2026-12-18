@@ -114,7 +114,7 @@ export default function HomeBrandIdentity() {
                             <div className="af-bi-card__footer">
                                 <Link to="/register/farmer" className="af-bi-cta af-bi-cta--dark">
                                     <span>Devenir producteur partenaire</span>
-                                    <span aria-hidden="true">→</span>
+                                    <span style={{ color: "var(--af-accent-light, #F2B84B)" }} aria-hidden="true">→</span>
                                 </Link>
                             </div>
                         </div>
@@ -142,7 +142,7 @@ export default function HomeBrandIdentity() {
                             <div className="af-bi-card__footer af-bi-card__footer--dark">
                                 <Link to="/register/client" className="af-bi-cta af-bi-cta--light">
                                     <span>Ouvrir un compte acheteur</span>
-                                    <span aria-hidden="true">→</span>
+                                    <span style={{ color: "var(--af-accent, #D99B26)" }} aria-hidden="true">→</span>
                                 </Link>
                             </div>
                         </div>

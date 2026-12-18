@@ -81,9 +81,10 @@ export default function HomeHero() {
                                     color: "#FFFFFF",
                                     fontSize: "0.78rem",
                                     letterSpacing: "0.08em",
-                                    border: "1px solid rgba(255, 255, 255, 0.25)",
+                                    border: "1px solid rgba(242, 184, 75, 0.35)",
                                 }}
                             >
+                                <span style={{ display: "inline-block", width: "7px", height: "7px", borderRadius: "50%", backgroundColor: "var(--af-accent-light, #F2B84B)", marginRight: "8px", verticalAlign: "middle" }} aria-hidden="true" />
                                 {t("home.heroBadge")}
                             </span>
 
@@ -103,8 +104,8 @@ export default function HomeHero() {
                         </div>
 
                         {/* Contenu inférieur : Titre, sous-titre, actions directes */}
-                        <Row className="align-items-end g-4 af-hero-row">
-                            <Col lg={8} xl={6} className="af-hero-copy">
+                        <Row className="align-items-end justify-content-between g-4 w-100 mx-0 af-hero-row">
+                            <Col lg={8} xl={7} className="px-0 af-hero-copy">
                                 <h1
                                     className="fw-bold text-white mb-3 af-hero-title"
                                     style={{
@@ -152,7 +153,7 @@ export default function HomeHero() {
                                         }}
                                     >
                                         <span>{t("home.heroExplore")}</span>
-                                        <span style={{ fontSize: "1.1rem" }}>→</span>
+                                        <span style={{ fontSize: "1.1rem", color: "var(--af-accent, #D99B26)" }}>→</span>
                                     </Link>
 
                                     <Link
@@ -169,8 +170,8 @@ export default function HomeHero() {
                                             transition: "all 180ms ease",
                                         }}
                                         onMouseEnter={(e) => {
-                                            e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.28)";
-                                            e.currentTarget.style.borderColor = "#FFFFFF";
+                                            e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.25)";
+                                            e.currentTarget.style.borderColor = "var(--af-accent-light, #F2B84B)";
                                         }}
                                         onMouseLeave={(e) => {
                                             e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.15)";
@@ -182,7 +183,7 @@ export default function HomeHero() {
                                 </div>
                             </Col>
 
-                            <Col lg={4} xl={5} className="d-none d-lg-flex justify-content-end af-hero-guarantee">
+                            <Col lg={4} xl={4} className="d-none d-lg-flex justify-content-end px-0 af-hero-guarantee">
                                 <div
                                     className="p-3 rounded-4 af-hero-guarantee-card"
                                     style={{
@@ -196,7 +197,7 @@ export default function HomeHero() {
                                 >
                                     <div
                                         className="fw-bold mb-1"
-                                        style={{ color: "#A7F3D0", fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.06em" }}
+                                        style={{ color: "var(--af-accent-light, #F2B84B)", fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.06em" }}
                                     >
                                         Garantie AgriFlow
                                     </div>

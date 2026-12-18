@@ -2,18 +2,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
 
 :root {
-  --agri-bg: #f5f8f6;
+  --agri-bg: #f6f8f5;
   --agri-white: #ffffff;
-  --agri-navy: #0f2942;
-  --agri-navy-hover: #0a1c2d;
-  --agri-green: #15803d;
-  --agri-green-light: #16a34a;
-  --agri-green-glow: rgba(22, 163, 74, 0.15);
-  --border-light: #e2ede6;
-  --text-main: #334155;
-  --text-dark: #0f2942;
-  --text-sub: #475569;
-  --text-muted: #64748b;
+  --agri-navy: #15372f;
+  --agri-navy-hover: #194638;
+  --agri-green: #2d7356;
+  --agri-green-light: #398565;
+  --agri-green-glow: rgba(57, 133, 101, 0.16);
+  --border-light: #e2e9e3;
+  --text-main: #34413a;
+  --text-dark: #15372f;
+  --text-sub: #4b5a52;
+  --text-muted: #65736b;
   --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.04);
   --shadow-md: 0 4px 20px rgba(15, 41, 66, 0.07);
   --shadow-lg: 0 10px 30px rgba(15, 41, 66, 0.12);

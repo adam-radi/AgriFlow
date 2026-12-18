@@ -38,6 +38,14 @@
   --af-info: #326f9e;
   --af-info-bg: #eaf3fa;
 
+  /* 10% Accentuation : Ambre Doré / Safran Doux */
+  --af-accent: #d99b26;
+  --af-accent-hover: #b87d14;
+  --af-accent-light: #f2b84b;
+  --af-accent-bg: #fdf6e7;
+  --af-accent-border: #f3dfb1;
+  --af-accent-ink: #15372f;
+
   --af-font-sans: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
   --af-text-xs: 0.75rem;
   --af-text-sm: 0.875rem;
@@ -377,6 +385,23 @@ small, .af-text-small {
   background: var(--af-green-50);
 }
 
+.af-btn-accent {
+  color: var(--af-accent-ink);
+  background: var(--af-accent-light);
+  border-color: var(--af-accent);
+}
+
+.af-btn-accent:hover:not(:disabled) {
+  color: var(--af-accent-ink);
+  background: var(--af-accent);
+  border-color: var(--af-accent-hover);
+}
+
+.af-btn-accent:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(217 155 38 / 28%);
+}
+
 .af-btn-danger {
   color: #fff;
   background: var(--af-danger);
@@ -505,6 +530,7 @@ small, .af-text-small {
 .af-badge-danger { color: var(--af-danger); background: var(--af-danger-bg); }
 .af-badge-info { color: var(--af-info); background: var(--af-info-bg); }
 .af-badge-green { color: var(--af-green-800); background: var(--af-green-100); }
+.af-badge-accent { color: var(--af-accent-hover); background: var(--af-accent-bg); border: 1px solid var(--af-accent-border); }
 
 /* 10. Tables */
 .af-table-wrap {
