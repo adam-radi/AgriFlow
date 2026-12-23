@@ -38,13 +38,13 @@ export default function HomeContact() {
             id="contact"
             style={{
                 backgroundColor: "var(--af-surface, #FFFFFF)",
-                padding: "clamp(48px, 5.5vh, 64px) 0",
+                padding: "84px 0",
                 borderTop: "1px solid var(--af-border, #E2E9E3)",
             }}
         >
             <Container>
                 {/* ── 1. En-tête de section ─────────────────────────────────── */}
-                <Row className="justify-content-center mb-4">
+                <Row className="justify-content-center mb-5">
                     <Col lg={8} className="text-center">
                         <div
                             className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
@@ -313,7 +313,7 @@ export default function HomeContact() {
                                     </label>
                                     <textarea
                                         name="message"
-                                        rows={3}
+                                        rows={4}
                                         className="form-control rounded-3"
                                         placeholder="Décrivez vos besoins en approvisionnement, volumes ou questions..."
                                         value={form.message}

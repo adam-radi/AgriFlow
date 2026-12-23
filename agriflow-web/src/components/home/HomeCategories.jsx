@@ -45,7 +45,7 @@ export default function HomeCategories() {
             className="af-home-cats"
             style={{
                 backgroundColor: "var(--af-canvas, #F6F8F5)",
-                padding: "clamp(48px, 5.5vh, 68px) 0",
+                padding: "96px 0",
             }}
         >
             <Container>
@@ -53,9 +53,9 @@ export default function HomeCategories() {
                 <SectionHeader
                     eyebrow="Filières Agricoles du Maroc"
                     title="Les terroirs et productions régionales"
-                    subtitle="Accédez directement aux bassins agricoles du Royaume pour approvisionner votre établissement."
+                    subtitle="Naviguez au cœur des bassins agricoles du Royaume pour approvisionner votre établissement."
                     align="center"
-                    className="mb-4 af-home-cats__header"
+                    className="mb-5 af-home-cats__header"
                 />
 
                 <Row className="g-4 af-home-cats__row">
