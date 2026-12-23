@@ -8,71 +8,63 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->index(['user_id', 'created_at'], 'idx_products_user_created');
-            $table->index(['is_available', 'created_at'], 'idx_products_available_created');
+        Schema::table('users', function (Blueprint $table) {
+            $table->index(['role', 'farmer_status'], 'users_role_farmer_status_idx');
         });
 
-        Schema::table('harvests', function (Blueprint $table) {
-            $table->index(['product_id', 'status'], 'idx_harvests_product_status');
+        Schema::table('products', function (Blueprint $table) {
+            $table->index(['is_available', 'created_at'], 'products_available_created_idx');
+            $table->index(['user_id', 'created_at'], 'products_user_created_idx');
         });
 
         Schema::table('orders', function (Blueprint $table) {
-            $table->index(['customer_id', 'created_at'], 'idx_orders_customer_created');
-            $table->index(['status', 'created_at'], 'idx_orders_status_created');
-        });
-
-        Schema::table('order_items', function (Blueprint $table) {
-            $table->index(['harvest_id', 'order_id'], 'idx_order_items_harvest_order');
-            $table->index('product_id', 'idx_order_items_product');
+            $table->index(['customer_id', 'created_at'], 'orders_customer_created_idx');
+            $table->index(['status', 'created_at'], 'orders_status_created_idx');
         });
 
         Schema::table('payments', function (Blueprint $table) {
-            $table->index('status', 'idx_payments_status');
+            $table->index('status', 'payments_status_idx');
         });
 
-        Schema::table('users', function (Blueprint $table) {
-            $table->index(['role', 'farmer_status'], 'idx_users_role_farmer_status');
+        Schema::table('delivery_groups', function (Blueprint $table) {
+            $table->index(['delivery_user_id', 'created_at'], 'delivery_groups_user_created_idx');
+            $table->index(['zone', 'delivery_date', 'status'], 'delivery_groups_zone_date_status_idx');
         });
 
         Schema::table('purchase_inquiries', function (Blueprint $table) {
-            $table->index(['farmer_id', 'status', 'created_at'], 'idx_inquiries_farmer_status_created');
-            $table->index(['buyer_id', 'status', 'created_at'], 'idx_inquiries_buyer_status_created');
+            $table->index(['farmer_id', 'status', 'created_at'], 'inquiries_farmer_status_created_idx');
+            $table->index(['buyer_id', 'status', 'created_at'], 'inquiries_buyer_status_created_idx');
         });
     }
 
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->dropIndex('idx_products_user_created');
-            $table->dropIndex('idx_products_available_created');
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropIndex('users_role_farmer_status_idx');
         });
 
-        Schema::table('harvests', function (Blueprint $table) {
-            $table->dropIndex('idx_harvests_product_status');
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropIndex('products_available_created_idx');
+            $table->dropIndex('products_user_created_idx');
         });
 
         Schema::table('orders', function (Blueprint $table) {
-            $table->dropIndex('idx_orders_customer_created');
-            $table->dropIndex('idx_orders_status_created');
-        });
-
-        Schema::table('order_items', function (Blueprint $table) {
-            $table->dropIndex('idx_order_items_harvest_order');
-            $table->dropIndex('idx_order_items_product');
+            $table->dropIndex('orders_customer_created_idx');
+            $table->dropIndex('orders_status_created_idx');
         });
 
         Schema::table('payments', function (Blueprint $table) {
-            $table->dropIndex('idx_payments_status');
+            $table->dropIndex('payments_status_idx');
         });
 
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropIndex('idx_users_role_farmer_status');
+        Schema::table('delivery_groups', function (Blueprint $table) {
+            $table->dropIndex('delivery_groups_user_created_idx');
+            $table->dropIndex('delivery_groups_zone_date_status_idx');
         });
 
         Schema::table('purchase_inquiries', function (Blueprint $table) {
-            $table->dropIndex('idx_inquiries_farmer_status_created');
-            $table->dropIndex('idx_inquiries_buyer_status_created');
+            $table->dropIndex('inquiries_farmer_status_created_idx');
+            $table->dropIndex('inquiries_buyer_status_created_idx');
         });
     }
 };

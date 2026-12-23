@@ -9,6 +9,8 @@ function extractErrorMessage(error, defaultMsg = "Une erreur est survenue") {
     return data?.message || error.message || defaultMsg;
 }
 
+const VERIFICATION_CACHE_TTL_MS = 30_000;
+
 export const fetchActiveVerification = createAsyncThunk(
     "verification/fetchActive",
     async (_, { rejectWithValue }) => {
@@ -22,6 +24,20 @@ export const fetchActiveVerification = createAsyncThunk(
             }
             return rejectWithValue(extractErrorMessage(error, "Impossible de charger la demande de vérification"));
         }
+    },
+    {
+        condition: (arg, { getState }) => {
+            if (arg?.force) return true;
+            const { verification } = getState();
+            if (verification?.loading) return false;
+            if (
+                verification?.lastFetchedAt &&
+                Date.now() - verification.lastFetchedAt < VERIFICATION_CACHE_TTL_MS
+            ) {
+                return false;
+            }
+            return true;
+        },
     }
 );
 
@@ -64,6 +80,7 @@ const initialState = {
     submitting: false,
     error: null,
     successMessage: null,
+    lastFetchedAt: null,
 };
 
 const verificationSlice = createSlice({
@@ -89,6 +106,7 @@ const verificationSlice = createSlice({
         builder.addCase(fetchActiveVerification.fulfilled, (state, action) => {
             state.loading = false;
             state.activeRequest = action.payload;
+            state.lastFetchedAt = Date.now();
         });
         builder.addCase(fetchActiveVerification.rejected, (state, action) => {
             state.loading = false;

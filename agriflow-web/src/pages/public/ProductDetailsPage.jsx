@@ -53,8 +53,9 @@ export default function ProductDetailsPage() {
 
     // Chargement de la fiche produit par son identifiant
     useEffect(() => {
-        dispatch(fetchProductById(id));
+        const promise = dispatch(fetchProductById(id));
         return () => {
+            promise.abort();
             dispatch(clearSelectedProduct());
         };
     }, [dispatch, id]);

@@ -96,11 +96,8 @@ class ProductService
 
     public function fetchFarmerProduct(Request $request)
     {
-        return Product::where('user_id', $request->user()->id)
-            ->with([
-                'productQuantities',
-                'harvests' => fn ($q) => $q->where('status', 'open'),
-            ])
+        return Product::with('productQuantities')
+            ->where('user_id', $request->user()->id)
             ->latest()
             ->get();
     }

@@ -111,16 +111,25 @@ export default function ProductsPage() {
 
     // États locaux des filtres
     const [localSearch, setLocalSearch] = useState(searchQuery || "");
+    const [submittedSearch, setSubmittedSearch] = useState(searchQuery || "");
     const [selectedZone, setSelectedZone] = useState("all");
     const [selectedPriceTier, setSelectedPriceTier] = useState("all");
     const [sortBy, setSortBy] = useState("latest");
     const [page, setPage] = useState(1);
 
-    // Chargement initial et synchronisation de page (annule la requête précédente si page change)
+    // Chargement initial et synchronisation (annule les requêtes obsolètes)
     useEffect(() => {
-        const promise = dispatch(fetchProducts({ page, search: localSearch.trim() || undefined }));
-        return () => promise.abort();
-    }, [dispatch, page]);
+        const promise = dispatch(
+            fetchProducts({
+                page,
+                search: submittedSearch.trim() || undefined,
+                zone: selectedZone !== "all" ? selectedZone : undefined,
+            })
+        );
+        return () => {
+            promise.abort();
+        };
+    }, [dispatch, page, submittedSearch, selectedZone]);
 
     // Extraction des bassins de production (zones) uniques
     const zoneOptions = useMemo(() => {
@@ -134,26 +143,23 @@ export default function ProductsPage() {
         return Array.from(set).sort();
     }, [products]);
 
-    // Soumission de recherche textuelle au backend
+    // Soumission de recherche textuelle au backend (sans double requête)
     function handleSearchSubmit(e) {
         if (e && e.preventDefault) e.preventDefault();
         dispatch(setSearchQuery(localSearch));
-        if (page === 1) {
-            dispatch(fetchProducts({ page: 1, search: localSearch.trim() || undefined }));
-        } else {
-            setPage(1);
-        }
+        setSubmittedSearch(localSearch);
+        setPage(1);
     }
 
     // Réinitialisation de l'ensemble des filtres
     function handleResetFilters() {
         setLocalSearch("");
+        setSubmittedSearch("");
         setSelectedZone("all");
         setSelectedPriceTier("all");
         setSortBy("latest");
         setPage(1);
         dispatch(setSearchQuery(""));
-        dispatch(fetchProducts({ page: 1, search: undefined }));
     }
 
     // Filtrage et tri côté client sur les données reçues

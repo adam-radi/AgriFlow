@@ -73,26 +73,19 @@ class AdminService
 
     public function globalStats(): array
     {
-        $userStats = User::query()
-            ->selectRaw('
-                COUNT(*) as total_users,
-                SUM(CASE WHEN role = ? THEN 1 ELSE 0 END) as total_farmers,
-                SUM(CASE WHEN role = ? THEN 1 ELSE 0 END) as total_customers,
-                SUM(CASE WHEN role = ? AND farmer_status = ? THEN 1 ELSE 0 END) as pending_farmers
-            ', [
-                UserRole::Farmer->value,
-                UserRole::Client->value,
-                UserRole::Farmer->value,
-                FarmerStatus::Pending->value,
-            ])
-            ->first();
+        $userStats = User::selectRaw(
+            'COUNT(*) as total_users,
+             SUM(CASE WHEN role = ? THEN 1 ELSE 0 END) as total_farmers,
+             SUM(CASE WHEN role = ? THEN 1 ELSE 0 END) as total_customers,
+             SUM(CASE WHEN role = ? AND farmer_status = ? THEN 1 ELSE 0 END) as pending_farmers',
+            [UserRole::Farmer->value, UserRole::Client->value, UserRole::Farmer->value, FarmerStatus::Pending->value]
+        )->first();
 
-        $orderStats = Order::query()
-            ->selectRaw("
-                COUNT(*) as total_orders,
-                SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END) as delivered_orders
-            ")
-            ->first();
+        $orderStats = Order::selectRaw(
+            'COUNT(*) as total_orders,
+             SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) as delivered_orders',
+            ['delivered']
+        )->first();
 
         return [
             'total_users'      => (int) ($userStats->total_users ?? 0),
