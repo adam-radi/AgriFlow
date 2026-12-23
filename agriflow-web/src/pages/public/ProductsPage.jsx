@@ -116,9 +116,10 @@ export default function ProductsPage() {
     const [sortBy, setSortBy] = useState("latest");
     const [page, setPage] = useState(1);
 
-    // Chargement initial et synchronisation de page
+    // Chargement initial et synchronisation de page (annule la requête précédente si page change)
     useEffect(() => {
-        dispatch(fetchProducts({ page, search: localSearch.trim() || undefined }));
+        const promise = dispatch(fetchProducts({ page, search: localSearch.trim() || undefined }));
+        return () => promise.abort();
     }, [dispatch, page]);
 
     // Extraction des bassins de production (zones) uniques
@@ -137,8 +138,11 @@ export default function ProductsPage() {
     function handleSearchSubmit(e) {
         if (e && e.preventDefault) e.preventDefault();
         dispatch(setSearchQuery(localSearch));
-        setPage(1);
-        dispatch(fetchProducts({ page: 1, search: localSearch.trim() || undefined }));
+        if (page === 1) {
+            dispatch(fetchProducts({ page: 1, search: localSearch.trim() || undefined }));
+        } else {
+            setPage(1);
+        }
     }
 
     // Réinitialisation de l'ensemble des filtres
