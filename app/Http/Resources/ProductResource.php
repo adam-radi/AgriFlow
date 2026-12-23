@@ -15,6 +15,13 @@ class ProductResource extends JsonResource
             $baseUrl = (!$isLocalDefault)
                 ? $appUrl
                 : ($request ? $request->getSchemeAndHttpHost() : $appUrl);
+            if (
+                str_starts_with($baseUrl, 'http://')
+                && !str_contains($baseUrl, 'localhost')
+                && !str_contains($baseUrl, '127.0.0.1')
+            ) {
+                $baseUrl = 'https://' . substr($baseUrl, 7);
+            }
             $imageUrl = rtrim($baseUrl, '/') . '/storage/' . ltrim($this->image_path, '/');
         }
 

@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\CustomerDashboardController;
 use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\PurchaseInquiryController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\VerificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -255,6 +256,17 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/products/{product}', [AdminController::class, 'updateProduct']);
         Route::delete('/products/{product}', [AdminController::class, 'deleteProduct']);
 
+    });
+
+    /*
+     * Vérification de compte
+     */
+
+    Route::prefix('verification')->group(function () {
+        Route::get('/active', [VerificationController::class, 'active']);
+        Route::get('/history', [VerificationController::class, 'history']);
+        Route::post('/farmer', [VerificationController::class, 'submitFarmer']);
+        Route::post('/buyer', [VerificationController::class, 'submitBuyer']);
     });
 
 });
