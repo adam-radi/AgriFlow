@@ -6,7 +6,7 @@ import ENDPOINTS from "../../api/endpoints";
 
 export const productAPI = {
 
-    /** GET /public/products  — public catalog (supports ?page= & AbortSignal) */
+    /** GET /public/products  — public catalog (supports ?page=, ?search=, ?zone=, AbortSignal) */
     getAll: (params = {}, config = {}) =>
         axiosClient.get(ENDPOINTS.PUBLIC_PRODUCTS, { ...config, params }),
 
