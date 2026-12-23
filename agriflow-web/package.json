@@ -14,6 +14,7 @@
     "@hookform/resolvers": "^5.4.0",
     "@reduxjs/toolkit": "^2.12.0",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "axios": "^1.17.0",
     "bootstrap": "^5.3.8",
     "react": "^19.2.6",
