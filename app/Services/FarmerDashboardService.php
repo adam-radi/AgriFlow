@@ -12,34 +12,38 @@ class FarmerDashboardService
 {
     public function stats(Request $request): array
     {
-        $farmerId   = $request->user()->id;
-        $productIds = Product::where('user_id', $farmerId)->pluck('id');
-        $harvestIds = Harvest::whereIn('product_id', $productIds)->pluck('id');
+        $farmerId = $request->user()->id;
 
-        $orderItems = OrderItem::whereIn('harvest_id', $harvestIds);
+        $totalProducts = Product::where('user_id', $farmerId)->count();
+
+        $activeHarvests = Harvest::whereHas('product', fn ($q) => $q->where('user_id', $farmerId))
+            ->where('status', 'open')
+            ->count();
+
+        $orderMetrics = OrderItem::query()
+            ->join('harvests', 'order_items.harvest_id', '=', 'harvests.id')
+            ->join('products', 'harvests.product_id', '=', 'products.id')
+            ->join('orders', 'order_items.order_id', '=', 'orders.id')
+            ->where('products.user_id', $farmerId)
+            ->selectRaw("
+                COUNT(DISTINCT order_items.order_id) as total_orders_received,
+                COALESCE(SUM(CASE WHEN orders.status = 'delivered' THEN order_items.subtotal ELSE 0 END), 0) as total_revenue
+            ")
+            ->first();
 
         return [
-            'total_products'       => $productIds->count(),
-            'active_harvests'      => Harvest::whereIn('product_id', $productIds)
-                                            ->where('status', 'open')->count(),
-            'total_orders_received'=> (clone $orderItems)->distinct('order_id')->count(),
-            'total_revenue'        => (clone $orderItems)->join('orders', 'order_items.order_id', '=', 'orders.id')
-                                            ->where('orders.status', 'delivered')
-                                            ->sum('order_items.subtotal'),
+            'total_products'        => $totalProducts,
+            'active_harvests'       => $activeHarvests,
+            'total_orders_received' => (int) ($orderMetrics->total_orders_received ?? 0),
+            'total_revenue'         => (float) ($orderMetrics->total_revenue ?? 0),
         ];
     }
 
     public function receivedOrders(Request $request)
     {
-        $farmerId   = $request->user()->id;
-        $productIds = Product::where('user_id', $farmerId)->pluck('id');
-        $harvestIds = Harvest::whereIn('product_id', $productIds)->pluck('id');
+        $farmerId = $request->user()->id;
 
-        $orderIds = OrderItem::whereIn('harvest_id', $harvestIds)
-            ->distinct('order_id')
-            ->pluck('order_id');
-
-        return Order::whereIn('id', $orderIds)
+        return Order::whereHas('items.harvest.product', fn ($q) => $q->where('user_id', $farmerId))
             ->with('customer', 'items.product', 'items.quantityStandard')
             ->latest()
             ->paginate(15);

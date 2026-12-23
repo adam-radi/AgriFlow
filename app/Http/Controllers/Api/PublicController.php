@@ -11,12 +11,22 @@ class PublicController extends Controller
 {
     public function products(Request $request)
     {
-        $products = Product::with(['productQuantities', 'user', 'harvests' => function ($q) {
+        $perPage = min(max((int) $request->query('per_page', 15), 1), 50);
+        $search = trim((string) $request->query('search', $request->query('q', '')));
+
+        $query = Product::with(['productQuantities', 'user', 'harvests' => function ($q) {
             $q->where('status', 'open');
         }])
-        ->where('is_available', true)
-        ->latest()
-        ->paginate(15);
+        ->where('is_available', true);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        $products = $query->latest()->paginate($perPage);
 
         return $this->success(
             ProductResource::collection($products)->response()->getData(true)

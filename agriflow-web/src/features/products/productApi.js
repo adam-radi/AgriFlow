@@ -6,13 +6,13 @@ import ENDPOINTS from "../../api/endpoints";
 
 export const productAPI = {
 
-    /** GET /public/products  — public catalog (supports ?page=) */
-    getAll: (params = {}) =>
-        axiosClient.get(ENDPOINTS.PUBLIC_PRODUCTS, { params }),
+    /** GET /public/products  — public catalog (supports ?page= & AbortSignal) */
+    getAll: (params = {}, config = {}) =>
+        axiosClient.get(ENDPOINTS.PUBLIC_PRODUCTS, { ...config, params }),
 
     /** GET /public/products/:id  — public product detail */
-    getById: (id) =>
-        axiosClient.get(ENDPOINTS.PUBLIC_PRODUCT_DETAILS(id)),
+    getById: (id, config = {}) =>
+        axiosClient.get(ENDPOINTS.PUBLIC_PRODUCT_DETAILS(id), config),
 
     /** GET /products  — authenticated farmer's own products (backend filters by auth) */
     getFarmerProducts: () =>

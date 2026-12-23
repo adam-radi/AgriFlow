@@ -73,18 +73,37 @@ class AdminService
 
     public function globalStats(): array
     {
+        $userStats = User::query()
+            ->selectRaw('
+                COUNT(*) as total_users,
+                SUM(CASE WHEN role = ? THEN 1 ELSE 0 END) as total_farmers,
+                SUM(CASE WHEN role = ? THEN 1 ELSE 0 END) as total_customers,
+                SUM(CASE WHEN role = ? AND farmer_status = ? THEN 1 ELSE 0 END) as pending_farmers
+            ', [
+                UserRole::Farmer->value,
+                UserRole::Client->value,
+                UserRole::Farmer->value,
+                FarmerStatus::Pending->value,
+            ])
+            ->first();
+
+        $orderStats = Order::query()
+            ->selectRaw("
+                COUNT(*) as total_orders,
+                SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END) as delivered_orders
+            ")
+            ->first();
+
         return [
-            'total_users'      => User::count(),
+            'total_users'      => (int) ($userStats->total_users ?? 0),
             'total_products'   => Product::count(),
-            'total_farmers'    => User::where('role', UserRole::Farmer)->count(),
-            'total_customers'  => User::where('role', UserRole::Client)->count(),
-            'total_orders'     => Order::count(),
-            'total_revenue'    => Payment::where('status', 'paid')->sum('amount'),
-            'delivered_orders' => Order::where('status', 'delivered')->count(),
+            'total_farmers'    => (int) ($userStats->total_farmers ?? 0),
+            'total_customers'  => (int) ($userStats->total_customers ?? 0),
+            'total_orders'     => (int) ($orderStats->total_orders ?? 0),
+            'total_revenue'    => (float) Payment::where('status', 'paid')->sum('amount'),
+            'delivered_orders' => (int) ($orderStats->delivered_orders ?? 0),
             'active_harvests'  => Harvest::where('status', 'open')->count(),
-            'pending_farmers'  => User::where('role', UserRole::Farmer)
-                                    ->where('farmer_status', FarmerStatus::Pending)
-                                    ->count(),
+            'pending_farmers'  => (int) ($userStats->pending_farmers ?? 0),
         ];
     }
 

@@ -8,33 +8,39 @@ function unwrapData(res) {
     return res.data?.data ?? res.data;
 }
 
-/** Fetch public product catalog (supports pagination) */
+/** Fetch public product catalog (supports pagination & request cancellation) */
 export const fetchProducts = createAsyncThunk(
     "products/fetchAll",
-    async (params = {}, { rejectWithValue }) => {
+    async (params = {}, { signal, rejectWithValue }) => {
         try {
-            const res = await productAPI.getAll(params);
+            const res = await productAPI.getAll(params, { signal });
             return unwrapData(res);
         } catch (err) {
+            if (err.name === "CanceledError" || err.code === "ERR_CANCELED") {
+                throw err;
+            }
             return rejectWithValue(err.response?.data || "Failed to load products");
         }
     }
 );
 
-/** Fetch single product by ID */
+/** Fetch single product by ID (supports request cancellation) */
 export const fetchProductById = createAsyncThunk(
     "products/fetchById",
-    async (id, { rejectWithValue }) => {
+    async (id, { signal, rejectWithValue }) => {
         try {
-            const res = await productAPI.getById(id);
+            const res = await productAPI.getById(id, { signal });
             return unwrapData(res);
         } catch (err) {
+            if (err.name === "CanceledError" || err.code === "ERR_CANCELED") {
+                throw err;
+            }
             return rejectWithValue(err.response?.data || "Product not found");
         }
     }
 );
 
-/** Fetch the authenticated farmer's own products */
+/** Fetch the authenticated farmer's own products (with 30s Redux TTL cache) */
 export const fetchFarmerProducts = createAsyncThunk(
     "products/fetchFarmerProducts",
     async (_, { rejectWithValue }) => {
@@ -44,6 +50,16 @@ export const fetchFarmerProducts = createAsyncThunk(
         } catch (err) {
             return rejectWithValue(err.response?.data || "Failed to load farmer products");
         }
+    },
+    {
+        condition: (arg, { getState }) => {
+            if (arg?.force) return true;
+            const { products } = getState();
+            const isFresh =
+                products.farmerProductsFetchedAt &&
+                Date.now() - products.farmerProductsFetchedAt < 30_000;
+            return !products.loading && !isFresh;
+        },
     }
 );
 
@@ -103,6 +119,7 @@ const initialState = {
 
     // Farmer management
     farmerProducts: [],
+    farmerProductsFetchedAt: null,
 
     // UI state
     loading: false,
@@ -161,6 +178,7 @@ const productSlice = createSlice({
                 }
             })
             .addCase(fetchProducts.rejected, (state, action) => {
+                if (action.meta?.aborted) return;
                 state.loading = false;
                 state.error = action.payload;
             });
@@ -177,6 +195,7 @@ const productSlice = createSlice({
                 state.selectedProduct = action.payload;
             })
             .addCase(fetchProductById.rejected, (state, action) => {
+                if (action.meta?.aborted) return;
                 state.loading = false;
                 state.error = action.payload;
             });
@@ -189,6 +208,7 @@ const productSlice = createSlice({
             })
             .addCase(fetchFarmerProducts.fulfilled, (state, action) => {
                 state.loading = false;
+                state.farmerProductsFetchedAt = Date.now();
                 const data = action.payload;
                 state.farmerProducts = Array.isArray(data)
                     ? data
