@@ -17,6 +17,7 @@ const COMPLEMENTARY_AGRICULTURAL_VIEWS = [
 export default function ProductGallery({
     product,
     primaryImage,
+    images,
     productName,
     isAvailable = true,
     zone,
@@ -31,12 +32,15 @@ export default function ProductGallery({
     const displayName = resolvedName || t("common.harvests");
     const displayZone = resolvedZone || t("common.morocco");
 
-    // Galerie de 3 vignettes (image principale + vues du terroir/récolte)
-    const galleryImages = [
-        validPrimary,
-        COMPLEMENTARY_AGRICULTURAL_VIEWS[0],
-        COMPLEMENTARY_AGRICULTURAL_VIEWS[1],
-    ];
+    const extraImages = Array.isArray(images)
+        ? images.filter(Boolean)
+        : Array.isArray(product?.images)
+            ? product.images.filter(Boolean)
+            : [];
+
+    const galleryImages = extraImages.length > 0
+        ? [validPrimary, ...extraImages.filter((img) => img !== validPrimary)]
+        : [validPrimary];
 
     const [activeImage, setActiveImage] = useState(validPrimary);
     const [hasError, setHasError] = useState(false);
@@ -130,45 +134,47 @@ export default function ProductGallery({
                 </div>
             </div>
 
-            {/* Miniatures sélectionnables */}
-            <div className="d-flex align-items-center gap-3 mt-3">
-                {galleryImages.map((img, index) => {
-                    const isSelected = activeImage === img;
-                    return (
-                        <button
-                            key={index}
-                            type="button"
-                            onClick={() => handleThumbnailClick(img)}
-                            aria-label={`Vue ${index + 1} de la récolte`}
-                            style={{
-                                width: "72px",
-                                height: "72px",
-                                borderRadius: "14px",
-                                overflow: "hidden",
-                                padding: 0,
-                                border: isSelected
-                                    ? "2px solid var(--af-green-700, #398565)"
-                                    : "1px solid var(--af-border, #E2E9E3)",
-                                transform: isSelected ? "scale(1.04)" : "scale(1)",
-                                opacity: isSelected ? 1 : 0.72,
-                                transition: "all 0.2s ease",
-                                cursor: "pointer",
-                                backgroundColor: "var(--af-canvas, #F6F8F5)",
-                            }}
-                        >
-                            <img
-                                src={img}
-                                alt={`Vignette ${index + 1}`}
+            {/* Miniatures sélectionnables (uniquement si plusieurs images) */}
+            {galleryImages.length > 1 && (
+                <div className="d-flex align-items-center gap-3 mt-3">
+                    {galleryImages.map((img, index) => {
+                        const isSelected = activeImage === img;
+                        return (
+                            <button
+                                key={index}
+                                type="button"
+                                onClick={() => handleThumbnailClick(img)}
+                                aria-label={`Vue ${index + 1} de la récolte`}
                                 style={{
-                                    width: "100%",
-                                    height: "100%",
-                                    objectFit: "cover",
+                                    width: "72px",
+                                    height: "72px",
+                                    borderRadius: "14px",
+                                    overflow: "hidden",
+                                    padding: 0,
+                                    border: isSelected
+                                        ? "2px solid var(--af-green-700, #398565)"
+                                        : "1px solid var(--af-border, #E2E9E3)",
+                                    transform: isSelected ? "scale(1.04)" : "scale(1)",
+                                    opacity: isSelected ? 1 : 0.72,
+                                    transition: "all 0.2s ease",
+                                    cursor: "pointer",
+                                    backgroundColor: "var(--af-canvas, #F6F8F5)",
                                 }}
-                            />
-                        </button>
-                    );
-                })}
-            </div>
+                            >
+                                <img
+                                    src={img}
+                                    alt={`Vignette ${index + 1}`}
+                                    style={{
+                                        width: "100%",
+                                        height: "100%",
+                                        objectFit: "cover",
+                                    }}
+                                />
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
         </section>
     );
 }
