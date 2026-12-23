@@ -12,40 +12,40 @@ export default function HomeBuyerSection() {
             id="buyers"
             style={{
                 backgroundColor: "var(--af-surface, #FFFFFF)",
-                padding: "96px 0",
+                padding: "clamp(48px, 5.5vh, 68px) 0",
                 borderTop: "1px solid var(--af-border, #E2E9E3)",
                 borderBottom: "1px solid var(--af-border, #E2E9E3)",
             }}
         >
             <Container>
-                <Row className="align-items-center g-5">
+                <Row className="align-items-center g-4 g-lg-5">
                     {/* Colonne gauche : Profils d'acheteurs professionnels */}
                     <Col lg={5} className="order-2 order-lg-1">
                         <Card
-                            className="p-4 p-md-5"
+                            className="p-4"
                             style={{
                                 backgroundColor: "var(--af-canvas, #F6F8F5)",
                                 border: "1px solid var(--af-border, #E2E9E3)",
                             }}
                         >
-                            <div className="mb-4">
+                            <div className="mb-3">
                                 <Badge variant="green">
                                     COMMERCES &amp; RESTAURATION
                                 </Badge>
                             </div>
 
                             <h3
-                                className="fw-bold mb-4"
+                                className="fw-bold mb-3"
                                 style={{
                                     color: "var(--af-green-950, #15372F)",
-                                    fontSize: "1.6rem",
+                                    fontSize: "1.35rem",
                                     lineHeight: 1.25,
                                 }}
                             >
                                 La fraîcheur de la terre dans vos rayons et cuisines.
                             </h3>
 
-                            <div className="d-flex flex-column gap-3 mb-4">
+                            <div className="d-flex flex-column gap-2 mb-3">
                                 <Card className="p-3" style={{ backgroundColor: "var(--af-surface, #FFFFFF)" }}>
                                     <div className="d-flex justify-content-between align-items-center mb-1">
                                         <div className="fw-bold" style={{ color: "var(--af-green-950, #15372F)", fontSize: "0.95rem" }}>
@@ -111,10 +111,10 @@ export default function HomeBuyerSection() {
                         </div>
 
                         <h2
-                            className="fw-bold mb-3"
+                            className="fw-bold mb-2"
                             style={{
                                 color: "var(--af-green-950, #15372F)",
-                                fontSize: "clamp(2rem, 3.6vw, 2.7rem)",
+                                fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)",
                                 lineHeight: 1.18,
                                 letterSpacing: "-0.03em",
                             }}
@@ -123,19 +123,17 @@ export default function HomeBuyerSection() {
                         </h2>
 
                         <p
-                            className="mb-4"
+                            className="mb-3"
                             style={{
                                 color: "var(--af-ink-600, #68756E)",
-                                fontSize: "1.05rem",
-                                lineHeight: 1.7,
+                                fontSize: "0.97rem",
+                                lineHeight: 1.6,
                             }}
                         >
-                            AgriFlow digitalise les relations entre acheteurs professionnels et producteurs agricoles.
-                            Consultez les disponibilités réelles des terroirs marocains et passez vos commandes directes
-                            en toute transparence.
+                            Consultez les disponibilités réelles des terroirs marocains et passez vos commandes directes en toute transparence.
                         </p>
 
-                        <div className="d-flex flex-column gap-3 mb-5">
+                        <div className="d-flex flex-column gap-2 mb-4">
                             <Card className="p-3">
                                 <div className="d-flex align-items-start gap-3">
                                     <span
