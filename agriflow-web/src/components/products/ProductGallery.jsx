@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "../../i18n/I18nContext";
 
 const FALLBACK_PRODUCT_IMAGE =
@@ -15,15 +15,21 @@ const COMPLEMENTARY_AGRICULTURAL_VIEWS = [
  * Supporte le changement de vue, le zoom subtil et la gestion des images invalides.
  */
 export default function ProductGallery({
+    product,
     primaryImage,
     productName,
     isAvailable = true,
     zone,
 }) {
     const { t } = useTranslation();
-    const validPrimary = primaryImage || FALLBACK_PRODUCT_IMAGE;
-    const displayName = productName || t("common.harvests");
-    const displayZone = zone || t("common.morocco");
+    const resolvedPrimary = primaryImage || product?.image || product?.image_url;
+    const resolvedName = productName || product?.name;
+    const resolvedZone = zone || product?.farmer?.zone;
+    const resolvedAvailable = product ? product.is_available !== false : isAvailable;
+
+    const validPrimary = resolvedPrimary || FALLBACK_PRODUCT_IMAGE;
+    const displayName = resolvedName || t("common.harvests");
+    const displayZone = resolvedZone || t("common.morocco");
 
     // Galerie de 3 vignettes (image principale + vues du terroir/récolte)
     const galleryImages = [
@@ -34,6 +40,11 @@ export default function ProductGallery({
 
     const [activeImage, setActiveImage] = useState(validPrimary);
     const [hasError, setHasError] = useState(false);
+
+    useEffect(() => {
+        setActiveImage(validPrimary);
+        setHasError(false);
+    }, [validPrimary]);
 
     const handleThumbnailClick = (img) => {
         setActiveImage(img);
