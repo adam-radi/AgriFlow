@@ -247,7 +247,12 @@ export default function ProductDetailsPage() {
                 <Row className="g-4 mb-5">
                     {/* Colonne visuels */}
                     <Col xs={12} lg={6}>
-                        <ProductGallery product={product} />
+                        <ProductGallery
+                            primaryImage={product.image || product.image_url}
+                            productName={product.name}
+                            isAvailable={isAvailable}
+                            zone={farmerZone}
+                        />
                     </Col>
 
                     {/* Colonne informations d'achat B2B */}

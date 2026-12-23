@@ -64,7 +64,7 @@ export default function EditProductPage() {
       </div>
 
       {/* ── Content States ─────────────────────────────────────────── */}
-      {loading && !product ? (
+      {!product && !serverError ? (
         <LoadingState message="Chargement des informations du produit..." />
       ) : !product && serverError ? (
         <ErrorState
