@@ -30,9 +30,9 @@ export default function HomeHero() {
                     style={{
                         position: "relative",
                         width: "100%",
-                        height: "calc(100vh - 120px)",
-                        maxHeight: "calc(100vh - 120px)",
-                        minHeight: "520px",
+                        height: "calc(100vh - 108px)",
+                        maxHeight: "760px",
+                        minHeight: "500px",
                         borderRadius: "clamp(20px, 2.5vw, 32px)",
                         overflow: "hidden",
                         border: "1px solid rgba(226, 233, 227, 0.9)",
@@ -91,15 +91,15 @@ export default function HomeHero() {
                             <span
                                 className="d-none d-md-inline-block px-3 py-1 rounded-pill"
                                 style={{
-                                    backgroundColor: "rgba(21, 55, 47, 0.4)",
+                                    backgroundColor: "rgba(21, 55, 47, 0.55)",
                                     backdropFilter: "blur(10px)",
-                                    color: "#A7F3D0",
-                                    fontSize: "0.8rem",
+                                    color: "#FDF6E7",
+                                    fontSize: "0.78rem",
                                     fontWeight: 600,
-                                    border: "1px solid rgba(167, 243, 208, 0.2)",
+                                    border: "1px solid rgba(242, 184, 75, 0.35)",
                                 }}
                             >
-                                Oriontal
+                                Maroc · 12 Régions
                             </span>
                         </div>
 

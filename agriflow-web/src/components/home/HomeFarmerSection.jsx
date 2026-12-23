@@ -3,46 +3,24 @@ import { Link } from "react-router-dom";
 
 const ADVANTAGES = [
     {
-        icon: (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-            </svg>
-        ),
-        title: "Vendez directement aux professionnels",
-        desc: "Publiez vos récoltes et touchez des restaurants, grossistes et grandes surfaces sans intermédiaire.",
+        num: "01",
+        title: "Vente directe B2B",
+        desc: "Publiez vos récoltes auprès de restaurants, hôtels et grossistes sans intermédiaire.",
     },
     {
-        icon: (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
-                <path d="M12 18V6" />
-            </svg>
-        ),
-        title: "Fixez vos propres prix",
-        desc: "Définissez vos tarifs en MAD au kilo, à la cagette ou à la palette selon vos coûts réels de production.",
+        num: "02",
+        title: "Tarifs libres en MAD",
+        desc: "Fixez vos prix au kilo, à la cagette ou au lot selon vos coûts réels.",
     },
     {
-        icon: (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 3v18h18" />
-                <path d="m19 9-5 5-4-4-3 3" />
-            </svg>
-        ),
-        title: "Gérez votre visibilité",
-        desc: "Activez ou désactivez vos annonces en temps réel, ajustez vos stocks disponibles et vos zones de livraison.",
+        num: "03",
+        title: "Stocks en temps réel",
+        desc: "Activez vos disponibilités, récoltes prévisionnelles et zones de livraison.",
     },
     {
-        icon: (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                <path d="m3.3 7 8.7 5 8.7-5" />
-                <path d="M12 22V12" />
-            </svg>
-        ),
-        title: "Recevez des demandes B2B",
-        desc: "Les acheteurs professionnels vous envoient des demandes de devis directement depuis la plateforme.",
+        num: "04",
+        title: "Demandes & devis directs",
+        desc: "Négociez et confirmez vos commandes professionnelles depuis votre espace.",
     },
 ];
 
@@ -52,25 +30,34 @@ export default function HomeFarmerSection() {
             id="farmers"
             style={{
                 backgroundColor: "var(--af-canvas, #F6F8F5)",
-                padding: "88px 0",
+                padding: "clamp(48px, 5.5vh, 68px) 0",
                 borderTop: "1px solid var(--af-border, #E2E9E3)",
             }}
         >
             <Container>
-                {/* Header */}
-                <Row className="justify-content-center mb-5 af-farmer-header">
-                    <Col lg={8} className="text-center">
+                <Row className="align-items-center g-4 g-lg-5">
+                    {/* Colonne gauche : Proposition de valeur + Bloc d'action */}
+                    <Col lg={5}>
                         <div
                             className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 af-farmer-eyebrow"
                             style={{
                                 backgroundColor: "var(--af-green-100, #E8F2EC)",
                                 color: "var(--af-green-950, #15372F)",
-                                fontSize: "0.75rem",
+                                fontSize: "0.74rem",
                                 fontWeight: 700,
                                 letterSpacing: "0.07em",
                                 textTransform: "uppercase",
                             }}
                         >
+                            <span
+                                style={{
+                                    width: "6px",
+                                    height: "6px",
+                                    borderRadius: "50%",
+                                    backgroundColor: "var(--af-accent, #D99B26)",
+                                }}
+                                aria-hidden="true"
+                            />
                             Espace Agriculteurs &amp; Coopératives
                         </div>
 
@@ -78,137 +65,126 @@ export default function HomeFarmerSection() {
                             className="fw-bold mb-3"
                             style={{
                                 color: "var(--af-green-950, #15372F)",
-                                fontSize: "clamp(1.9rem, 3.2vw, 2.6rem)",
-                                lineHeight: 1.18,
-                                letterSpacing: "-0.02em",
+                                fontSize: "clamp(1.75rem, 3vw, 2.35rem)",
+                                lineHeight: 1.15,
+                                letterSpacing: "-0.025em",
                             }}
                         >
-                            Commercialisez vos récoltes directement.
+                            Commercialisez vos récoltes en circuit court.
                         </h2>
 
                         <p
+                            className="mb-4"
                             style={{
-                                color: "var(--af-ink-600, #68756E)",
-                                fontSize: "1.05rem",
-                                lineHeight: 1.75,
-                                maxWidth: "580px",
-                                margin: "0 auto",
+                                color: "var(--af-ink-600, #65736B)",
+                                fontSize: "0.97rem",
+                                lineHeight: 1.6,
                             }}
                         >
-                            AgriFlow donne aux exploitants et coopératives marocains une vitrine numérique
-                            pour publier leurs productions et recevoir des commandes B2B sans dépendre des négociants informels.
+                            Une vitrine B2B claire pour publier vos productions, maîtriser vos marges et répondre aux acheteurs professionnels.
                         </p>
-                    </Col>
-                </Row>
 
-                {/* Advantage Cards */}
-                <Row className="g-4 mb-5">
-                    {ADVANTAGES.map((adv) => (
-                        <Col md={6} lg={3} key={adv.title}>
-                            <div
-                                className="h-100 p-4 rounded-4"
-                                style={{
-                                    backgroundColor: "#FFFFFF",
-                                    border: "1px solid var(--af-border, #E2E9E3)",
-                                    boxShadow: "0 2px 12px rgba(21,55,47,0.05)",
-                                    transition: "box-shadow 0.2s",
-                                }}
-                            >
-                                <div
-                                    className="d-flex align-items-center justify-content-center rounded-3 mb-3"
-                                    style={{
-                                        width: "52px",
-                                        height: "52px",
-                                        backgroundColor: "var(--af-green-100, #E8F2EC)",
-                                        color: "var(--af-green-600, #398565)",
-                                        border: "1px solid var(--af-border, #E2E9E3)",
-                                    }}
-                                >
-                                    {adv.icon}
-                                </div>
-                                <div
-                                    className="fw-bold mb-2"
-                                    style={{
-                                        color: "var(--af-green-950, #15372F)",
-                                        fontSize: "0.97rem",
-                                        lineHeight: 1.35,
-                                    }}
-                                >
-                                    {adv.title}
-                                </div>
-                                <div
-                                    className="small"
-                                    style={{
-                                        color: "var(--af-ink-600, #68756E)",
-                                        lineHeight: 1.6,
-                                    }}
-                                >
-                                    {adv.desc}
-                                </div>
-                            </div>
-                        </Col>
-                    ))}
-                </Row>
-
-                {/* CTA + Stats */}
-                <Row className="justify-content-center">
-                    <Col lg={10}>
                         <div
-                            className="rounded-4 p-4 p-md-5"
+                            className="rounded-4 p-4"
                             style={{
                                 backgroundColor: "var(--af-green-950, #15372F)",
                                 color: "#FFFFFF",
-                                display: "flex",
-                                flexWrap: "wrap",
-                                alignItems: "center",
-                                justifyContent: "space-between",
-                                gap: "24px",
                             }}
                         >
-                            {/* Stats */}
-                            <div
-                                style={{
-                                    display: "flex",
-                                    gap: "40px",
-                                    flexWrap: "wrap",
-                                }}
-                            >
+                            <div className="d-flex justify-content-between gap-3 mb-3 flex-wrap">
                                 {[
                                     { value: "0%", label: "Commission cachée" },
-                                    { value: "< 24h", label: "Délai de validation" },
-                                    { value: "12 régions", label: "Couverture nationale" },
+                                    { value: "< 24h", label: "Validation" },
+                                    { value: "12 régions", label: "Couverture" },
                                 ].map((stat) => (
                                     <div key={stat.label}>
                                         <div
                                             className="fw-bold"
-                                            style={{ fontSize: "1.5rem", lineHeight: 1.1, color: "#A7F3D0" }}
+                                            style={{ fontSize: "1.25rem", lineHeight: 1.1, color: "var(--af-accent-light, #F2B84B)" }}
                                         >
                                             {stat.value}
                                         </div>
-                                        <div className="small" style={{ color: "#B8CFC3", marginTop: "2px" }}>
+                                        <div className="small" style={{ color: "#D5E4DC", fontSize: "0.78rem" }}>
                                             {stat.label}
                                         </div>
                                     </div>
                                 ))}
                             </div>
 
-                            {/* CTA Button */}
                             <Link
                                 to="/register/farmer"
-                                className="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none rounded-pill px-4 py-3"
+                                className="d-inline-flex align-items-center justify-content-center gap-2 fw-bold text-decoration-none rounded-pill px-4 py-2 w-100"
                                 style={{
-                                    backgroundColor: "var(--af-green-600, #398565)",
-                                    color: "#FFFFFF",
-                                    fontSize: "0.97rem",
-                                    maxWidth: "100%",
-                                    border: "none",
-                                    transition: "opacity 0.2s",
+                                    backgroundColor: "var(--af-surface, #FFFFFF)",
+                                    color: "var(--af-green-950, #15372F)",
+                                    fontSize: "0.92rem",
                                 }}
                             >
                                 <span>Proposer mes récoltes</span>
-                                <span>→</span>
+                                <span style={{ color: "var(--af-accent, #D99B26)" }} aria-hidden="true">→</span>
                             </Link>
                         </div>
+                    </Col>
+
+                    {/* Colonne droite : Grille 2x2 des atouts producteurs */}
+                    <Col lg={7}>
+                        <Row className="g-3">
+                            {ADVANTAGES.map((adv) => (
+                                <Col sm={6} key={adv.num}>
+                                    <div
+                                        className="h-100 p-4 rounded-4 af-card-hover"
+                                        style={{
+                                            backgroundColor: "var(--af-surface, #FFFFFF)",
+                                            border: "1px solid var(--af-border, #E2E9E3)",
+                                            boxShadow: "0 2px 10px rgba(21,55,47,0.04)",
+                                        }}
+                                    >
+                                        <div className="d-flex align-items-center justify-content-between mb-3">
+                                            <span
+                                                className="fw-bold"
+                                                style={{
+                                                    color: "var(--af-accent, #D99B26)",
+                                                    fontSize: "0.82rem",
+                                                    letterSpacing: "0.06em",
+                                                }}
+                                            >
+                                                {adv.num}
+                                            </span>
+                                            <span
+                                                className="rounded-pill px-2 py-1"
+                                                style={{
+                                                    backgroundColor: "var(--af-green-50, #F3F8F4)",
+                                                    color: "var(--af-green-700, #2D7356)",
+                                                    fontSize: "0.7rem",
+                                                    fontWeight: 700,
+                                                }}
+                                            >
+                                                Producteur
+                                            </span>
+                                        </div>
+                                        <h3
+                                            className="fw-bold mb-2"
+                                            style={{
+                                                color: "var(--af-green-950, #15372F)",
+                                                fontSize: "1rem",
+                                                lineHeight: 1.3,
+                                            }}
+                                        >
+                                            {adv.title}
+                                        </h3>
+                                        <p
+                                            className="small mb-0"
+                                            style={{
+                                                color: "var(--af-ink-600, #65736B)",
+                                                lineHeight: 1.55,
+                                            }}
+                                        >
+                                            {adv.desc}
+                                        </p>
+                                    </div>
+                                </Col>
+                            ))}
+                        </Row>
                     </Col>
                 </Row>
             </Container>
