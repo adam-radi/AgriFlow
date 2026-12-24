@@ -1,0 +1,32 @@
+/* ==========================================================================
+   AGRIFLOW — HOME PAGE RHYTHM (100vh sections + 10vh gap)
+   ========================================================================== */
+
+#agriflow-home {
+  gap: 10vh;
+  padding-bottom: 10vh;
+  background-color: var(--af-canvas, #f6f8f5);
+}
+
+@media (min-width: 992px) {
+  #agriflow-home>section:not(#hero) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #agriflow-home>#hero {
+    min-height: calc(100vh - 88px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 991.98px) {
+  #agriflow-home {
+    gap: 48px;
+    padding-bottom: 48px;
+  }
+}

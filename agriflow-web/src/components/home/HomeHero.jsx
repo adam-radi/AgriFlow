@@ -36,10 +36,25 @@ export default function HomeHero() {
                         borderRadius: "clamp(20px, 2.5vw, 32px)",
                         overflow: "hidden",
                         border: "1px solid rgba(226, 233, 227, 0.9)",
-                        boxShadow: "0 18px 45px rgba(21, 55, 47, 0.1)",
+                        boxShadow: "0 20px 50px rgba(21, 55, 47, 0.14)",
                         backgroundColor: "#15372F",
                     }}
                 >
+                    {/* Liseré supérieur discret (lmsa khfifa 60/30/10) */}
+                    <div
+                        aria-hidden="true"
+                        style={{
+                            position: "absolute",
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            height: "3px",
+                            zIndex: 3,
+                            background:
+                                "linear-gradient(90deg, #15372F 0%, var(--af-accent-light, #F2B84B) 50%, #398565 100%)",
+                        }}
+                    />
+
                     {/* Photographie agricole de fond */}
                     <img
                         src={heroImg}
@@ -105,7 +120,7 @@ export default function HomeHero() {
 
                         {/* Contenu inférieur : Titre, sous-titre, actions directes */}
                         <Row className="align-items-end justify-content-between g-4 w-100 mx-0 af-hero-row">
-                            <Col lg={8} xl={7} className="px-0 af-hero-copy">
+                            <Col lg={8} xl={6} className="px-0 af-hero-copy">
                                 <h1
                                     className="fw-bold text-white mb-3 af-hero-title"
                                     style={{

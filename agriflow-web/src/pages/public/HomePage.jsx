@@ -8,6 +8,7 @@ import HomeAbout from "../../components/home/HomeAbout";
 import HomeFarmerSection from "../../components/home/HomeFarmerSection";
 import HomeBuyerSection from "../../components/home/HomeBuyerSection";
 import HomeContact from "../../components/home/HomeContact";
+import "./HomePage.css";
 
 /**
  * HomePage — AgriFlow Public Home Page (Modernized AgTech UI/UX)
