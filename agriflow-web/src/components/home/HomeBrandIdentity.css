@@ -1,380 +1,409 @@
 /* ==========================================================================
-   AGRIFLOW — HOME BRAND IDENTITY (Section 2 : Circuit Graphique + Cartes B2B)
+   AGRIFLOW — SECTION 02 : CIRCUIT PRODUCTEUR -> AGRIFLOW -> ACHETEUR PRO
+   Règle 60 / 30 / 10 :
+   - 60% : #ffffff & --af-canvas (#f6f8f5)
+   - 30% : #15372f, #194638, #398565, #e8f2ec
+   - 10% : --af-accent (#d99b26)
+   Hauteur compacte (< 100vh), responsive Desktop / Tablet / Mobile.
    ========================================================================== */
 
 #brand-identity.af-bi {
-  background-color: #ffffff;
-  padding: 80px 0 88px;
+  background-color: var(--af-surface, #ffffff);
+  padding: clamp(44px, 6.5vh, 72px) 0;
+  border-top: 1px solid var(--af-border, #e2e9e3);
   border-bottom: 1px solid var(--af-border, #e2e9e3);
   overflow-x: clip;
 }
 
-/* ── 1. Header ────────────────────────────────────────────────────────────── */
-.af-bi-header {
+/* ── En-tête compact ────────────────────────────────────────────────────── */
+.af-bi__header {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 44px;
+  max-width: 640px;
+  margin: 0 auto clamp(28px, 4vh, 42px);
 }
 
-.af-bi-eyebrow {
+.af-bi__eyebrow {
   display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: var(--af-green-50, #f3f8f4);
+  padding: 5px 14px;
+  border-radius: var(--af-radius-pill, 999px);
+  background-color: var(--af-green-100, #e8f2ec);
   border: 1px solid var(--af-border, #e2e9e3);
-  color: var(--af-green-700, #2d7356);
-  font-size: 0.74rem;
+  color: var(--af-green-900, #194638);
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-#brand-identity .af-bi-title {
-  color: var(--af-green-950, #15372f);
-  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
   margin-bottom: 12px;
 }
 
-.af-bi-subtitle {
-  color: var(--af-ink-600, #65736b);
-  font-size: 1rem;
-  line-height: 1.65;
+.af-bi__title {
+  margin: 0 0 10px;
+  color: var(--af-green-950, #15372f);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
-/* ── 2. Circuit Graphique ─────────────────────────────────────────────────── */
-.af-bi-circuit {
+.af-bi__subtitle {
+  margin: 0;
+  color: var(--af-ink-600, #65736b);
+  font-size: clamp(0.92rem, 1.1vw, 1rem);
+  line-height: 1.55;
+}
+
+/* ── Scène du circuit horizontal ────────────────────────────────────────── */
+.af-bi__stage {
   display: grid;
-  grid-template-columns: 1fr auto 1.08fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(220px, 0.78fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: clamp(20px, 2.8vw, 32px);
+  border-radius: 26px;
+  background-color: var(--af-canvas, #f6f8f5);
+  border: 1px solid var(--af-border, #e2e9e3);
+}
+
+/* ── Acteurs (Agriculteur & Client Pro) ─────────────────────────────────── */
+.af-bi__actor {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 20px;
+  background-color: var(--af-surface, #ffffff);
+  border: 1px solid var(--af-border, #e2e9e3);
+  box-shadow: var(--af-shadow-sm, 0 2px 8px rgb(25 45 34 / 6%));
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.af-bi__actor:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--af-shadow-md, 0 8px 24px rgb(25 45 34 / 8%));
+  border-color: var(--af-border-strong, #cbd7ce);
+}
+
+.af-bi__actor--buyer {
+  border-top: 3px solid var(--af-green-600, #398565);
+}
+
+.af-bi__actor--farmer {
+  border-top: 3px solid var(--af-green-950, #15372f);
+}
+
+.af-bi__actor-head {
+  display: flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(135deg, #f6f8f5 0%, #eef5f0 100%);
-  border: 1px solid var(--af-border, #e2e9e3);
-  border-radius: 28px;
-  padding: 28px 24px;
-  margin-bottom: 36px;
 }
 
-.af-bi-node {
-  min-width: 0;
-  background-color: #ffffff;
-  border: 1px solid var(--af-border, #e2e9e3);
-  border-radius: 20px;
-  padding: 22px 18px;
-  text-align: center;
-  box-shadow: 0 8px 22px rgba(21, 55, 47, 0.05);
-  transition: transform 200ms ease, box-shadow 200ms ease;
+.af-bi__actor-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.af-bi-node:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(21, 55, 47, 0.09);
-}
-
-.af-bi-node--hub {
-  background: linear-gradient(145deg, #15372f 0%, #1d4d3f 100%);
-  border-color: #15372f;
-  box-shadow: 0 16px 36px rgba(21, 55, 47, 0.22);
-}
-
-.af-bi-node__icon {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 12px;
-  border-radius: 16px;
+.af-bi__actor-icon--farmer {
   background-color: var(--af-green-100, #e8f2ec);
-  color: var(--af-green-700, #2d7356);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--af-green-900, #194638);
 }
 
-.af-bi-hub-ring {
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 12px;
-  border-radius: 18px;
-  background-color: #ffffff;
-  padding: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 6px rgba(167, 243, 208, 0.16);
+.af-bi__actor-icon--buyer {
+  background-color: var(--af-green-950, #15372f);
+  color: #ffffff;
 }
 
-.af-bi-hub-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.af-bi-node__step {
+.af-bi__step {
+  display: block;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--af-green-600, #398565);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
-.af-bi-node__step--light {
-  color: var(--af-accent-light, #f2b84b);
-}
-
-.af-bi-node__title {
+.af-bi__actor-title {
+  margin: 0;
   color: var(--af-green-950, #15372f);
   font-size: 1.05rem;
   font-weight: 800;
-  margin-bottom: 6px;
+  line-height: 1.25;
 }
 
-.af-bi-node__title--light {
-  color: #ffffff !important;
-}
-
-.af-bi-node__title--light span {
-  color: #a7f3d0;
-}
-
-.af-bi-node__desc {
-  color: var(--af-ink-600, #65736b);
-  font-size: 0.82rem;
+.af-bi__actor-desc {
+  margin: 0;
+  color: var(--af-ink-700, #4b5a52);
+  font-size: 0.88rem;
   line-height: 1.5;
 }
 
-.af-bi-node__desc--light {
-  color: #d1e3da;
+.af-bi__actor-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--af-radius-pill, 999px);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-/* Connecteurs animés */
-.af-bi-connector {
+.af-bi__actor-cta--farmer {
+  background-color: var(--af-green-950, #15372f);
+  color: #ffffff;
+}
+
+.af-bi__actor-cta--farmer:hover,
+.af-bi__actor-cta--farmer:focus-visible {
+  background-color: var(--af-green-900, #194638);
+  color: #ffffff;
+}
+
+.af-bi__actor-cta--farmer .af-bi__cta-arrow {
+  color: var(--af-accent-light, #f2b84b);
+}
+
+.af-bi__actor-cta--buyer {
+  background-color: var(--af-accent-bg, #fdf6e7);
+  color: var(--af-green-950, #15372f);
+  border: 1px solid var(--af-accent-border, #f3dfb1);
+}
+
+.af-bi__actor-cta--buyer:hover,
+.af-bi__actor-cta--buyer:focus-visible {
+  background-color: var(--af-accent-light, #f2b84b);
+  border-color: var(--af-accent, #d99b26);
+  color: var(--af-green-950, #15372f);
+}
+
+.af-bi__cta-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+
+.af-bi__actor-cta:hover .af-bi__cta-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Connecteurs graphiques ─────────────────────────────────────────────── */
+.af-bi__link {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 108px;
   gap: 6px;
+  min-width: 112px;
+  padding: 0 2px;
 }
 
-.af-bi-connector__line {
+.af-bi__link-line {
   position: absolute;
   left: 0;
-  right: 16px;
+  right: 14px;
   top: 50%;
   height: 2px;
-  border-top: 2px dashed #398565;
+  border-top: 2px dashed var(--af-green-600, #398565);
   opacity: 0.45;
   z-index: 0;
 }
 
-.af-bi-connector__pill {
+.af-bi__link-tag {
   position: relative;
   z-index: 1;
-  background-color: var(--af-accent-bg, #fdf6e7);
-  border: 1px solid var(--af-accent-border, #f3dfb1);
-  color: var(--af-accent-hover, #b87d14);
+  background-color: var(--af-surface, #ffffff);
+  border: 1px solid var(--af-border-strong, #cbd7ce);
+  color: var(--af-green-900, #194638);
   font-size: 0.68rem;
   font-weight: 700;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--af-radius-pill, 999px);
   white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(21, 55, 47, 0.06);
 }
 
-.af-bi-connector__arrow {
+.af-bi__link-chevron {
   position: relative;
   z-index: 1;
-  color: #398565;
-  flex-shrink: 0;
-  background-color: #eef5f0;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
+  background-color: var(--af-canvas, #f6f8f5);
+  color: var(--af-green-600, #398565);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-/* ── 3. Dual Cards ────────────────────────────────────────────────────────── */
-.af-bi-card {
-  height: 100%;
-  border-radius: 24px;
-  padding: 32px;
+/* ── Pivot central AgriFlow ─────────────────────────────────────────────── */
+.af-bi__hub {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.af-bi-card--light {
-  background-color: var(--af-canvas, #f6f8f5);
-  border: 1px solid var(--af-border, #e2e9e3);
-}
-
-.af-bi-card--dark {
-  background: linear-gradient(155deg, #15372f 0%, #1d4d3f 100%);
-  border: 1px solid #15372f;
+  align-items: center;
+  text-align: center;
+  padding: 22px 18px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, var(--af-green-950, #15372f) 0%, var(--af-green-900, #194638) 100%);
+  border: 2px solid var(--af-accent, #d99b26);
+  box-shadow: 0 14px 32px rgba(21, 55, 47, 0.18);
   color: #ffffff;
 }
 
-.af-bi-card__top {
-  display: flex;
+.af-bi__hub-emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  padding: 8px;
+  margin-bottom: 10px;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+  justify-content: center;
+  box-shadow: 0 0 0 4px rgba(242, 184, 75, 0.22);
 }
 
-.af-bi-card__kicker {
-  font-size: 0.74rem;
+.af-bi__hub-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.af-bi__hub-kicker {
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--af-green-600, #398565);
+  color: var(--af-accent-light, #f2b84b);
+  margin-bottom: 3px;
 }
 
-.af-bi-card__kicker--light {
-  color: #a7f3d0;
-}
-
-.af-bi-card__badge {
-  background-color: #ffffff;
-  border: 1px solid var(--af-border, #e2e9e3);
-  color: var(--af-green-950, #15372f);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 999px;
-}
-
-.af-bi-card__badge--light {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+.af-bi__hub-title {
+  margin: 0 0 6px;
   color: #ffffff;
-}
-
-.af-bi-card__title {
-  color: var(--af-green-950, #15372f);
-  font-size: 1.4rem;
+  font-size: 1.08rem;
   font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 10px;
 }
 
-.af-bi-card__title--light {
-  color: #ffffff !important;
+.af-bi__hub-title span {
+  color: var(--af-green-100, #e8f2ec);
 }
 
-.af-bi-card__desc {
-  color: var(--af-ink-600, #65736b);
-  font-size: 0.92rem;
-  line-height: 1.6;
-  margin-bottom: 18px;
+.af-bi__hub-desc {
+  margin: 0;
+  color: #d6e6dd;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  max-width: 22ch;
 }
 
-.af-bi-card__desc--light {
-  color: #d1e3da;
-}
-
-.af-bi-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.af-bi-tags span {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--af-green-900, #194638);
-  background-color: #ffffff;
-  border: 1px solid var(--af-border, #e2e9e3);
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-.af-bi-tags--dark span {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #e8f2ec;
-}
-
-.af-bi-card__footer {
-  padding-top: 16px;
-  border-top: 1px solid var(--af-border, #e2e9e3);
-}
-
-.af-bi-card__footer--dark {
-  border-top-color: rgba(255, 255, 255, 0.12);
-}
-
-.af-bi-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 160ms ease, background-color 160ms ease;
-}
-
-.af-bi-cta:hover {
-  transform: translateY(-2px);
-}
-
-.af-bi-cta--dark {
-  background-color: #15372f;
-  color: #ffffff !important;
-}
-
-.af-bi-cta--light {
-  background-color: #ffffff;
-  color: #15372f !important;
-}
-
-/* ── LAPTOP COMPACT (992px – 1199px) ──────────────────────────────────────── */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  .af-bi-circuit {
-    padding: 22px 16px;
-    gap: 8px;
+/* ── Laptop (992px – 1199px, ex. 1024px) ────────────────────────────────── */
+@media (max-width: 1199.98px) {
+  .af-bi__stage {
+    grid-template-columns: minmax(0, 1fr) auto minmax(190px, 0.72fr) auto minmax(0, 1fr);
+    padding: 18px 16px;
+    gap: 6px;
   }
 
-  .af-bi-node {
-    padding: 18px 12px;
+  .af-bi__actor {
+    padding: 18px 16px;
   }
 
-  .af-bi-connector {
-    min-width: 78px;
+  .af-bi__link {
+    min-width: 84px;
+  }
+
+  .af-bi__link-tag {
+    font-size: 0.64rem;
+    padding: 3px 8px;
   }
 }
 
-/* ── TABLETTE & MOBILE (<= 991.98px) ──────────────────────────────────────── */
+/* ── Tablette & Mobile (<= 991.98px) — Circuit vertical ─────────────────── */
 @media (max-width: 991.98px) {
   #brand-identity.af-bi {
-    padding: 56px 0;
+    padding: 44px 0;
   }
 
-  .af-bi-circuit {
+  .af-bi__stage {
     grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 18px 14px;
+    gap: 8px;
+    padding: 18px;
     border-radius: 22px;
   }
 
-  .af-bi-connector {
+  .af-bi__link {
     min-width: 0;
     padding: 6px 0;
+    justify-content: center;
   }
 
-  .af-bi-connector__line {
+  .af-bi__link-line {
     display: none;
   }
 
-  .af-bi-connector__arrow {
+  .af-bi__link-chevron {
     transform: rotate(90deg);
   }
 
-  .af-bi-card {
-    padding: 24px 20px;
+  .af-bi__hub {
+    padding: 18px 16px;
+  }
+
+  .af-bi__hub-desc {
+    max-width: none;
+  }
+}
+
+/* ── Mobile compact (<= 575.98px — 360 · 375 · 390) ─────────────────────── */
+@media (max-width: 575.98px) {
+  #brand-identity.af-bi {
+    padding: 34px 0;
+  }
+
+  .af-bi__header {
+    margin-bottom: 20px;
+  }
+
+  .af-bi__title {
+    font-size: 1.48rem;
+  }
+
+  .af-bi__subtitle {
+    font-size: 0.88rem;
+  }
+
+  .af-bi__stage {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .af-bi__actor {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .af-bi__actor-cta {
+    font-size: 0.82rem;
+  }
+}
+
+/* ── Accessibilité ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  .af-bi__actor,
+  .af-bi__actor-cta,
+  .af-bi__cta-arrow {
+    transition: none;
   }
 }

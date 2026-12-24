@@ -1,206 +1,375 @@
 /* ==========================================================================
-   AGRIFLOW — HOME HERO SECTION (Part 02)
-   Fichier dédié au Hero de la page Home (HomeHero.jsx).
-   RESPONSIVE MOBILE & TABLET UNIQUEMENT :
-   ce fichier ne contient QUE des media queries (aucune règle de base), et
-   toutes les règles sont préfixées par #hero. Le rendu Desktop (>= 992px)
-   reste donc piloté à 100% par les styles inline du composant et n'est
-   pas modifié.
-   Palette : #15372F · #194638 · #398565 · #E8F2EC · #F6F8F5 · #FFFFFF
-   Breakpoints testés : 360 · 375 · 390 · 430 · 768 · 820 · 1280 · 1440
+   AGRIFLOW — HOME HERO SECTION
+   Direction artistique : éditorial B2B clair (règle 60 / 30 / 10)
+   - 60% : --af-canvas (#f6f8f5) & --af-surface (#ffffff)
+   - 30% : --af-green-950 (#15372f), --af-green-900 (#194638),
+           --af-green-600 (#398565), --af-green-100 (#e8f2ec)
+   - 10% : --af-accent (#d99b26)
+   Breakpoints : 1440 · 1280 · 1024 · 768 · 390 · 375 · 360
    ========================================================================== */
 
-/* ── 1. MOBILE — 360 · 375 · 390 · 430 ─────────────────────────────────── */
+.af-hero {
+  background-color: var(--af-canvas, #f6f8f5);
+  padding: clamp(18px, 3vh, 36px) 0 clamp(24px, 4vh, 44px);
+  overflow-x: clip;
+}
+
+.af-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+  min-height: clamp(460px, calc(100dvh - 156px), 580px);
+}
+
+/* ── Colonne éditoriale ─────────────────────────────────────────────────── */
+.af-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  animation: afHeroFadeUp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.af-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--af-radius-pill, 999px);
+  background-color: var(--af-green-100, #e8f2ec);
+  border: 1px solid var(--af-border-strong, #cbd7ce);
+  color: var(--af-green-950, #15372f);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.af-hero__eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--af-accent, #d99b26);
+  flex-shrink: 0;
+}
+
+.af-hero__title {
+  margin: 0 0 clamp(12px, 1.8vh, 18px);
+  color: var(--af-green-950, #15372f);
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+
+.af-hero__subtitle {
+  margin: 0 0 clamp(20px, 2.8vh, 30px);
+  color: var(--af-ink-700, #4b5a52);
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  line-height: 1.6;
+  max-width: 54ch;
+}
+
+/* ── Actions / CTA ──────────────────────────────────────────────────────── */
+.af-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+
+.af-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--af-radius-pill, 999px);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.af-hero__cta--primary {
+  background-color: var(--af-green-950, #15372f);
+  color: #ffffff;
+  border: 1px solid var(--af-green-950, #15372f);
+  box-shadow: 0 10px 24px rgba(21, 55, 47, 0.16);
+}
+
+.af-hero__cta--primary:hover,
+.af-hero__cta--primary:focus-visible {
+  background-color: var(--af-green-900, #194638);
+  border-color: var(--af-green-900, #194638);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(21, 55, 47, 0.22);
+}
+
+.af-hero__cta-arrow {
+  color: var(--af-accent-light, #f2b84b);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.af-hero__cta--primary:hover .af-hero__cta-arrow {
+  transform: translateX(3px);
+}
+
+.af-hero__cta--secondary {
+  background-color: var(--af-surface, #ffffff);
+  color: var(--af-green-950, #15372f);
+  border: 1px solid var(--af-border-strong, #cbd7ce);
+}
+
+.af-hero__cta--secondary:hover,
+.af-hero__cta--secondary:focus-visible {
+  background-color: var(--af-green-50, #f3f8f4);
+  border-color: var(--af-accent, #d99b26);
+  color: var(--af-green-950, #15372f);
+  transform: translateY(-1px);
+}
+
+/* ── Mention Garantie sobre (sans carte flottante) ───────────────────────── */
+.af-hero__assurance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--af-border, #e2e9e3);
+  max-width: 540px;
+}
+
+.af-hero__assurance-label {
+  color: var(--af-accent-hover, #b87d14);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.af-hero__assurance-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--af-border-strong, #cbd7ce);
+  flex-shrink: 0;
+}
+
+.af-hero__assurance-text {
+  color: var(--af-ink-600, #65736b);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* ── Colonne visuelle asymétrique ───────────────────────────────────────── */
+.af-hero__media {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 12px 12px 0;
+  animation: afHeroFadeUp 460ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.af-hero__backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 24px;
+  left: 24px;
+  border-radius: 28px 28px 28px 88px;
+  background-color: var(--af-green-100, #e8f2ec);
+  border: 1px solid var(--af-border, #e2e9e3);
+  z-index: 0;
+}
+
+.af-hero__frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(350px, 56vh, 500px);
+  border-radius: 24px 24px 24px 80px;
+  overflow: hidden;
+  background-color: var(--af-green-950, #15372f);
+  border: 1px solid rgba(21, 55, 47, 0.1);
+  box-shadow: 0 20px 44px rgba(21, 55, 47, 0.12);
+}
+
+.af-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+@keyframes afHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Laptop (992px – 1199px, ex. 1024px) ────────────────────────────────── */
+@media (max-width: 1199.98px) {
+  .af-hero__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+    min-height: clamp(420px, calc(100dvh - 150px), 520px);
+  }
+
+  .af-hero__title {
+    font-size: clamp(1.9rem, 3.1vw, 2.55rem);
+  }
+
+  .af-hero__frame {
+    height: clamp(320px, 50vh, 430px);
+    border-radius: 22px 22px 22px 64px;
+  }
+
+  .af-hero__backdrop {
+    border-radius: 24px 24px 24px 70px;
+  }
+}
+
+/* ── Tablette (768px – 991px) ───────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+  .af-hero {
+    padding: 14px 0 28px;
+  }
+
+  .af-hero__grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 24px;
+  }
+
+  .af-hero__title {
+    font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+    max-width: 22ch;
+  }
+
+  .af-hero__media {
+    padding: 8px 8px 8px 0;
+  }
+
+  .af-hero__frame {
+    height: clamp(240px, 34vh, 320px);
+    border-radius: 20px 20px 20px 56px;
+  }
+
+  .af-hero__backdrop {
+    bottom: 16px;
+    left: 16px;
+    border-radius: 22px 22px 22px 62px;
+  }
+}
+
+/* ── Mobile (360px · 375px · 390px – < 768px) ──────────────────────────── */
 @media (max-width: 767.98px) {
-  #hero {
-    max-height: none !important;
-    padding: 4px 0 16px !important;
-    overflow-x: clip !important;
+  .af-hero {
+    padding: 10px 0 22px;
   }
 
-  /* Cadre : tient dans l'écran du téléphone sans dépasser */
-  #hero .af-hero-frame {
-    height: auto !important;
-    max-height: calc(100dvh - 88px) !important;
-    min-height: 0 !important;
-    border-radius: 20px !important;
+  .af-hero__grid {
+    gap: 18px;
   }
 
-  /* Voile dégradé compact et équilibré */
-  #hero .af-hero-overlay {
-    position: relative !important;
-    inset: auto !important;
-    min-height: 360px !important;
-    max-height: calc(100dvh - 88px) !important;
-    padding: 16px 16px 18px !important;
-    gap: 16px !important;
+  .af-hero__eyebrow {
+    font-size: 0.68rem;
+    padding: 5px 12px;
+    margin-bottom: 12px;
   }
 
-  /* Gouttières resserrées */
-  #hero .af-hero-row {
-    --bs-gutter-x: 0.75rem !important;
+  .af-hero__title {
+    font-size: clamp(1.55rem, 6.4vw, 1.95rem);
+    line-height: 1.12;
+    margin-bottom: 10px;
   }
 
-  /* Badge supérieur compact */
-  #hero .af-hero-badge {
-    padding: 4px 10px !important;
-    font-size: 0.66rem !important;
-    letter-spacing: 0.05em !important;
-    max-width: 100%;
+  .af-hero__subtitle {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
   }
 
-  /* Titre : proportionné pour petit écran */
-  #hero .af-hero-title {
-    font-size: clamp(1.3rem, 5.4vw, 1.7rem) !important;
-    line-height: 1.15 !important;
-    letter-spacing: -0.025em !important;
-    margin-bottom: 8px !important;
+  .af-hero__actions {
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 14px;
   }
 
-  /* Description : concise (3 lignes max) */
-  #hero .af-hero-lead {
-    max-width: none !important;
-    font-size: 0.84rem !important;
-    line-height: 1.45 !important;
-    margin-bottom: 12px !important;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .af-hero__cta {
+    flex: 1 1 calc(50% - 5px);
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.86rem;
   }
 
-  /* CTA : boutons compacts côte à côte (ou empilés sous 400px) */
-  #hero .af-hero-actions {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: stretch !important;
-    gap: 8px !important;
+  .af-hero__assurance {
+    padding-top: 10px;
+    gap: 4px 8px;
   }
 
-  #hero .af-hero-btn {
-    flex: 1 1 calc(50% - 4px) !important;
-    width: auto !important;
-    min-height: 42px !important;
-    justify-content: center !important;
-    padding: 0.55rem 0.85rem !important;
-    font-size: 0.82rem !important;
-    white-space: nowrap;
+  .af-hero__assurance-text {
+    font-size: 0.8rem;
+  }
+
+  .af-hero__media {
+    padding: 0;
+  }
+
+  .af-hero__backdrop {
+    display: none;
+  }
+
+  .af-hero__frame {
+    height: clamp(190px, 28vh, 230px);
+    border-radius: 18px;
+    box-shadow: 0 12px 26px rgba(21, 55, 47, 0.1);
   }
 }
 
 @media (max-width: 399.98px) {
-  #hero .af-hero-overlay {
-    min-height: 340px !important;
-    padding: 14px !important;
+  .af-hero__actions {
+    flex-direction: column;
   }
 
-  #hero .af-hero-actions {
-    flex-direction: column !important;
-  }
-
-  #hero .af-hero-btn {
-    flex: 1 1 auto !important;
-    width: 100% !important;
-    min-height: 40px !important;
+  .af-hero__cta {
+    width: 100%;
+    flex: 1 1 auto;
   }
 }
 
-/* ── 2. TABLETTE — 768 · 820 ───────────────────────────────────────────── */
-@media (min-width: 768px) and (max-width: 991.98px) {
-  #hero {
-    max-height: none !important;
+/* ── Accessibilité : réduction des animations ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .af-hero__content,
+  .af-hero__media {
+    animation: none;
   }
 
-  /* Cadre : hauteur équilibrée, ni la composition Desktop
-     (calc(100vh - 120px)) ni la pile Mobile n'est reprise telle quelle */
-  #hero .af-hero-frame {
-    height: clamp(560px, 76vh, 700px) !important;
-    max-height: none !important;
-    min-height: 560px !important;
-  }
-
-  #hero .af-hero-overlay {
-    padding: 30px 30px 34px !important;
-  }
-
-  /* Deux colonnes : contenu éditorial + carte Garantie AgriFlow */
-  #hero .af-hero-copy {
-    width: 60% !important;
-  }
-
-  /* Surcharge de .d-none (utilitaire Bootstrap en !important) :
-     la carte Garantie est visible dès 768px */
-  #hero .af-hero-row .af-hero-guarantee {
-    display: flex !important;
-    width: 40% !important;
-  }
-
-  /* Titre : hiérarchie renforcée par rapport au Mobile */
-  #hero .af-hero-title {
-    font-size: clamp(2.1rem, 4.6vw, 3rem) !important;
-    line-height: 1.14 !important;
-  }
-
-  #hero .af-hero-lead {
-    font-size: 1.02rem !important;
-    line-height: 1.62 !important;
-  }
-
-  /* CTA : alignés sur une ligne quand la place le permet,
-     pleine largeur de colonne sinon (pas de débordement) */
-  #hero .af-hero-actions {
-    gap: 14px !important;
-  }
-
-  #hero .af-hero-btn {
-    flex: 1 1 auto !important;
-    justify-content: center !important;
-    min-height: 50px !important;
-  }
-}
-
-/* ── 3. LAPTOP & DESKTOP (>= 992px) — pas de clipping vertical ──────────── */
-@media (min-width: 992px) {
-  #hero {
-    max-height: none !important;
-  }
-
-  #hero .af-hero-frame {
-    height: auto !important;
-    max-height: none !important;
-    min-height: clamp(480px, calc(100vh - 120px), 680px) !important;
-  }
-
-  #hero .af-hero-overlay {
-    position: relative !important;
-    inset: auto !important;
-    min-height: clamp(480px, calc(100vh - 120px), 680px) !important;
-    gap: 24px;
-  }
-
-  #hero .af-hero-copy,
-  #hero .af-hero-guarantee {
-    min-width: 0;
-  }
-}
-
-/* ── 4. LAPTOP COMPACT (992px – 1199px, ex. 1000px / 1024px) ────────────── */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  #hero .af-hero-overlay {
-    padding: clamp(22px, 3vw, 34px) !important;
-  }
-
-  #hero .af-hero-title {
-    font-size: clamp(1.85rem, 3.1vw, 2.55rem) !important;
-  }
-
-  #hero .af-hero-lead {
-    font-size: 0.96rem !important;
-    margin-bottom: 1.25rem !important;
-  }
-
-  #hero .af-hero-btn {
-    padding: 0.72rem 1.25rem !important;
-    font-size: 0.9rem !important;
+  .af-hero__cta,
+  .af-hero__cta-arrow {
+    transition: none;
   }
 }
