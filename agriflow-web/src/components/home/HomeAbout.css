@@ -1,260 +1,336 @@
 /* ==========================================================================
-   AGRIFLOW — SECTION 04 : NOTRE MISSION (Editorial Minimalist Diptych)
-   Règle 60 / 30 / 10 :
-   - 60% : --af-canvas (#f6f8f5) & --af-surface (#ffffff)
-   - 30% : --af-green-950 (#15372f), --af-green-900 (#194638),
-           --af-green-600 (#398565), --af-green-100 (#e8f2ec)
-   - 10% : --af-accent (#d99b26)
-   Hauteur compacte (< 100vh), simple, unique et premium.
+   AGRIFLOW — HOME ABOUT / NOTRE MISSION (Editorial Showcase + Floating Stats)
    ========================================================================== */
 
 #about.af-about {
-  background-color: var(--af-canvas, #f6f8f5);
-  padding: clamp(44px, 6.5vh, 72px) 0;
+  background-color: #ffffff;
+  padding: 44px 0;
   border-top: 1px solid var(--af-border, #e2e9e3);
   border-bottom: 1px solid var(--af-border, #e2e9e3);
   overflow-x: clip;
 }
 
-/* ── 1. Manifeste en tête ───────────────────────────────────────────────── */
-.af-about__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: end;
-  gap: clamp(24px, 4vw, 56px);
-  padding-bottom: clamp(24px, 3.5vh, 36px);
-  margin-bottom: clamp(24px, 3.5vh, 36px);
-  border-bottom: 1px solid var(--af-border, #e2e9e3);
+@media (min-width: 992px) {
+  #about.af-about {
+    display: flex;
+    align-items: center;
+  }
 }
 
-.af-about__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--af-green-900, #194638);
+/* ── 1. Header Row ────────────────────────────────────────────────────────── */
+.af-about-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.af-about-header__copy {
+  max-width: 680px;
+}
+
+.af-about-eyebrow {
+  display: inline-block;
+  color: var(--af-green-600, #398565);
   font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
-.af-about__eyebrow-bar {
-  width: 22px;
-  height: 3px;
-  border-radius: 999px;
-  background-color: var(--af-accent, #d99b26);
+#about .af-about-title {
+  color: var(--af-green-950, #15372f);
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.af-about-title__accent {
+  color: var(--af-green-600, #398565);
+}
+
+#about .af-about-lead {
+  color: var(--af-ink-600, #65736b);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.af-about-header__cta {
   flex-shrink: 0;
 }
 
-.af-about__title {
-  margin: 0;
-  color: var(--af-green-950, #15372f);
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  max-width: 16ch;
-}
-
-.af-about__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.af-about__lead {
-  margin: 0;
-  color: var(--af-ink-700, #4b5a52);
-  font-size: clamp(0.96rem, 1.15vw, 1.06rem);
-  line-height: 1.62;
-  max-width: 50ch;
-}
-
-.af-about__cta {
+.af-about-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: var(--af-radius-pill, 999px);
-  background-color: var(--af-green-950, #15372f);
-  color: #ffffff;
-  font-size: 0.9rem;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background-color: var(--af-green-600, #398565);
+  color: #ffffff !important;
+  font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(21, 55, 47, 0.14);
-  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 8px 20px rgba(57, 133, 101, 0.25);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  white-space: nowrap;
 }
 
-.af-about__cta:hover,
-.af-about__cta:focus-visible {
-  background-color: var(--af-green-900, #194638);
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(21, 55, 47, 0.2);
+.af-about-btn:hover {
+  background-color: var(--af-green-950, #15372f);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(21, 55, 47, 0.22);
 }
 
-.af-about__cta-arrow {
-  color: var(--af-accent-light, #f2b84b);
-  font-size: 1.06rem;
-  line-height: 1;
-  transition: transform 180ms ease;
+/* ── 2. Asymmetric Visual Showcase ────────────────────────────────────────── */
+.af-about-showcase {
+  margin-bottom: 22px;
 }
 
-.af-about__cta:hover .af-about__cta-arrow {
-  transform: translateX(3px);
+.af-about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* ── 2. Diptyque visuel asymétrique ─────────────────────────────────────── */
-.af-about__diptych {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: clamp(18px, 2.4vw, 28px);
-  align-items: stretch;
-}
-
-.af-about__media {
-  height: clamp(230px, 34vh, 300px);
-  border-radius: 22px;
+.af-about-side__media {
+  width: 100%;
+  height: 150px;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--af-border, #e2e9e3);
-  background-color: var(--af-green-100, #e8f2ec);
+  box-shadow: 0 8px 22px rgba(21, 55, 47, 0.06);
 }
 
-.af-about__img {
+.af-about-side__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.af-about__signature {
+.af-about-brand {
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(22px, 2.6vw, 30px);
-  border-radius: 22px;
-  background-color: var(--af-surface, #ffffff);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background-color: var(--af-canvas, #f6f8f5);
   border: 1px solid var(--af-border, #e2e9e3);
-  border-top: 3px solid var(--af-accent, #d99b26);
-  box-shadow: var(--af-shadow-sm, 0 2px 8px rgb(25 45 34 / 6%));
 }
 
-.af-about__sig-logo {
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background-color: var(--af-green-50, #f3f8f4);
-  border: 1px solid var(--af-border, #e2e9e3);
-  display: inline-flex;
+.af-about-brand__logo {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid var(--af-border, #e2e9e3);
 }
 
-.af-about__sig-kicker {
-  display: block;
+.af-about-brand__title {
+  color: var(--af-green-950, #15372f);
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.af-about-brand__title span {
   color: var(--af-green-600, #398565);
+}
+
+.af-about-brand__desc {
+  color: var(--af-ink-600, #65736b);
+  font-size: 0.8rem;
+  line-height: 1.42;
+}
+
+.af-about-main {
+  display: flex;
+}
+
+.af-about-hero-card {
+  position: relative;
+  width: 100%;
+  min-height: 245px;
+  max-height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--af-border, #e2e9e3);
+  box-shadow: 0 12px 32px rgba(21, 55, 47, 0.08);
+}
+
+.af-about-hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+/* Floating white stats card */
+.af-about-stats-float {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 233, 227, 0.9);
+  border-radius: 16px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 12px 28px rgba(21, 55, 47, 0.16);
+}
+
+.af-about-stat-item__val {
+  color: var(--af-green-950, #15372f);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.af-about-stat-item__lbl {
+  color: var(--af-ink-600, #65736b);
   font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.af-about-stat-divider {
+  width: 1px;
+  height: 30px;
+  background-color: var(--af-border, #e2e9e3);
+}
+
+/* ── 3. Bottom 4-Pillar Strip ─────────────────────────────────────────────── */
+.af-about-pillars {
+  padding-top: 18px;
+  border-top: 1px solid var(--af-border, #e2e9e3);
+}
+
+.af-about-pillar-item {
+  padding: 4px 4px 0;
+}
+
+.af-about-pillar-item__num {
+  color: var(--af-accent-hover, #b87d14);
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.af-about__sig-title {
-  margin: 0 0 8px;
+.af-about-pillar-item__title {
   color: var(--af-green-950, #15372f);
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  line-height: 1.3;
 }
 
-.af-about__sig-title span {
-  color: var(--af-green-600, #398565);
-}
-
-.af-about__sig-desc {
-  margin: 0;
+.af-about-pillar-item__desc {
   color: var(--af-ink-600, #65736b);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   line-height: 1.55;
 }
 
-/* ── Laptop (992px – 1199px, ex. 1024px) ────────────────────────────────── */
-@media (max-width: 1199.98px) {
-  .af-about__title {
-    font-size: clamp(1.7rem, 2.9vw, 2.25rem);
-  }
-
-  .af-about__media {
-    height: clamp(210px, 31vh, 260px);
-  }
-}
-
-/* ── Tablette (768px – 991px) ───────────────────────────────────────────── */
+/* ── TABLETTE (768 - 991px) ───────────────────────────────────────────────── */
 @media (max-width: 991.98px) {
-  #about.af-about {
-    padding: 42px 0;
-  }
-
-  .af-about__top {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-bottom: 22px;
-    margin-bottom: 22px;
-  }
-
-  .af-about__title {
-    max-width: 22ch;
-  }
-
-  .af-about__diptych {
-    grid-template-columns: 1fr;
+  .af-about-header {
+    flex-direction: column;
+    align-items: flex-start;
     gap: 16px;
   }
 
-  .af-about__media {
-    height: 230px;
+  .af-about-hero-card {
+    min-height: 300px;
   }
 }
 
-/* ── Mobile (360px · 375px · 390px – < 768px) ──────────────────────────── */
+/* ── MOBILE (<= 767.98px) ─────────────────────────────────────────────────── */
 @media (max-width: 767.98px) {
   #about.af-about {
-    padding: 34px 0;
+    padding: 48px 0;
   }
 
-  .af-about__title {
-    font-size: clamp(1.5rem, 6.2vw, 1.9rem);
+  .af-about-header {
+    margin-bottom: 24px;
   }
 
-  .af-about__lead {
+  #about .af-about-title {
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+  }
+
+  #about .af-about-lead {
     font-size: 0.9rem;
+    line-height: 1.55;
   }
 
-  .af-about__cta {
-    width: 100%;
-    justify-content: center;
+  .af-about-btn {
+    padding: 10px 20px;
+    font-size: 0.86rem;
   }
 
-  .af-about__media {
-    height: 185px;
+  .af-about-showcase {
+    margin-bottom: 28px;
+  }
+
+  .af-about-side__media {
+    height: 170px;
+    border-radius: 16px;
+  }
+
+  .af-about-brand {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .af-about-hero-card {
+    min-height: 240px;
     border-radius: 18px;
   }
 
-  .af-about__signature {
-    padding: 20px;
-    border-radius: 18px;
+  .af-about-stats-float {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 14px;
+    gap: 12px;
+    justify-content: space-around;
+    border-radius: 14px;
   }
-}
 
-/* ── Accessibilité ──────────────────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .af-about__cta,
-  .af-about__cta-arrow {
-    transition: none;
+  .af-about-stat-item__val {
+    font-size: 1.25rem;
+  }
+
+  .af-about-stat-item__lbl {
+    font-size: 0.7rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .af-about-pillars {
+    padding-top: 20px;
+  }
+
+  .af-about-pillar-item__title {
+    font-size: 0.92rem;
+  }
+
+  .af-about-pillar-item__desc {
+    font-size: 0.8rem;
   }
 }
