@@ -9,7 +9,7 @@ class Product extends Model
 {
     use HasFactory;
     
-    protected $fillable = ['user_id','name','description','base_price','is_available', 'image_path'];
+    protected $fillable = ['user_id','name','description','base_price','is_available', 'image_path', 'image_file_id'];
 
     public function productQuantities(){
         return $this->hasMany(ProductQuantity::class);

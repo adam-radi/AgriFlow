@@ -3,13 +3,17 @@
 namespace App\Services;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use App\Models\Product;
 use App\Models\ProductQuantity;
 use Illuminate\Auth\Access\AuthorizationException;
 
 class ProductService
 {
+    public function __construct(
+        private readonly ImageStorageService $imageStorage = new ImageStorageService()
+    ) {
+    }
+
     public function createProduct(Request $request): Product
     {
         $quantities = $request->input('quantities', []);
@@ -21,16 +25,20 @@ class ProductService
         }
 
         $imagePath = null;
+        $imageFileId = null;
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('products', 'public');
+            $stored = $this->imageStorage->storeProductImage($request->file('image'));
+            $imagePath = $stored['path'];
+            $imageFileId = $stored['file_id'];
         }
 
         $product = Product::create([
-            'name'        => $request->name,
-            'description' => $request->description,
-            'user_id'     => $request->user()->id,
-            'base_price'  => $basePrice,
-            'image_path'  => $imagePath,
+            'name'          => $request->name,
+            'description'   => $request->description,
+            'user_id'       => $request->user()->id,
+            'base_price'    => $basePrice,
+            'image_path'    => $imagePath,
+            'image_file_id' => $imageFileId,
         ]);
 
         if (!empty($quantities)) {
@@ -55,14 +63,33 @@ class ProductService
             'description' => $request->description ?? $product->description,
         ];
 
+        $oldImagePath = $product->image_path;
+        $oldImageFileId = $product->image_file_id;
+        $newImagePath = null;
+
         if ($request->hasFile('image')) {
-            if ($product->image_path) {
-                Storage::disk('public')->delete($product->image_path);
-            }
-            $data['image_path'] = $request->file('image')->store('products', 'public');
+            $stored = $this->imageStorage->storeProductImage($request->file('image'));
+            $newImagePath = $stored['path'];
+            $data['image_path'] = $stored['path'];
+            $data['image_file_id'] = $stored['file_id'];
         }
 
         $product->update($data);
+
+        if ($newImagePath && $oldImagePath && $oldImagePath !== $newImagePath) {
+            $isStillUsed = Product::where('image_path', $oldImagePath)
+                ->where('id', '!=', $product->id)
+                ->exists();
+
+            if (!$isStillUsed) {
+                try {
+                    $this->imageStorage->delete($oldImageFileId, $oldImagePath);
+                    $this->imageStorage->deleteLegacyPublic($oldImagePath);
+                } catch (\Throwable) {
+                    // Ne pas bloquer la mise à jour si la suppression de l'ancienne image échoue.
+                }
+            }
+        }
 
         if ($request->has('quantities')) {
             $quantities = $request->input('quantities', []);
@@ -87,11 +114,22 @@ class ProductService
     {
         $this->authorizeOwnership($request, $product);
 
-        if ($product->image_path) {
-            Storage::disk('public')->delete($product->image_path);
-        }
+        $oldImagePath = $product->image_path;
+        $oldImageFileId = $product->image_file_id;
 
         $product->delete();
+
+        if ($oldImagePath) {
+            $isStillUsed = Product::where('image_path', $oldImagePath)->exists();
+            if (!$isStillUsed) {
+                try {
+                    $this->imageStorage->delete($oldImageFileId, $oldImagePath);
+                    $this->imageStorage->deleteLegacyPublic($oldImagePath);
+                } catch (\Throwable) {
+                    // Ne pas bloquer la suppression du produit.
+                }
+            }
+        }
     }
 
     public function fetchFarmerProduct(Request $request)
