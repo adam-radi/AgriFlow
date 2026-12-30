@@ -1,0 +1,177 @@
+/* ==========================================================================
+   AGRIFLOW — CATALOGUE FILTER BAR (Compact 60/30/10)
+   ========================================================================== */
+
+.af-filter-bar__panel {
+  background-color: var(--af-surface, #ffffff);
+  border: 1px solid var(--af-border, #e2e9e3);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(21, 55, 47, 0.05);
+}
+
+.af-filter-bar__main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Recherche ──────────────────────────────────────────────────────────── */
+.af-filter-bar__search {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--af-canvas, #f6f8f5);
+  border: 1px solid var(--af-border, #e2e9e3);
+  border-radius: 999px;
+  padding: 4px 4px 4px 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.af-filter-bar__search:focus-within {
+  border-color: var(--af-accent, #d99b26);
+  box-shadow: 0 0 0 3px rgba(217, 155, 38, 0.14);
+}
+
+.af-filter-bar__search-icon {
+  color: var(--af-ink-500, #7f8b84);
+  flex-shrink: 0;
+}
+
+.af-filter-bar__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--af-green-950, #15372f);
+  padding: 6px 0;
+}
+
+.af-filter-bar__clear {
+  border: none;
+  background: transparent;
+  color: var(--af-ink-500, #7f8b84);
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.af-filter-bar__submit {
+  border: none;
+  border-radius: 999px;
+  background-color: var(--af-green-950, #15372f);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.af-filter-bar__submit:hover {
+  background-color: var(--af-green-900, #194638);
+}
+
+/* ── Sélecteurs compacts ────────────────────────────────────────────────── */
+.af-filter-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.af-filter-bar__select {
+  width: auto;
+  min-width: 150px;
+  background-color: var(--af-canvas, #f6f8f5);
+  border: 1px solid var(--af-border, #e2e9e3);
+  border-radius: 999px;
+  color: var(--af-green-950, #15372f);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 32px 8px 14px;
+  cursor: pointer;
+}
+
+.af-filter-bar__select:focus {
+  border-color: var(--af-accent, #d99b26);
+  box-shadow: 0 0 0 3px rgba(217, 155, 38, 0.14);
+}
+
+/* ── Barre inférieure ───────────────────────────────────────────────────── */
+.af-filter-bar__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--af-border, #e2e9e3);
+}
+
+.af-filter-bar__chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.af-filter-bar__count {
+  color: var(--af-ink-600, #65736b);
+  font-size: 0.82rem;
+}
+
+.af-filter-bar__count strong {
+  color: var(--af-green-950, #15372f);
+}
+
+.af-filter-bar__active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--af-green-100, #e8f2ec);
+  border: 1px solid var(--af-border-strong, #cbd7ce);
+  color: var(--af-green-950, #15372f);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.af-filter-bar__reset {
+  border: 1px solid var(--af-accent-border, #f3dfb1);
+  background-color: var(--af-accent-bg, #fdf6e7);
+  color: var(--af-accent-hover, #b87d14);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+/* ── Tablette & Mobile (<= 991.98px) ────────────────────────────────────── */
+@media (max-width: 991.98px) {
+  .af-filter-bar__main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .af-filter-bar__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    width: 100%;
+  }
+
+  .af-filter-bar__select {
+    width: 100%;
+    min-width: 0;
+  }
+}

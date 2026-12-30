@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\PurchaseInquiryController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\VerificationController;
+use App\Http\Controllers\Api\ContactController;
 
 /*
 |--------------------------------------------------------------------------
@@ -49,6 +50,7 @@ Route::prefix('auth')->group(function () {
 
 Route::get('/public/products', [PublicController::class, 'products']);
 Route::get('/public/products/{id}', [PublicController::class, 'productDetails']);
+Route::post('/public/contact', [ContactController::class, 'send'])->middleware('throttle:5,1');
 
 /*
 |--------------------------------------------------------------------------

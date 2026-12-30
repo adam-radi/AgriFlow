@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import axiosClient from "../../api/axiosClient";
+import ENDPOINTS from "../../api/endpoints";
 import "./HomeContact.css";
 
 /**
@@ -15,23 +17,40 @@ export default function HomeContact() {
         message: "",
     });
     const [sent, setSent] = useState(false);
+    const [sending, setSending] = useState(false);
+    const [error, setError] = useState(null);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
         setForm((prev) => ({ ...prev, [name]: value }));
         if (sent) setSent(false);
+        if (error) setError(null);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-        setSent(true);
-        setForm({
-            name: "",
-            email: "",
-            role: "Acheteur Professionnel",
-            message: "",
-        });
+
+        setSending(true);
+        setError(null);
+
+        try {
+            await axiosClient.post(ENDPOINTS.CONTACT, form);
+            setSent(true);
+            setForm({
+                name: "",
+                email: "",
+                role: "Acheteur Professionnel",
+                message: "",
+            });
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                "Impossible d'envoyer le message pour le moment. Veuillez réessayer."
+            );
+        } finally {
+            setSending(false);
+        }
     };
 
     return (
@@ -95,6 +114,20 @@ export default function HomeContact() {
                         {sent && (
                             <div className="af-contact__alert" role="status">
                                 Message envoyé avec succès. Un conseiller AgriFlow vous contactera très prochainement.
+                            </div>
+                        )}
+
+                        {error && (
+                            <div
+                                className="af-contact__alert"
+                                role="alert"
+                                style={{
+                                    backgroundColor: "#FFF0EF",
+                                    color: "#B42318",
+                                    borderColor: "#FECDCA",
+                                }}
+                            >
+                                {error}
                             </div>
                         )}
 
@@ -173,8 +206,8 @@ export default function HomeContact() {
                             </div>
 
                             <div className="pt-1">
-                                <button type="submit" className="af-contact__submit">
-                                    <span>Envoyer la demande</span>
+                                <button type="submit" className="af-contact__submit" disabled={sending}>
+                                    <span>{sending ? "Envoi en cours..." : "Envoyer la demande"}</span>
                                     <span className="af-contact__submit-arrow" aria-hidden="true">→</span>
                                 </button>
                             </div>

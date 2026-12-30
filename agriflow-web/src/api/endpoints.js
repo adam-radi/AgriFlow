@@ -81,6 +81,7 @@ const ENDPOINTS = {
         READ: (id) => `/notifications/${id}/read`,
         READ_ALL: "/notifications/read-all",
     },
+    CONTACT: "/public/contact",
 };
 
 export default ENDPOINTS;

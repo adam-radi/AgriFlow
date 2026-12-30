@@ -16,6 +16,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    'contact_to' => env('MAIL_CONTACT_TO', 'agriflow2@gmail.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
